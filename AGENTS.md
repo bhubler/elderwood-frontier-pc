@@ -44,3 +44,17 @@
 - Verify each new conversation through its normal interaction prompt. Check that the correct speaker appears, the dialog can be dismissed, and any quest or dialogue choices still work.
 
 - Present quest-chain handoffs in the speaking NPC’s dialogue with an explicit Accept action. Keep pending offers available after dismissal. Show illustrated reward tiles with hover details when turning in quests.
+
+## Permanent Elderwood Development Protocol
+
+- Implementation is the default. When the user says generate it, create it, make it, do it, or proceed, they mean actual implementation using reusable game assets, functional code, and generator systems.
+- Never generate concept art unless the user explicitly requests concept art. An explicit request for concept art is a one-time exception, not a change to this standing rule.
+- Artwork approval must be based on actual reusable assets and composites assembled from those assets.
+- Never present AI-generated illustrations as actual game screenshots or generator outputs.
+- Automatically complete asset creation, processing, implementation, testing, rendering, and packaging wherever possible.
+- Do not stop prematurely or require the user to repeatedly request the next step.
+- Every development task must conclude with the next genuine user action, including review, download, file placement, or testing instructions as applicable.
+- If resources are unavailable, explain the limitation rather than substituting concept artwork.
+- Use existing approved game assets, artwork, proportions, perspective, and technical standards.
+- Include actual player character sprites for scale reference in major environment previews whenever available.
+- These instructions apply to all Elderwood development unless explicitly revised by the user.
