@@ -966,6 +966,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
             _cast_summon()
         KEY_J:
             journal_panel.show()
+        KEY_K:
+            if region != "east_pinewood" or not is_instance_valid(forest_woodland):
+                return
+            var phase := forest_woodland.cycle_lighting()
+            if not phase.is_empty():
+                notice = "%s lighting preview (K to cycle)." % phase
+            else:
+                notice = "Woodland lighting assets not installed."
         _:
             return
     get_viewport().set_input_as_handled()
