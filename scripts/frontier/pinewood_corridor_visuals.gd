@@ -10,6 +10,7 @@ var installed := false
 var painted_ground_ready := false
 var previous_ambient := Color.WHITE
 var owns_ambient := false
+var pending_sorted: Array[Sprite2D] = []
 
 func _ready() -> void:
     _load_overhaul_trees()
@@ -63,6 +64,10 @@ func _ready() -> void:
             chunk.add_child(dressing)
             dressing.populate(chunk, key, chunk.get_meta("floor_tree_bases", []), floor_library, _attach_floor_visual)
     installed = true
+    visibility_changed.connect(_sync_corridor_sorted)
+    # The corridor is constructed while its world parent is adding children.
+    # Finish sibling attachment outside that traversal, then refresh visibility.
+    _mount_sorted_visuals.call_deferred()
 
 func _reserved_trunk(at: Vector2) -> bool:
     for point in WOLF_STARTS:
@@ -75,26 +80,42 @@ func _reserved_trunk(at: Vector2) -> bool:
 
 func _select_tree(at: Vector2, rng: RandomNumberGenerator, boundary: bool) -> int:
     var limit := 159.0
+    var spacing := INF
+    var close_to_play := ForestLayout.near_route(at, CORRIDOR_ROUTES, 135.0)
+    for point in WOLF_STARTS + PORTALS:
+        if at.distance_to(point) < 115.0:
+            close_to_play = true
     if boundary:
         limit = 345.0 if absf(at.x) > 420.0 else 159.0
     else:
-        # Larger trunks only in roomy pockets. The old trunk spacing was 48.
-        var spacing := INF
         for other in authored_trees:
             if other != at:
                 spacing = minf(spacing, at.distance_to(other))
-        var close_to_play := ForestLayout.near_route(at, CORRIDOR_ROUTES, 135.0)
-        for point in WOLF_STARTS + PORTALS:
-            if at.distance_to(point) < 115.0:
-                close_to_play = true
-        if not close_to_play and spacing > 105.0:
+        if not close_to_play and spacing >= 68.0:
             limit = 265.0
     var choices: Array[int] = []
+    var mature: Array[int] = []
+    var juvenile: Array[int] = []
     for i in range(overhaul_trees.size()):
         var entry: Dictionary = overhaul_trees[i]
         var footprint: Vector4 = TREE_FOOTPRINTS.get(entry["file"], Vector4(0, -10, 12, 10))
-        if float(entry["height"]) <= limit and (boundary or footprint.z <= 26.0):
-            choices.append(i)
+        var height: float = entry["height"]
+        if height > limit:
+            continue
+        if not boundary:
+            # Keep a walkable gap between neighboring trunk cores, including
+            # the player's 10-unit feet collider and irregular root offsets.
+            if footprint.z > 26.0 or (height > 159.0 and (absf(footprint.x) > 12.0 or spacing < 2.0 * footprint.z + 20.0)):
+                continue
+        choices.append(i)
+        if height >= 250.0:
+            mature.append(i)
+        elif height >= 150.0:
+            juvenile.append(i)
+    if not mature.is_empty() and rng.randf() < 0.75:
+        return mature[rng.randi_range(0, mature.size() - 1)]
+    if not juvenile.is_empty() and rng.randf() < 0.85:
+        return juvenile[rng.randi_range(0, juvenile.size() - 1)]
     if choices.is_empty():
         return 0
     return choices[rng.randi_range(0, choices.size() - 1)]
@@ -114,6 +135,39 @@ func _chunk_at(at: Vector2) -> Node2D:
         chunk.add_child(layer)
         shadow_layers.append(layer)
     return chunk
+
+# Stage the sprites under their owning chunk first. Their final transform
+# is preserved when moving to the player's Y-sort parent after _ready.
+func _attach_floor_visual(chunk: Node2D, sprite: Sprite2D, local_anchor: Vector2) -> void:
+    sprite.position = local_anchor
+    sprite.z_index = player.z_index
+    sprite.hide()
+    chunk.add_child(sprite)
+    pending_sorted.append(sprite)
+
+func _mount_sorted_visuals() -> void:
+    if not is_instance_valid(depth_parent) or is_queued_for_deletion():
+        return
+    for sprite in pending_sorted:
+        if not is_instance_valid(sprite):
+            continue
+        var chunk := sprite.get_parent() as Node2D
+        if not is_instance_valid(chunk):
+            continue
+        sprite.reparent(depth_parent, true)
+        tree_visuals.append(sprite)
+        chunk.visibility_changed.connect(_sync_tree_visibility.bind(chunk, sprite))
+        chunk.tree_exiting.connect(_release_tree_visual.bind(sprite))
+        _sync_tree_visibility(chunk, sprite)
+    pending_sorted.clear()
+    _sync_corridor_sorted()
+    print("Original Pinewood: mounted %d sorted woodland visuals." % tree_visuals.size())
+
+func _sync_corridor_sorted() -> void:
+    var shown := is_visible_in_tree()
+    for sprite in tree_visuals:
+        if is_instance_valid(sprite):
+            sprite.visible = shown
 
 func _sync_corridor_ambient() -> void:
     if not is_instance_valid(ambient_light):
