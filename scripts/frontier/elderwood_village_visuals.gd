@@ -14,6 +14,69 @@ static func routes() -> Array:
         [Vector2(-20, 480), Vector2(-80, 450), Vector2(-80, 430)]
     ]
 
+## Ground anchored building art. Scale is measured from the visible artwork,
+## not transparent margins. The sort point uses the same feet offset as trees.
+static func refine_building(world: Node2D, sprite: Sprite2D, front: Vector2, multiplier: float, min_width: float, max_width: float) -> void:
+    var image := sprite.texture.get_image()
+    var visible_rect := Rect2(Vector2.ZERO, sprite.texture.get_size())
+    if image != null and not image.is_empty() and not image.is_compressed():
+        var used := image.get_used_rect()
+        if used.has_area():
+            visible_rect = Rect2(used)
+    var original_width := visible_rect.size.x * sprite.scale.x
+    var target_width := clampf(original_width * multiplier, min_width, max_width)
+    var factor := target_width / visible_rect.size.x
+    var art_front := Vector2(visible_rect.get_center().x, visible_rect.end.y) - sprite.texture.get_size() * 0.5
+    sprite.scale = Vector2.ONE * factor
+    sprite.position = front - FEET
+    sprite.offset = -art_front + FEET / factor
+    sprite.z_index = world.get_node("Player").z_index
+    sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+    world.y_sort_enabled = true
+    # Solid wall footprint only. Roof, chimney and step overhangs do not block.
+    var height := visible_rect.size.y * factor
+    var half_width := target_width * 0.40
+    var depth := clampf(height * 0.32, 38.0, 86.0)
+    var bottom := front - Vector2(0, 8)
+    var footprint := PackedVector2Array([
+        bottom + Vector2(-half_width, -12),
+        bottom + Vector2(-half_width, -depth * 0.68),
+        bottom + Vector2(-half_width * 0.56, -depth),
+        bottom + Vector2(half_width * 0.55, -depth),
+        bottom + Vector2(half_width, -depth * 0.68),
+        bottom + Vector2(half_width, -12),
+        bottom + Vector2(half_width * 0.68, 0),
+        bottom + Vector2(-half_width * 0.68, 0)
+    ])
+    sprite.set_meta("solid_footprint", footprint)
+
+static func refine_inn(world: Node2D, sprite: Sprite2D) -> void:
+    # The inn already has a generous scale and hand-authored collision.
+    # Preserve the door and courtyard, expanding the artwork about the door.
+    var door := Vector2(-390, -190)
+    var old_center := sprite.position
+    var factor := 1.05
+    var art_center := door + (old_center - door) * factor
+    sprite.scale *= factor
+    var front := Vector2(-390, -147)
+    sprite.position = front - FEET
+    sprite.offset = (art_center - sprite.position) / sprite.scale
+    sprite.z_index = world.get_node("Player").z_index
+    world.y_sort_enabled = true
+
+static func add_grounded_art(world: Node2D, node_name: String, texture: Texture2D, top_left: Vector2, anchor: Vector2) -> bool:
+    if texture == null:
+        return false
+    var sprite := Sprite2D.new()
+    sprite.name = node_name
+    sprite.texture = texture
+    sprite.position = anchor - FEET
+    sprite.offset = top_left + texture.get_size() * 0.5 - sprite.position
+    sprite.z_index = world.get_node("Player").z_index
+    world.y_sort_enabled = true
+    world.add_child(sprite)
+    return true
+
 static func install_furniture(world: Node2D) -> bool:
     if not FileAccess.file_exists(ROOT + "props.json"):
         return false
@@ -31,6 +94,9 @@ static func install_furniture(world: Node2D) -> bool:
             return false
         if not ResourceLoader.exists(ROOT + filename):
             return false
+        if kind == "lamp" and ResourceLoader.exists(ROOT + "Village_Bronze_Lantern.png"):
+            filename = "Village_Bronze_Lantern.png"
+            width = 44.0
         var texture := load(ROOT + filename) as Texture2D
         if texture == null:
             return false
