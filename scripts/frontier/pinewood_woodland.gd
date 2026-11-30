@@ -20,6 +20,7 @@ var pending_chunks: Array[Vector2i] = []
 var unfinished: Dictionary = {}
 var overhaul_trees: Array[Dictionary] = []
 var overhaul_shadow: Texture2D
+var tree_depth_groups: Dictionary = {}
 
 func _ready() -> void:
     if DirAccess.dir_exists_absolute(Vegetation.PACK_ROOT):
@@ -36,11 +37,13 @@ func resume_at_player() -> void:
     for key in pending_chunks:
         _grow_chunk(key, 16)
     pending_chunks.clear()
+    _update_tree_depth()
 
 func update_player_chunk() -> void:
     var current := Vector2i((player.position / CHUNK_SIZE).floor())
     if current != center:
         _set_center(current)
+    _update_tree_depth()
 
 func stream_next_trees() -> void:
     if not pending_chunks.is_empty() and _grow_chunk(pending_chunks.back(), 4):
@@ -186,7 +189,27 @@ func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_r
     tree.scale = Vector2.ONE * factor
     tree.offset = Vector2(0, -texture.get_height() * 0.5)
     parent.add_child(tree)
+    if not tree_depth_groups.has(parent):
+        tree_depth_groups[parent] = []
+    tree_depth_groups[parent].append(tree)
+    _set_tree_depth(tree)
     return true
+
+# Compare the player's physical feet with each grounded tree anchor.
+# Only active chunk sprites are visited; collisions and shadow layers stay unchanged.
+func _update_tree_depth() -> void:
+    for key in active_chunks:
+        if not chunks.has(key):
+            continue
+        for tree in tree_depth_groups.get(chunks[key], []):
+            if is_instance_valid(tree):
+                _set_tree_depth(tree)
+
+func _set_tree_depth(tree: Sprite2D) -> void:
+    var player_feet_y := player.global_position.y + 16.0
+    var target := player.z_index + 1 if player_feet_y < tree.global_position.y else player.z_index - 1
+    if tree.z_index != target:
+        tree.z_index = target
 
 func _near_landmark(where: Vector2) -> bool:
     for landmark in LANDMARKS:
