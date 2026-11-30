@@ -1,6 +1,8 @@
 extends Node2D
 ## Prebaked original-art ground layer; leaves the existing terrain/cache untouched.
 const ROOT := "res://art/overhaul/environment/terrain/east_pinewood/"
+var asset_root := ROOT
+var clip_to_bounds := false
 var grass: Texture2D
 var atlases: Array[Texture2D] = []
 var chunks: Array[Dictionary] = []
@@ -8,8 +10,10 @@ var bounds := Rect2()
 var chunk_size := 512
 var resolution := 256
 
-func configure(routes: Array) -> bool:
-    var manifest_path := ROOT + "ground.json"
+func configure(routes: Array, root_path: String = ROOT, clip_ground: bool = false) -> bool:
+    asset_root = root_path
+    clip_to_bounds = clip_ground
+    var manifest_path := asset_root + "ground.json"
     if not FileAccess.file_exists(manifest_path):
         return false
     var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
@@ -63,7 +67,7 @@ func configure(routes: Array) -> bool:
 func _load_texture(filename: String) -> Texture2D:
     if filename.is_empty() or filename.get_file() != filename:
         return null
-    var path := ROOT + filename
+    var path := asset_root + filename
     if not ResourceLoader.exists(path):
         return null
     return load(path) as Texture2D
@@ -75,4 +79,13 @@ func _draw() -> void:
     for entry in chunks:
         var page: int = entry["page"]
         # Keep world and atlas axes aligned. Fifth argument is transpose, sixth is clip_uv.
-        draw_texture_rect_region(atlases[page], entry["world"], entry["source"], Color.WHITE, false, true)
+        var world: Rect2 = entry["world"]
+        var source: Rect2 = entry["source"]
+        if clip_to_bounds:
+            var clipped := world.intersection(bounds)
+            if not clipped.has_area():
+                continue
+            var ratio := source.size / world.size
+            source = Rect2(source.position + (clipped.position - world.position) * ratio, clipped.size * ratio)
+            world = clipped
+        draw_texture_rect_region(atlases[page], world, source, Color.WHITE, false, true)
