@@ -491,6 +491,8 @@ func _add_point(action: String, title: String, where: Vector2) -> Point:
     point.position = _civic_point(action, where)
     if action == "ancient_ruin" and region == "east_pinewood":
         point.radius = 145.0
+    elif civic_city_active and action == "main_gate":
+        point.radius = 115.0
     elif action == "cellar_gate" and region == "stonehaven":
         point.radius = 95.0
     elif action in ["grimoire", "replay_grimoire"]:
@@ -504,6 +506,10 @@ func _add_point(action: String, title: String, where: Vector2) -> Point:
         var hidden := action in ["hideout", "oath_vault", "goblin_hollow"] or region in ["cellar_gate", "hideout", "oath_vault"]
         var glow := InteractionArt.add_entrance_glow(point, Vector2.ZERO, hidden)
         glow.z_as_relative = false
+        if civic_city_active and action == "main_gate" and not civic_city_data.get("perimeter", {}).is_empty():
+            # Keep the soft gold threshold light on the paving inside the arch.
+            glow.position = CivicCity.world_point([1500, 2504]) - point.position
+            glow.scale.x *= 0.75
     return point
 
 func _add_herb_art(herb: Point) -> void:
@@ -714,11 +720,11 @@ func _dress_civic_city() -> void:
         ["townsman", "Stonehaven resident", "The houses here share a courtyard in the south.", "resident_man", 7],
     ]:
         _add_local_npc(guest[0], _civic_npc(guest[3]), guest[4], guest[1], guest[2])
-    # Existing gate and route landmarks adapted to the larger footprint.
-    # Defensive perimeter construction is separate from the approved civic precincts.
-    _add_art("res://art/stonehaven/gatehouse.png", CivicCity.world_point([1500, 2530]), 355, 1)
-    _add_art("res://art/wayfinding/pinewood_gate.png", CivicCity.world_point([2910, 1060]), 150, 1)
-    _add_art("res://art/wayfinding/trail_gate.png", CivicCity.world_point([90, 1060]), 150, 1)
+    # Integrated perimeter replaces the temporary standalone gate artwork.
+    if not CivicCity.install_perimeter(props, civic_city_data, player.z_index):
+        CivicCity.add_sorted_gate(props, "res://art/stonehaven/gatehouse.png", CivicCity.world_point([1500, 2530]), 355, player.z_index)
+        CivicCity.add_sorted_gate(props, "res://art/wayfinding/pinewood_gate.png", CivicCity.world_point([2910, 1060]), 150, player.z_index)
+        CivicCity.add_sorted_gate(props, "res://art/wayfinding/trail_gate.png", CivicCity.world_point([90, 1060]), 150, player.z_index)
 
 func _add_east_rampart(wall: String, gate: String) -> void:
     # Turn the ground axis along the east edge and keep the masonry upright.
