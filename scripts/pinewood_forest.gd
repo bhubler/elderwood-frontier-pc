@@ -12,6 +12,8 @@ const Fireball := preload("res://scripts/pinewood_fireball.gd")
 const Layout := preload("res://scripts/forest_layout.gd")
 const WildernessTerrain := preload("res://scripts/wilderness_terrain.gd")
 const WildernessVegetation := preload("res://scripts/wilderness_vegetation.gd")
+const PaintedGround := preload("res://scripts/frontier/prepared_painted_ground.gd")
+const CorridorVisuals := preload("res://scripts/frontier/pinewood_corridor_visuals.gd")
 const STONEHAVEN_GATEHOUSE := preload("res://art/stonehaven/gatehouse.png")
 const STONEHAVEN_WALL := preload("res://art/stonehaven/curtain_wall.png")
 const MONSTER_ART := "res://art/pinewood/briar_wolves.png"
@@ -37,6 +39,7 @@ var trees: Array[Vector2] = []
 var boundary_trees: Array[Vector2] = []
 var using_bundle_terrain := false
 var using_bundle_trees := false
+var corridor_visuals: CorridorVisuals
 var health := MAX_HEALTH
 var mana := MAX_MANA
 var cast_cooldown := 0.0
@@ -115,8 +118,6 @@ func _place_trees() -> void:
 			clear_of_trails.append(p)
 	var ranked := clear_of_trails + overhanging_trails
 	trees.assign(ranked.slice(0, roundi(candidates.size() * 0.5)))
-	for p in trees:
-		WorldCollision.circle(self, "PineTrunk", p, 12.0)
 	trees.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.y < b.y)
 
 func _place_boundary_trees() -> void:
@@ -148,6 +149,26 @@ func _load_wilderness_art() -> void:
 		terrain.ground_bounds = Rect2(-1530, -1320, 3060, 2590)
 		add_child(terrain)
 		using_bundle_terrain = not terrain.get_used_cells().is_empty()
+		if using_bundle_terrain:
+			var painted := PaintedGround.new()
+			if painted.configure([ROAD, CLEARING], "res://art/overhaul/environment/terrain/original_pinewood/", true):
+				terrain.add_child(painted)
+			else:
+				painted.free()
+	var terrain_node := get_node_or_null("WildernessTerrain")
+	var custom := CorridorVisuals.new()
+	custom.player = player
+	custom.authored_trees.assign(trees)
+	custom.outer_trees.assign(boundary_trees)
+	custom.painted_ground_ready = terrain_node != null and terrain_node.has_node("PreparedPaintedGround")
+	add_child(custom)
+	if custom.installed:
+		corridor_visuals = custom
+		using_bundle_trees = true
+		return
+	custom.queue_free()
+	for p in trees:
+		WorldCollision.circle(self, "PineTrunk", p, 12.0)
 	if DirAccess.dir_exists_absolute(WildernessVegetation.PACK_ROOT):
 		var vegetation := WildernessVegetation.new()
 		vegetation.name = "WildernessVegetation"
@@ -155,6 +176,11 @@ func _load_wilderness_art() -> void:
 		vegetation.authored_trunks.assign(trees + boundary_trees)
 		add_child(vegetation)
 		using_bundle_trees = vegetation.trees_placed > 0
+
+func cycle_lighting() -> String:
+	if is_instance_valid(corridor_visuals):
+		return corridor_visuals.cycle_lighting()
+	return ""
 
 func _spawn_wolf(at: Vector2, variant: int) -> void:
 	if defeated_wolves.has(variant):
