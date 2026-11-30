@@ -6,34 +6,63 @@ const BOUNDS := Rect2(-1500, -1275, 3000, 2550)
 const OFFSET := Vector2(1500, 1275)
 const FEET := Vector2(0, 16)
 
+# The generator exports JSON numbers, which Godot parses as floats. Do not
+# compare the JSON arrays directly with integer-literal arrays.
+static func _matches_pair(value: Variant, expected: Vector2) -> bool:
+    if not value is Array or value.size() != 2:
+        return false
+    for coordinate in value:
+        if not (coordinate is int or coordinate is float):
+            return false
+    return Vector2(float(value[0]), float(value[1])) == expected
+
+static func _load_failure(reason: String) -> Dictionary:
+    push_warning("Civic City v0.4 NOT loaded: " + reason)
+    return {"load_error": reason}
+
 static func load_city() -> Dictionary:
-    if not FileAccess.file_exists(ROOT + "city.json") or not ResourceLoader.exists(ROOT + "Ground.png"):
-        return {}
-    var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(ROOT + "city.json"))
+    var manifest_path := ROOT + "city.json"
+    if not FileAccess.file_exists(manifest_path):
+        return _load_failure("Missing " + manifest_path)
+    var parser := JSON.new()
+    if parser.parse(FileAccess.get_file_as_string(manifest_path)) != OK:
+        return _load_failure("Invalid city.json: " + parser.get_error_message())
+    var data: Variant = parser.data
     if not data is Dictionary or int(data.get("schema", 0)) != 1:
-        return {}
-    if data.get("size", []) != [3000, 2550] or data.get("offset", []) != [1500, 1275]:
-        return {}
+        return _load_failure("Unsupported manifest schema.")
+    if not _matches_pair(data.get("size", []), BOUNDS.size) or not _matches_pair(data.get("offset", []), OFFSET):
+        return _load_failure("Manifest dimensions or origin do not match 3000 x 2550.")
+    if not ResourceLoader.exists(ROOT + "Ground.png"):
+        return _load_failure("Ground.png is missing or has not been imported by Godot.")
     var ground := load(ROOT + "Ground.png") as Texture2D
-    if ground == null or ground.get_size() != BOUNDS.size:
-        return {}
+    if ground == null:
+        return _load_failure("Could not load Ground.png as a texture.")
+    if ground.get_size() != BOUNDS.size:
+        return _load_failure("Ground texture size is %s; expected %s." % [str(ground.get_size()), str(BOUNDS.size)])
+    var objects: Variant = data.get("objects", [])
+    if not objects is Array or objects.size() != 203:
+        return _load_failure("Expected 203 approved city objects.")
     var textures: Dictionary = {}
-    for item in data.get("objects", []):
+    for item in objects:
+        if not item is Dictionary:
+            return _load_failure("Invalid object record.")
         var asset := str(item.get("asset", ""))
         if asset.is_empty() or asset.get_file() != asset:
-            return {}
+            return _load_failure("Invalid sprite name: " + asset)
         if not textures.has(asset):
             var path := ROOT + "sprites/" + asset + ".png"
             if not ResourceLoader.exists(path):
-                return {}
+                return _load_failure("Missing or unimported sprite: " + path)
             var tex := load(path) as Texture2D
             if tex == null:
-                return {}
+                return _load_failure("Could not load sprite: " + path)
             textures[asset] = tex
-    if textures.is_empty() or data.get("objects", []).size() != 203:
-        return {}
+    for action in ["main_gate", "east_pinewood", "graveyard", "cellar_gate", "quiet_finn", "city_lord", "church_mentor", "adventurers_guild"]:
+        if not data.get("points", {}).has(action):
+            return _load_failure("Missing interaction position: " + action)
     data["ground_texture"] = ground
     data["textures"] = textures
+    print("Civic City v0.4 LOADED: %d objects, %d sprite textures." % [objects.size(), textures.size()])
     return data
 
 static func world_point(at: Array) -> Vector2:
