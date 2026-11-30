@@ -155,10 +155,7 @@ func _mount_sorted_visuals() -> void:
         if not is_instance_valid(chunk):
             continue
         sprite.reparent(depth_parent, true)
-        tree_visuals.append(sprite)
-        chunk.visibility_changed.connect(_sync_tree_visibility.bind(chunk, sprite))
-        chunk.tree_exiting.connect(_release_tree_visual.bind(sprite))
-        _sync_tree_visibility(chunk, sprite)
+        _register_sorted_visual(chunk, sprite)
     pending_sorted.clear()
     _sync_corridor_sorted()
     print("Original Pinewood: mounted %d sorted woodland visuals." % tree_visuals.size())
