@@ -47,7 +47,12 @@ var pending_chunks: Array[Vector2i] = []
 var unfinished: Dictionary = {}
 var overhaul_trees: Array[Dictionary] = []
 var overhaul_shadow: Texture2D
-var tree_depth_groups: Dictionary = {}
+# Tree visuals share the player's canvas parent so Godot sorts them by ground Y.
+# Collision and contact shadows stay owned by the original streamed chunks.
+const PLAYER_FEET_OFFSET := Vector2(0, 16)
+var depth_parent: Node2D
+var original_y_sort := false
+var tree_visuals: Array[Sprite2D] = []
 
 func _ready() -> void:
     if DirAccess.dir_exists_absolute(Vegetation.PACK_ROOT):
@@ -55,6 +60,11 @@ func _ready() -> void:
         vegetation.use_authored_layout = true
         add_child(vegetation)
     _load_overhaul_trees()
+    if not overhaul_trees.is_empty():
+        depth_parent = player.get_parent() as Node2D
+        original_y_sort = depth_parent.y_sort_enabled
+        visibility_changed.connect(_sync_depth_sort)
+        _sync_depth_sort()
     grove = load(GROVE_PATH)
     resume_at_player()
 
@@ -64,13 +74,11 @@ func resume_at_player() -> void:
     for key in pending_chunks:
         _grow_chunk(key, 16)
     pending_chunks.clear()
-    _update_tree_depth()
 
 func update_player_chunk() -> void:
     var current := Vector2i((player.position / CHUNK_SIZE).floor())
     if current != center:
         _set_center(current)
-    _update_tree_depth()
 
 func stream_next_trees() -> void:
     if not pending_chunks.is_empty() and _grow_chunk(pending_chunks.back(), 4):
@@ -188,7 +196,7 @@ func _load_overhaul_trees() -> void:
         overhaul_shadow = load(shadow_path) as Texture2D
 
 func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_roads: Array, world_point: Vector2) -> bool:
-    if overhaul_trees.is_empty():
+    if overhaul_trees.is_empty() or not is_instance_valid(depth_parent):
         return false
     var entry: Dictionary = overhaul_trees[posmod(selection, overhaul_trees.size())]
     # Keep large canopies away from road approaches without moving the existing trunk.
@@ -213,19 +221,23 @@ func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_r
     tree.name = "OverhaulTree"
     tree.texture = texture
     tree.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-    tree.position = pos
-    tree.scale = Vector2.ONE * factor
-    tree.offset = Vector2(0, -texture.get_height() * 0.5)
-    parent.add_child(tree)
     var footprint: Vector4 = TREE_FOOTPRINTS.get(entry["file"], Vector4(0, -10, 12, 10))
     var ground_center := Vector2(footprint.x, footprint.y)
-    tree.set_meta("ground_depth_offset", ground_center.y)
+    # Shift the sort origin to the trunk, compensating for the player's feet
+    # offset. Counter-shift the sprite artwork to preserve its exact position.
+    var anchor_shift := ground_center - PLAYER_FEET_OFFSET
+    tree.position = depth_parent.to_local(parent.to_global(pos + anchor_shift))
+    tree.scale = Vector2.ONE * factor
+    tree.offset = Vector2(0, -texture.get_height() * 0.5) - anchor_shift / factor
+    tree.z_index = player.z_index
+    depth_parent.add_child(tree)
+    tree_visuals.append(tree)
+    # Visibility follows the owning chunk, including region exits and re-entry.
+    parent.visibility_changed.connect(_sync_tree_visibility.bind(parent, tree))
+    parent.tree_exiting.connect(_release_tree_visual.bind(tree))
+    _sync_tree_visibility(parent, tree)
     if Layout.FOREST.has_point(world_point):
         _add_tree_footprint(parent, pos + ground_center, Vector2(footprint.z, footprint.w))
-    if not tree_depth_groups.has(parent):
-        tree_depth_groups[parent] = []
-    tree_depth_groups[parent].append(tree)
-    _set_tree_depth(tree)
     return true
 
 # One convex ground-plane collider per custom tree, attached to its existing
@@ -237,22 +249,27 @@ func _add_tree_footprint(parent: Node2D, center_pos: Vector2, radii: Vector2) ->
         outline.append(center_pos + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
     WorldCollision.polygon(parent, "TreeTrunk", outline)
 
-# Compare the player's physical feet with the tree's trunk ground center.
-# Only active chunk sprites are visited; shadow layers stay unchanged.
-func _update_tree_depth() -> void:
-    for key in active_chunks:
-        if not chunks.has(key):
-            continue
-        for tree in tree_depth_groups.get(chunks[key], []):
-            if is_instance_valid(tree):
-                _set_tree_depth(tree)
+# All custom trees and the player share a single Z layer. Godot's native
+# Y-sort orders both tree/tree and tree/player overlap without per-frame Z flips.
+func _sync_depth_sort() -> void:
+    if is_instance_valid(depth_parent):
+        depth_parent.y_sort_enabled = is_visible_in_tree() or original_y_sort
 
-func _set_tree_depth(tree: Sprite2D) -> void:
-    var player_feet_y := player.global_position.y + 16.0
-    var trunk_y := tree.global_position.y + float(tree.get_meta("ground_depth_offset", 0.0))
-    var target := player.z_index + 1 if player_feet_y < trunk_y else player.z_index - 1
-    if tree.z_index != target:
-        tree.z_index = target
+func _sync_tree_visibility(chunk: Node2D, tree: Sprite2D) -> void:
+    if is_instance_valid(tree):
+        tree.visible = chunk.is_visible_in_tree()
+
+func _release_tree_visual(tree: Sprite2D) -> void:
+    if is_instance_valid(tree) and not tree.is_queued_for_deletion():
+        tree.queue_free()
+    tree_visuals.erase(tree)
+
+func _exit_tree() -> void:
+    for tree in tree_visuals:
+        if is_instance_valid(tree) and not tree.is_queued_for_deletion():
+            tree.queue_free()
+    if is_instance_valid(depth_parent) and not depth_parent.is_queued_for_deletion():
+        depth_parent.y_sort_enabled = original_y_sort
 
 func _near_landmark(where: Vector2) -> bool:
     for landmark in LANDMARKS:
