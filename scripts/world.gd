@@ -13,12 +13,16 @@ const ForestLayout := preload("res://scripts/forest_layout.gd")
 const WorldCollision := preload("res://scripts/world_collision.gd")
 const WildernessTerrain := preload("res://scripts/wilderness_terrain.gd")
 const WildernessVegetation := preload("res://scripts/wilderness_vegetation.gd")
+const VillageVisuals := preload("res://scripts/frontier/elderwood_village_visuals.gd")
+const PaintedGround := preload("res://scripts/frontier/prepared_painted_ground.gd")
 const TILE_W: float = 96.0
 const TILE_H: float = 48.0
 const EXTENT: int = 24
 
 var well_art: Texture2D
 var using_bundle_trees := false
+var using_overhaul_trees := false
+var using_overhaul_furniture := false
 var trees: Array[Vector2] = []
 var buildings: Array[Dictionary] = [
 	{"pos": Vector2(380, -230), "name": "TOWN HALL", "roof": Color("#514c47"), "kind": "hall"},
@@ -51,6 +55,7 @@ func _ready() -> void:
 	_load_village_building_art()
 	_load_wilderness_terrain()
 	_load_wilderness_vegetation()
+	using_overhaul_furniture = VillageVisuals.install_furniture(self)
 	_make_collision()
 	var lettering := Node2D.new()
 	lettering.z_index = 3
@@ -110,8 +115,9 @@ func _make_collision() -> void:
 	for offset in [-85, 85]:
 		WorldCollision.circle(obstacles, "TrailGatePost",
 			PINEWOOD_ENTRANCE + Vector2(offset, 0), 14.0)
-	for tree_pos in trees:
-		WorldCollision.circle(obstacles, "TreeTrunk", tree_pos, 8.0)
+	if not using_overhaul_trees:
+		for tree_pos in trees:
+			WorldCollision.circle(obstacles, "TreeTrunk", tree_pos, 8.0)
 
 func _load_wilderness_terrain() -> void:
 	if not ResourceLoader.exists(WildernessTerrain.TILESET_PATH):
@@ -121,8 +127,17 @@ func _load_wilderness_terrain() -> void:
 	terrain.z_index = -10
 	terrain.ground_bounds = Rect2(-2230, -1240, 4460, 2480)
 	add_child(terrain)
+	var painted := PaintedGround.new()
+	if painted.configure(VillageVisuals.routes(), "res://art/overhaul/environment/terrain/elderwood_village/", true):
+		terrain.add_child(painted)
+	else:
+		painted.free()
 
 func _load_wilderness_vegetation() -> void:
+	using_overhaul_trees = VillageVisuals.install_trees(self, trees)
+	if using_overhaul_trees:
+		using_bundle_trees = true
+		return
 	if not DirAccess.dir_exists_absolute(WildernessVegetation.PACK_ROOT):
 		return
 	var vegetation := WildernessVegetation.new()
@@ -212,9 +227,10 @@ func _draw() -> void:
 	if not has_node("GeneralGoodsArtwork"):
 		_draw_general_goods_stand(Vector2(280, -15))
 	_draw_well(WELL_POSITION)
-	_draw_lantern(Vector2(-180, -80))
-	_draw_lantern(Vector2(190, -110))
-	_draw_lantern(Vector2(-210, 230))
+	if not using_overhaul_furniture:
+		_draw_lantern(Vector2(-180, -80))
+		_draw_lantern(Vector2(190, -110))
+		_draw_lantern(Vector2(-210, 230))
 
 func _draw_ground() -> void:
 	# Painterly layered earth and grass. No visible diamond grid.
