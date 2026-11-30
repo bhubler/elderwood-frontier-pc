@@ -715,8 +715,8 @@ func _dress_civic_city() -> void:
     # Existing gate and route landmarks adapted to the larger footprint.
     # Defensive perimeter construction is separate from the approved civic precincts.
     _add_art("res://art/stonehaven/gatehouse.png", CivicCity.world_point([1500, 2530]), 355, 1)
-    _add_art("res://art/wayfinding/pinewood_gate.png", CivicCity.world_point([2930, 1115]), 150, 1)
-    _add_art("res://art/wayfinding/stonehaven_sign.png", CivicCity.world_point([150, 920]), 88, 1)
+    _add_art("res://art/wayfinding/pinewood_gate.png", CivicCity.world_point([2910, 1060]), 150, 1)
+    _add_art("res://art/wayfinding/trail_gate.png", CivicCity.world_point([90, 1060]), 150, 1)
 
 func _add_east_rampart(wall: String, gate: String) -> void:
     # Turn the ground axis along the east edge and keep the masonry upright.
