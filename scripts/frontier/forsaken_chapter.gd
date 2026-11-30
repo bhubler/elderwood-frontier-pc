@@ -338,6 +338,11 @@ func _load_outdoor_terrain() -> void:
     elif not terrain.ground_cells().is_empty():
         if city:
             stonehaven_terrain = terrain
+            var city_surface := preload("res://scripts/frontier/prepared_stonehaven_surface.gd").new()
+            if city_surface.configure(Overworld.CITY_ROADS):
+                terrain.add_child(city_surface)
+            else:
+                city_surface.free()
             floor_art.hide()
         else:
             floor_art.tiled_ground = true
