@@ -255,16 +255,10 @@ func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_r
     # Shift the sort origin to the trunk, compensating for the player's feet
     # offset. Counter-shift the sprite artwork to preserve its exact position.
     var anchor_shift := ground_center - PLAYER_FEET_OFFSET
-    tree.position = depth_parent.to_local(parent.to_global(pos + anchor_shift))
     tree.scale = Vector2.ONE * factor
     tree.offset = Vector2(0, -texture.get_height() * 0.5) - anchor_shift / factor
-    tree.z_index = player.z_index
-    depth_parent.add_child(tree)
-    tree_visuals.append(tree)
-    # Visibility follows the owning chunk, including region exits and re-entry.
-    parent.visibility_changed.connect(_sync_tree_visibility.bind(parent, tree))
-    parent.tree_exiting.connect(_release_tree_visual.bind(tree))
-    _sync_tree_visibility(parent, tree)
+    # Use the shared sorted-visual hook for both trees and taller floor props.
+    _attach_floor_visual(parent, tree, pos + anchor_shift)
     var bases: Array = parent.get_meta("floor_tree_bases", [])
     bases.append({"center": pos + ground_center, "radius": maxf(footprint.z, footprint.w), "file": str(entry["file"])})
     parent.set_meta("floor_tree_bases", bases)
