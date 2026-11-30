@@ -26,8 +26,8 @@ var using_overhaul_furniture := false
 var trees: Array[Vector2] = []
 var buildings: Array[Dictionary] = [
 	{"pos": Vector2(380, -230), "name": "TOWN HALL", "roof": Color("#514c47"), "kind": "hall"},
-	{"pos": Vector2(-480, 225), "name": "COTTAGE", "roof": Color("#625448"), "kind": "house"},
-	{"pos": Vector2(-80, 385), "name": "COTTAGE", "roof": Color("#5a5141"), "kind": "house"},
+	{"pos": Vector2(-520, 225), "name": "COTTAGE", "roof": Color("#625448"), "kind": "house"},
+	{"pos": Vector2(-250, 436), "name": "COTTAGE", "roof": Color("#5a5141"), "kind": "house"},
 	{"pos": Vector2(410, 280), "name": "COTTAGE", "roof": Color("#514c56"), "kind": "house"}
 ]
 
@@ -145,6 +145,8 @@ func _load_wilderness_terrain() -> void:
 	terrain.name = "WildernessTerrain"
 	terrain.z_index = -10
 	terrain.ground_bounds = Rect2(-2230, -1240, 4460, 2480)
+	var revised_routes := VillageVisuals.routes()
+	terrain.roads = revised_routes.slice(0, 5) + revised_routes.slice(8)
 	add_child(terrain)
 	var painted := PaintedGround.new()
 	if painted.configure(VillageVisuals.routes(), "res://art/overhaul/environment/terrain/elderwood_village/", true):
@@ -187,8 +189,8 @@ func _load_village_building_art() -> void:
 	# Prefer the local village set, with matching shipped art on fresh checkouts.
 	var assets: Array[Dictionary] = [
 		{"file": "town_hall.png", "pos": Vector2(380, -280), "scale": 0.42, "node": "TownHallArtwork"},
-		{"file": "cottage_1.png", "pos": Vector2(-480, 167), "scale": 0.39, "node": "CottageOneArtwork"},
-		{"file": "cottage_2.png", "pos": Vector2(-80, 327), "scale": 0.39, "node": "CottageTwoArtwork"},
+		{"file": "cottage_1.png", "pos": Vector2(-520, 167), "scale": 0.39, "node": "CottageOneArtwork"},
+		{"file": "cottage_2.png", "pos": Vector2(-250, 378), "scale": 0.39, "node": "CottageTwoArtwork"},
 		{"file": "cottage_3.png", "pos": Vector2(410, 222), "scale": 0.39, "node": "CottageThreeArtwork"},
 		{"file": "general_goods.png", "pos": Vector2(280, -49), "scale": 0.38, "node": "GeneralGoodsArtwork"}
 	]
@@ -216,9 +218,9 @@ func _load_village_building_art() -> void:
 		sprite.position = item["pos"]
 		sprite.scale = Vector2.ONE * size_factor
 		var front := Vector2.ZERO
-		var factor := 1.35
-		var minimum := 225.0
-		var maximum := 280.0
+		var factor := 1.68
+		var minimum := 290.0
+		var maximum := 350.0
 		match str(item["node"]):
 			"TownHallArtwork":
 				front = Vector2(380, -186)
@@ -226,11 +228,12 @@ func _load_village_building_art() -> void:
 				minimum = 270.0
 				maximum = 330.0
 			"CottageOneArtwork":
-				front = Vector2(-480, 269)
+				front = Vector2(-520, 269)
 			"CottageTwoArtwork":
-				front = Vector2(-80, 429)
+				front = Vector2(-250, 480)
 			"CottageThreeArtwork":
 				front = Vector2(410, 324)
+				sprite.flip_h = true
 			"GeneralGoodsArtwork":
 				front = Vector2(280, 11)
 				factor = 1.45
@@ -294,11 +297,10 @@ func _draw_ground() -> void:
 
 func _draw_village_paths() -> void:
 	# Earth tracks: irregular soft edges, packed dirt, embedded pebbles.
-	for route in ForestLayout.ROADS:
-		_draw_dirt_track(PackedVector2Array(route), ForestLayout.ROAD_HALF_WIDTH)
-	for route in ForestLayout.TRAILS:
-		_draw_dirt_track(PackedVector2Array(route), ForestLayout.TRAIL_HALF_WIDTH)
-	var routes := ForestLayout.ROADS + ForestLayout.TRAILS
+	var routes := VillageVisuals.routes()
+	for i in range(routes.size()):
+		var width := ForestLayout.TRAIL_HALF_WIDTH if i >= 5 else ForestLayout.ROAD_HALF_WIDTH
+		_draw_dirt_track(PackedVector2Array(routes[i]), width)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7183
 	for route in routes:
