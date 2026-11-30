@@ -66,6 +66,21 @@ static func safe_resume(data: Dictionary, at: Vector2) -> Vector2:
     return at
 
 static func install(parent: Node2D, data: Dictionary, actor_z: int) -> void:
+    # The city surface replaces only the paved precinct. Use the already
+    # installed forest grass for the visible outskirts near the camera edges.
+    var grass_path := "res://art/overhaul/environment/terrain/east_pinewood/grass.png"
+    if ResourceLoader.exists(grass_path):
+        var backing := Sprite2D.new()
+        backing.texture = load(grass_path) as Texture2D
+        backing.name = "CivicExteriorBacking"
+        backing.centered = false
+        backing.position = BOUNDS.position - Vector2(800, 800)
+        backing.region_enabled = true
+        backing.region_rect = Rect2(Vector2.ZERO, BOUNDS.size + Vector2(1600, 1600))
+        backing.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+        backing.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+        backing.z_index = -10
+        parent.add_child(backing)
     var ground := Sprite2D.new()
     ground.name = "CivicCityGround"
     ground.texture = data["ground_texture"]
