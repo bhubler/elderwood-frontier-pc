@@ -15,6 +15,7 @@ const WildernessTerrain := preload("res://scripts/wilderness_terrain.gd")
 const WildernessVegetation := preload("res://scripts/wilderness_vegetation.gd")
 const VillageVisuals := preload("res://scripts/frontier/elderwood_village_visuals.gd")
 const PaintedGround := preload("res://scripts/frontier/prepared_painted_ground.gd")
+const VillageLandscape := preload("res://scripts/frontier/elderwood_village_landscape.gd")
 const TILE_W: float = 96.0
 const TILE_H: float = 48.0
 const EXTENT: int = 24
@@ -58,6 +59,7 @@ func _ready() -> void:
 	using_overhaul_furniture = VillageVisuals.install_furniture(self)
 	_make_collision()
 	_install_grounded_landmarks()
+	VillageLandscape.install(self, trees)
 	queue_redraw()
 
 func _install_grounded_landmarks() -> void:
