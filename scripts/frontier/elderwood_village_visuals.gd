@@ -30,7 +30,7 @@ static func refine_building(world: Node2D, sprite: Sprite2D, front: Vector2, mul
     sprite.scale = Vector2.ONE * factor
     sprite.position = front - FEET
     sprite.offset = -art_front + FEET / factor
-    sprite.z_index = world.get_node("Player").z_index
+    sprite.z_index = (world.get_node("Player") as Node2D).z_index
     sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
     world.y_sort_enabled = true
     # Solid wall footprint only. Roof, chimney and step overhangs do not block.
@@ -61,7 +61,7 @@ static func refine_inn(world: Node2D, sprite: Sprite2D) -> void:
     var front := Vector2(-390, -147)
     sprite.position = front - FEET
     sprite.offset = (art_center - sprite.position) / sprite.scale
-    sprite.z_index = world.get_node("Player").z_index
+    sprite.z_index = (world.get_node("Player") as Node2D).z_index
     world.y_sort_enabled = true
 
 static func add_grounded_art(world: Node2D, node_name: String, texture: Texture2D, top_left: Vector2, anchor: Vector2) -> bool:
@@ -72,7 +72,7 @@ static func add_grounded_art(world: Node2D, node_name: String, texture: Texture2
     sprite.texture = texture
     sprite.position = anchor - FEET
     sprite.offset = top_left + texture.get_size() * 0.5 - sprite.position
-    sprite.z_index = world.get_node("Player").z_index
+    sprite.z_index = (world.get_node("Player") as Node2D).z_index
     world.y_sort_enabled = true
     world.add_child(sprite)
     return true
@@ -119,6 +119,8 @@ static func install_furniture(world: Node2D) -> bool:
         sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
         sprite.position = at - FEET
         sprite.offset = Vector2(0, -texture.get_height() * 0.5) + FEET / factor
+        if item["kind"] == "lamp" and texture.resource_path.ends_with("Village_Bronze_Lantern.png"):
+            sprite.offset.x -= texture.get_width() * 0.17
         sprite.z_index = player.z_index
         world.add_child(sprite, true)
         # Retain original lamp collision; furniture has a small grounded core.
