@@ -32,6 +32,7 @@ var ruin_walls: Array[Rect2] = []
 const Layouts = preload("res://scripts/frontier/chapter_regions.gd")
 const PinewoodWoodland := preload("res://scripts/frontier/pinewood_woodland.gd")
 const Overworld := preload("res://scripts/frontier/overworld_layout.gd")
+const CivicCity := preload("res://scripts/frontier/stonehaven_civic_city.gd")
 const ForestLayout := preload("res://scripts/forest_layout.gd")
 const WildernessTerrain := preload("res://scripts/wilderness_terrain.gd")
 const Floor = preload("res://scripts/frontier/region_floor.gd")
@@ -58,6 +59,9 @@ var state := State.new()
 var region := ""
 var outdoor_terrain: WildernessTerrain
 var stonehaven_terrain: WildernessTerrain
+var civic_city_data: Dictionary = {}
+var civic_city_active := false
+var civic_previous_sort := false
 var forest_terrain: WildernessTerrain
 var forest_woodland: PinewoodWoodland
 var terrain_center := Vector2i(9999, 9999)
@@ -173,6 +177,10 @@ func _load_region(destination: String) -> void:
     var previous := region
     if previous == "east_pinewood" and destination != previous:
         _save_forest_patch_cache()
+    if civic_city_active:
+        y_sort_enabled = civic_previous_sort
+        props.y_sort_enabled = false
+    civic_city_active = false
     region = destination
     ruin_walls.clear()
     if is_instance_valid(stonehaven_terrain):
@@ -201,13 +209,21 @@ func _load_region(destination: String) -> void:
     quiet_finn = null
     watch_captain = null
 
+    if region == "stonehaven":
+        if civic_city_data.is_empty():
+            civic_city_data = CivicCity.load_city()
+        civic_city_active = not civic_city_data.is_empty()
+        if civic_city_active:
+            civic_previous_sort = y_sort_enabled
+            y_sort_enabled = true
+            props.y_sort_enabled = true
     var layout: Dictionary = Layouts.REGIONS[region]
     floor_art.ground = Color(layout["ground"])
     floor_art.region_id = region
-    player.position = Vector2(0, 145)
+    player.position = CivicCity.spawn(civic_city_data) if civic_city_active else Vector2(0, 145)
     for definition in layout["points"]:
         var action: String = definition[0]
-        var marker_position: Vector2 = definition[2]
+        var marker_position: Vector2 = _civic_point(action, definition[2])
         if action == previous:
             player.position = marker_position.move_toward(Vector2.ZERO, 100)
         if action == "cellar_gate" and region == "stonehaven" and not _cellar_known():
@@ -219,11 +235,13 @@ func _load_region(destination: String) -> void:
     if linked_from_gate and region == "stonehaven":
         _add_point("main_gate", "South Gate · Pinewood road", Vector2(0, 448))
         if previous.is_empty():
-            player.position = Vector2(0, 397)
+            player.position = _civic_point("main_gate", Vector2(0, 448)) + Vector2(0, -51)
     if region == "east_pinewood" and previous.is_empty():
         player.position = Overworld.FOREST_WEST + Vector2(105, 0)
     if resume_position != Vector2.INF:
         player.position = _bounded(resume_position)
+        if civic_city_active:
+            player.position = CivicCity.safe_resume(civic_city_data, player.position)
         resume_position = Vector2.INF
     _dress_region()
     if region == "stonehaven":
@@ -274,6 +292,9 @@ func _load_outdoor_terrain() -> void:
     floor_art.grass_backing = false
     floor_art.tiled_ground = false
     floor_art.z_index = -10
+    if civic_city_active:
+        floor_art.hide()
+        return
     if not ResourceLoader.exists(WildernessTerrain.TILESET_PATH):
         return
     var city := region == "stonehaven"
@@ -465,7 +486,7 @@ func _add_point(action: String, title: String, where: Vector2) -> Point:
     var point := POINT_SCENE.instantiate() as Point
     point.action_id = action
     point.title = title
-    point.position = where
+    point.position = _civic_point(action, where)
     if action == "ancient_ruin" and region == "east_pinewood":
         point.radius = 145.0
     elif action == "cellar_gate" and region == "stonehaven":
@@ -599,6 +620,9 @@ func _place_grimoire() -> void:
     grimoire_art = book
 
 func _dress_stonehaven() -> void:
+    if civic_city_active:
+        _dress_civic_city()
+        return
     _add_art(LANDMARK_ROOT + "drainage_hatch.png", Layouts.STONEHAVEN_DRAIN + Vector2(0, 12), 105.0, -2)
     InteractionArt.add_entrance_glow(props, Layouts.STONEHAVEN_DRAIN, true)
     quiet_finn = _add_npc("elder", Vector2(-646, 390), 5)
@@ -653,6 +677,46 @@ func _dress_stonehaven() -> void:
     WorldCollision.box(props, "NorthRampart", Rect2(-900, -470, 1800, 28))
     for x in [-900, 66]:
         WorldCollision.box(props, "SouthRampart", Rect2(x, 470, 834, 29))
+
+func _civic_point(action: String, fallback: Vector2) -> Vector2:
+    return CivicCity.point(civic_city_data, action, fallback) if civic_city_active else fallback
+
+func _civic_npc(role: String) -> Vector2:
+    return CivicCity.npc(civic_city_data, role)
+
+func _dress_civic_city() -> void:
+    CivicCity.install(props, civic_city_data, player.z_index)
+    var drain := _civic_point("cellar_gate", Layouts.STONEHAVEN_DRAIN)
+    _add_art(LANDMARK_ROOT + "drainage_hatch.png", drain + Vector2(0, 12), 105.0, -2)
+    InteractionArt.add_entrance_glow(props, drain, true)
+    quiet_finn = _add_npc("elder", _civic_point("quiet_finn", Vector2.ZERO), 5)
+    if is_instance_valid(quiet_finn):
+        quiet_finn.autonomous_patrol = false
+    for role in ["blacksmith", "alchemist", "shopkeeper", "merchant_mage", "guard_sword", "guard_spear"]:
+        _add_local_npc(role, _civic_npc(role))
+    church_priest = _add_npc("priest", _civic_point("church_mentor", Vector2.ZERO))
+    city_lord = _add_npc("noble", _civic_point("city_lord", Vector2.ZERO))
+    guild_master = _add_npc("noble", _civic_point("adventurers_guild", Vector2.ZERO), 2)
+    for actor in [church_priest, city_lord, guild_master]:
+        if is_instance_valid(actor):
+            actor.autonomous_patrol = false
+    _add_local_npc("monk", _civic_npc("monk"), 2)
+    _add_local_npc("sweeper", _civic_npc("sweeper"), 2)
+    _add_local_npc("dockhand", _civic_npc("dockhand"), 5)
+    for guest in [
+        ["townswoman", "Herb grower", "The chapel keeps a garden behind the square.", "herb_grower", 2],
+        ["townsman", "Carter", "Wagons take the east entrance when the road is dry.", "carter", 4],
+        ["scribe", "Court scribe", "The court's records go back to the first wall.", "scribe", 1],
+        ["elder", "Retired mason", "The east arch still has the old stonemasons’ marks.", "retired_mason", 3],
+        ["townswoman", "Stonehaven resident", "The forge opens early. You can hear it from here.", "resident_woman", 6],
+        ["townsman", "Stonehaven resident", "The houses here share a courtyard in the south.", "resident_man", 7],
+    ]:
+        _add_local_npc(guest[0], _civic_npc(guest[3]), guest[4], guest[1], guest[2])
+    # Existing gate and route landmarks adapted to the larger footprint.
+    # Defensive perimeter construction is separate from the approved civic precincts.
+    _add_art("res://art/stonehaven/gatehouse.png", CivicCity.world_point([1500, 2530]), 355, 1)
+    _add_art("res://art/wayfinding/pinewood_gate.png", CivicCity.world_point([2930, 1115]), 150, 1)
+    _add_art("res://art/wayfinding/stonehaven_sign.png", CivicCity.world_point([150, 920]), 88, 1)
 
 func _add_east_rampart(wall: String, gate: String) -> void:
     # Turn the ground axis along the east edge and keep the masonry upright.
@@ -786,6 +850,14 @@ func _add_npc(key: String, where: Vector2, wardrobe := 0) -> Node2D:
     if npc == null:
         return null
     npc.position = where
+    if civic_city_active:
+        npc.z_index = player.z_index
+        # Keep existing patrol behavior unless its short route hits a solid prop.
+        for step in range(1, 10):
+            var sample := where + Vector2(43.0 * step / 9.0, 0)
+            if CivicCity.safe_resume(civic_city_data, sample) != sample:
+                npc.autonomous_patrol = false
+                break
     props.add_child(npc)
     return npc
 
@@ -925,7 +997,7 @@ func _on_summon_contact() -> void:
         enemy.take_hit(9 + 3 * state.mentorship_history.count("Necromancy"))
 
 func _bounded(where: Vector2) -> Vector2:
-    var bounds := Ruins.bounds(region) if Ruins.ROOMS.has(region) else Overworld.bounds(region, Floor.BOUNDS)
+    var bounds := CivicCity.BOUNDS if civic_city_active else (Ruins.bounds(region) if Ruins.ROOMS.has(region) else Overworld.bounds(region, Floor.BOUNDS))
     return where.clamp(bounds.position + Vector2(20, 28), bounds.end - Vector2(20, 20))
 
 func _unhandled_key_input(event: InputEvent) -> void:
