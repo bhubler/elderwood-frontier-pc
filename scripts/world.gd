@@ -57,14 +57,22 @@ func _ready() -> void:
 	_load_wilderness_vegetation()
 	using_overhaul_furniture = VillageVisuals.install_furniture(self)
 	_make_collision()
-	var lettering := Node2D.new()
-	lettering.z_index = 3
-	lettering.draw.connect(func() -> void:
-		WayfindingArt.draw_landmark(lettering, Vector2(58, -290), WayfindingArt.ELDERWOOD_SIGN)
-		WayfindingArt.draw_landmark(lettering, PINEWOOD_ENTRANCE, WayfindingArt.PINEWOOD_GATE)
-	)
-	add_child(lettering)
+	_install_grounded_landmarks()
 	queue_redraw()
+
+func _install_grounded_landmarks() -> void:
+	for item in [
+		["VillageSignArtwork", Vector2(58, -290), WayfindingArt.ELDERWOOD_SIGN],
+		["VillageGateArtwork", PINEWOOD_ENTRANCE, WayfindingArt.PINEWOOD_GATE]
+	]:
+		var at: Vector2 = item[1]
+		var tex := WayfindingArt._texture(item[2])
+		if tex != null:
+			VillageVisuals.add_grounded_art(self, item[0], tex,
+				at - Vector2(tex.get_width() * 0.5, tex.get_height()), at)
+	if well_art != null:
+		VillageVisuals.add_grounded_art(self, "VillageWellArtwork", well_art,
+			WELL_POSITION + Vector2(-40, -68), WELL_POSITION + Vector2(0, 27))
 
 func _load_well_art() -> Texture2D:
 	# Editor runs can happen before Godot imports a newly pulled PNG.
@@ -90,13 +98,22 @@ func _make_collision() -> void:
 		perimeter = terrain.village_playable_outline()
 	WorldCollision.polygon(obstacles, "VillageBoundary", perimeter, CollisionPolygon2D.BUILD_SEGMENTS)
 	if has_node("WayfarerInnArtwork"):
-		WorldCollision.polygon(obstacles, "WayfarerInn", PackedVector2Array([
+		var inn_outline := PackedVector2Array([
 			Vector2(-640, -235), Vector2(-430, -341), Vector2(-151, -239),
 			Vector2(-151, -208), Vector2(-367, -157), Vector2(-459, -147),
 			Vector2(-640, -199)
-		]))
+		])
+		var door := Vector2(-390, -190)
+		for i in range(inn_outline.size()):
+			inn_outline[i] = door + (inn_outline[i] - door) * 1.05
+		WorldCollision.polygon(obstacles, "WayfarerInn", inn_outline)
 	for building in buildings:
 		var pos: Vector2 = building["pos"]
+		var art_name := "TownHallArtwork" if building["kind"] == "hall" else ("CottageOneArtwork" if pos.x < -300.0 else ("CottageTwoArtwork" if pos.x < 100.0 else "CottageThreeArtwork"))
+		var art := get_node_or_null(art_name) as Sprite2D
+		if art != null and art.has_meta("solid_footprint"):
+			WorldCollision.polygon(obstacles, art_name, art.get_meta("solid_footprint"))
+			continue
 		# Follow the shoulders of the building so approaching from the rear stops
 		# above the walls, while players can still round the upper corners.
 		WorldCollision.polygon(obstacles, str(building["name"]).to_pascal_case(), PackedVector2Array([
@@ -105,9 +122,11 @@ func _make_collision() -> void:
 			pos + Vector2(92, -74), pos + Vector2(92, 44)
 		]))
 	var stall_bounds := Rect2(202, -27, 156, 56)
-	if has_node("GeneralGoodsArtwork"):
-		stall_bounds = Rect2(202, -45, 156, 56)
-	WorldCollision.box(obstacles, "GeneralGoods", stall_bounds)
+	var goods := get_node_or_null("GeneralGoodsArtwork") as Sprite2D
+	if goods != null and goods.has_meta("solid_footprint"):
+		WorldCollision.polygon(obstacles, "GeneralGoods", goods.get_meta("solid_footprint"))
+	else:
+		WorldCollision.box(obstacles, "GeneralGoods", stall_bounds)
 	WorldCollision.circle(obstacles, "Well", WELL_POSITION, 32.0)
 	for p in [Vector2(-180, -80), Vector2(190, -110), Vector2(-210, 230)]:
 		WorldCollision.circle(obstacles, "LanternPost", p, 4.0)
@@ -161,7 +180,7 @@ func _load_wayfarer_art() -> void:
 	inn.texture = tex
 	inn.position = Vector2(-390, -290)
 	inn.scale = Vector2(0.40, 0.40)
-	inn.z_index = 1
+	VillageVisuals.refine_inn(self, inn)
 	add_child(inn)
 
 func _load_village_building_art() -> void:
@@ -196,7 +215,28 @@ func _load_village_building_art() -> void:
 		sprite.texture = texture
 		sprite.position = item["pos"]
 		sprite.scale = Vector2.ONE * size_factor
-		sprite.z_index = 1
+		var front := Vector2.ZERO
+		var factor := 1.35
+		var minimum := 225.0
+		var maximum := 280.0
+		match str(item["node"]):
+			"TownHallArtwork":
+				front = Vector2(380, -186)
+				factor = 1.30
+				minimum = 270.0
+				maximum = 330.0
+			"CottageOneArtwork":
+				front = Vector2(-480, 269)
+			"CottageTwoArtwork":
+				front = Vector2(-80, 429)
+			"CottageThreeArtwork":
+				front = Vector2(410, 324)
+			"GeneralGoodsArtwork":
+				front = Vector2(280, 11)
+				factor = 1.45
+				minimum = 200.0
+				maximum = 235.0
+		VillageVisuals.refine_building(self, sprite, front, factor, minimum, maximum)
 		add_child(sprite)
 
 
@@ -291,7 +331,8 @@ func _draw_well(p: Vector2) -> void:
 	draw_ellipse_placeholder(p + Vector2(0, 10), 48.0, 22.0, Color(0, 0, 0, 0.25))
 	# Center the stone base on the collision footprint with the crank rising above it.
 	if well_art != null:
-		draw_texture(well_art, p + Vector2(-40, -68))
+		if not has_node("VillageWellArtwork"):
+			draw_texture(well_art, p + Vector2(-40, -68))
 		return
 	draw_circle(p, 32.0, Color("#524f46"))
 	draw_circle(p, 23.0, Color("#8c8878"))
