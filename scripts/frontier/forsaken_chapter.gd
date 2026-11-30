@@ -328,6 +328,11 @@ func _load_outdoor_terrain() -> void:
     outdoor_terrain = terrain
     if forest:
         forest_terrain = terrain
+        var visual := preload("res://scripts/frontier/prepared_painted_ground.gd").new()
+        if visual.configure(Overworld.FOREST_ROADS):
+            terrain.add_child(visual)
+        else:
+            visual.free()
         _restore_forest_patch_cache()
         _prime_forest_terrain()
     elif not terrain.ground_cells().is_empty():
