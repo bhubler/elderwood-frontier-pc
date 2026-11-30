@@ -57,7 +57,7 @@ static func refine_building(world: Node2D, sprite: Sprite2D, front: Vector2, mul
     ])
     if sprite.flip_h:
         for i in range(footprint.size()):
-            footprint[i].x = front.x * 2.0 - footprint[i].x
+            footprint[i] = Vector2(front.x * 2.0 - footprint[i].x, footprint[i].y)
         footprint.reverse()
     sprite.set_meta("solid_footprint", footprint)
 
