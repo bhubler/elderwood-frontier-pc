@@ -55,6 +55,7 @@ const PLAYER_FEET_OFFSET := Vector2(0, 16)
 var depth_parent: Node2D
 var original_y_sort := false
 var tree_visuals: Array[Sprite2D] = []
+var sorted_visuals_by_chunk: Dictionary = {}
 var floor_library: Dictionary = {}
 var shadow_library: Dictionary = {}
 var lighting_phase := "day"
@@ -305,10 +306,30 @@ func _attach_floor_visual(chunk: Node2D, sprite: Sprite2D, local_anchor: Vector2
     sprite.position = depth_parent.to_local(chunk.to_global(local_anchor))
     sprite.z_index = player.z_index
     depth_parent.add_child(sprite)
-    tree_visuals.append(sprite)
-    chunk.visibility_changed.connect(_sync_tree_visibility.bind(chunk, sprite))
-    chunk.tree_exiting.connect(_release_tree_visual.bind(sprite))
+    _register_sorted_visual(chunk, sprite)
+
+# One connection pair per chunk, not per sprite. Bound sprite arguments
+# do not make repeated connections to the same method safe in Godot.
+func _register_sorted_visual(chunk: Node2D, sprite: Sprite2D) -> void:
+    if not sorted_visuals_by_chunk.has(chunk):
+        sorted_visuals_by_chunk[chunk] = []
+        chunk.visibility_changed.connect(_sync_chunk_visuals.bind(chunk))
+        chunk.tree_exiting.connect(_release_chunk_visuals.bind(chunk))
+    var visuals: Array = sorted_visuals_by_chunk[chunk]
+    if sprite not in visuals:
+        visuals.append(sprite)
+        tree_visuals.append(sprite)
     _sync_tree_visibility(chunk, sprite)
+
+func _sync_chunk_visuals(chunk: Node2D) -> void:
+    for sprite in sorted_visuals_by_chunk.get(chunk, []):
+        _sync_tree_visibility(chunk, sprite)
+
+func _release_chunk_visuals(chunk: Node2D) -> void:
+    var visuals: Array = sorted_visuals_by_chunk.get(chunk, [])
+    sorted_visuals_by_chunk.erase(chunk)
+    for sprite in visuals:
+        _release_tree_visual(sprite)
 
 func _release_tree_visual(tree: Sprite2D) -> void:
     if is_instance_valid(tree) and not tree.is_queued_for_deletion():
