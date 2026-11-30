@@ -29,6 +29,13 @@ var routes: Array = []
 var rng := RandomNumberGenerator.new()
 var owner_chunk: Node2D
 var attach_sorted: Callable
+# Optional profile for the smaller original Pinewood corridor.
+var region_bounds := Layout.FOREST.grow(-100)
+var region_routes: Array = Layout.FOREST_ROADS
+var protected_points: Array = LANDMARKS
+var protected_rects: Array[Rect2] = [Rect2(Layout.CARAVAN + Vector2(-400, 20), Vector2(850, 440))]
+var landmark_clearance := 240.0
+var allow_solids := true
 
 static func load_library() -> Dictionary:
     var path := ROOT + "floor.json"
@@ -76,7 +83,7 @@ func populate(chunk: Node2D, key: Vector2i, bases: Array, assets: Dictionary, so
     z_index = -2
     texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
     rng.seed = hash(key) + 481927
-    routes = ForestLayout.routes_near_bounds(Layout.FOREST_ROADS,
+    routes = ForestLayout.routes_near_bounds(region_routes,
         Rect2(chunk.position, Vector2.ONE * CHUNK), 300.0)
     # A bounded independent random stream leaves the approved tree RNG untouched.
     # Vary density per grove, with some naturally quiet tree bases.
@@ -107,10 +114,11 @@ func populate(chunk: Node2D, key: Vector2i, bases: Array, assets: Dictionary, so
         _scatter("stone", 16)
     # At most two solid props in a chunk, away from roads, landmarks, and
     # chunk edges (so unbuilt neighboring tree colliders cannot overlap).
-    if rng.randf() < 0.68:
-        _scatter(["rock", "log", "stump"][rng.randi_range(0, 2)], 20)
-    if rng.randf() < 0.22:
-        _scatter("rock", 16)
+    if allow_solids:
+        if rng.randf() < 0.68:
+            _scatter(["rock", "log", "stump"][rng.randi_range(0, 2)], 20)
+        if rng.randf() < 0.22:
+            _scatter("rock", 16)
     queue_redraw()
 
 func _near(kind: String, center: Vector2, radius: float, species: String) -> void:
@@ -155,17 +163,17 @@ func _try_place(kind: String, pos: Vector2, species: String) -> bool:
     if not Rect2(Vector2.ONE * margin, Vector2.ONE * (CHUNK - 2.0 * margin)).has_point(pos):
         return false
     var world := owner_chunk.position + pos
-    if not Layout.FOREST.grow(-100).has_point(world):
+    if not region_bounds.has_point(world):
         return false
     var visual_radius := maxf(width * 0.5, height)
     if ForestLayout.near_route(world, routes, ROAD_CLEARANCE + visual_radius):
         return false
-    for landmark in LANDMARKS:
-        if world.distance_to(landmark) < 240.0 + visual_radius:
+    for landmark in protected_points:
+        if world.distance_to(landmark) < landmark_clearance + visual_radius:
             return false
-    # Reserve all possible guild-herb spots and the caravan combat approach.
-    if Rect2(Layout.CARAVAN + Vector2(-400, 20), Vector2(850, 440)).grow(visual_radius).has_point(world):
-        return false
+    for protected in protected_rects:
+        if protected.grow(visual_radius).has_point(world):
+            return false
     var radius := width * (0.38 if solid else 0.20)
     for base in tree_bases:
         var tree_center: Vector2 = base["center"]
