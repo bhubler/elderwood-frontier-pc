@@ -5,6 +5,7 @@ const ForestLayout := preload("res://scripts/forest_layout.gd")
 const WorldCollision := preload("res://scripts/world_collision.gd")
 const Vegetation := preload("res://scripts/wilderness_vegetation.gd")
 const Ruins := preload("res://scripts/frontier/awakening_ruins.gd")
+const FloorDressing := preload("res://scripts/frontier/pinewood_floor_dressing.gd")
 const CHUNK_SIZE := 880
 const OVERHAUL_ROOT := "res://art/overhaul/environment/vegetation/pinewood_pilot/"
 const LANDMARKS := [Layout.CARAVAN, Layout.WATCH, Layout.CRYPT, Layout.CABIN, Layout.SHRINE, Ruins.ENTRANCE + Vector2(0, -110)]
@@ -53,6 +54,7 @@ const PLAYER_FEET_OFFSET := Vector2(0, 16)
 var depth_parent: Node2D
 var original_y_sort := false
 var tree_visuals: Array[Sprite2D] = []
+var floor_library: Dictionary = {}
 
 func _ready() -> void:
     if DirAccess.dir_exists_absolute(Vegetation.PACK_ROOT):
@@ -65,6 +67,7 @@ func _ready() -> void:
         original_y_sort = depth_parent.y_sort_enabled
         visibility_changed.connect(_sync_depth_sort)
         _sync_depth_sort()
+        floor_library = FloorDressing.load_library()
     grove = load(GROVE_PATH)
     resume_at_player()
 
@@ -112,6 +115,7 @@ func _grow_chunk(key: Vector2i, slots: int) -> bool:
     if not chunks.has(key):
         var node := Node2D.new()
         node.position = Vector2(key) * CHUNK_SIZE
+        node.set_meta("floor_tree_bases", [])
         add_child(node)
         chunks[key] = node
         var generator := RandomNumberGenerator.new()
@@ -155,6 +159,10 @@ func _grow_chunk(key: Vector2i, slots: int) -> bool:
             else:
                 WorldCollision.box(chunk, "Roots", Rect2(p - Vector2(45, 30), Vector2(90, 25)))
     if end == 16:
+        if not floor_library.is_empty() and is_instance_valid(depth_parent):
+            var dressing := FloorDressing.new()
+            chunk.add_child(dressing)
+            dressing.populate(chunk, key, chunk.get_meta("floor_tree_bases", []), floor_library, _attach_floor_visual)
         unfinished.erase(key)
         return true
     progress[0] = end
@@ -236,6 +244,9 @@ func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_r
     parent.visibility_changed.connect(_sync_tree_visibility.bind(parent, tree))
     parent.tree_exiting.connect(_release_tree_visual.bind(tree))
     _sync_tree_visibility(parent, tree)
+    var bases: Array = parent.get_meta("floor_tree_bases", [])
+    bases.append({"center": pos + ground_center, "radius": maxf(footprint.z, footprint.w), "file": str(entry["file"])})
+    parent.set_meta("floor_tree_bases", bases)
     if Layout.FOREST.has_point(world_point):
         _add_tree_footprint(parent, pos + ground_center, Vector2(footprint.z, footprint.w))
     return true
@@ -258,6 +269,15 @@ func _sync_depth_sort() -> void:
 func _sync_tree_visibility(chunk: Node2D, tree: Sprite2D) -> void:
     if is_instance_valid(tree):
         tree.visible = chunk.is_visible_in_tree()
+
+func _attach_floor_visual(chunk: Node2D, sprite: Sprite2D, local_anchor: Vector2) -> void:
+    sprite.position = depth_parent.to_local(chunk.to_global(local_anchor))
+    sprite.z_index = player.z_index
+    depth_parent.add_child(sprite)
+    tree_visuals.append(sprite)
+    chunk.visibility_changed.connect(_sync_tree_visibility.bind(chunk, sprite))
+    chunk.tree_exiting.connect(_release_tree_visual.bind(sprite))
+    _sync_tree_visibility(chunk, sprite)
 
 func _release_tree_visual(tree: Sprite2D) -> void:
     if is_instance_valid(tree) and not tree.is_queued_for_deletion():
