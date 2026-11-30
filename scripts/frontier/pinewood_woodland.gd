@@ -221,7 +221,7 @@ func _load_overhaul_trees() -> void:
     if ResourceLoader.exists(shadow_path):
         overhaul_shadow = load(shadow_path) as Texture2D
 
-func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_roads: Array, world_point: Vector2) -> bool:
+func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_roads: Array, world_point: Vector2, solid: bool = true) -> bool:
     if overhaul_trees.is_empty() or not is_instance_valid(depth_parent):
         return false
     var entry: Dictionary = overhaul_trees[posmod(selection, overhaul_trees.size())]
@@ -268,7 +268,7 @@ func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_r
     var bases: Array = parent.get_meta("floor_tree_bases", [])
     bases.append({"center": pos + ground_center, "radius": maxf(footprint.z, footprint.w), "file": str(entry["file"])})
     parent.set_meta("floor_tree_bases", bases)
-    if Layout.FOREST.has_point(world_point):
+    if solid and Layout.FOREST.has_point(world_point):
         _add_tree_footprint(parent, pos + ground_center, Vector2(footprint.z, footprint.w))
     return true
 
