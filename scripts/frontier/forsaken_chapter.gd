@@ -210,9 +210,11 @@ func _load_region(destination: String) -> void:
     watch_captain = null
 
     if region == "stonehaven":
-        if civic_city_data.is_empty():
+        if civic_city_data.is_empty() or civic_city_data.has("load_error"):
             civic_city_data = CivicCity.load_city()
-        civic_city_active = not civic_city_data.is_empty()
+        civic_city_active = civic_city_data.has("ground_texture")
+        if not civic_city_active:
+            notice = "Civic City not loaded: " + str(civic_city_data.get("load_error", "Unknown error"))
         if civic_city_active:
             civic_previous_sort = y_sort_enabled
             y_sort_enabled = true
