@@ -6,6 +6,7 @@ const WorldCollision := preload("res://scripts/world_collision.gd")
 const Vegetation := preload("res://scripts/wilderness_vegetation.gd")
 const Ruins := preload("res://scripts/frontier/awakening_ruins.gd")
 const FloorDressing := preload("res://scripts/frontier/pinewood_floor_dressing.gd")
+const StaticShadows := preload("res://scripts/frontier/pinewood_static_shadows.gd")
 const CHUNK_SIZE := 880
 const OVERHAUL_ROOT := "res://art/overhaul/environment/vegetation/pinewood_pilot/"
 const LANDMARKS := [Layout.CARAVAN, Layout.WATCH, Layout.CRYPT, Layout.CABIN, Layout.SHRINE, Ruins.ENTRANCE + Vector2(0, -110)]
@@ -55,6 +56,10 @@ var depth_parent: Node2D
 var original_y_sort := false
 var tree_visuals: Array[Sprite2D] = []
 var floor_library: Dictionary = {}
+var shadow_library: Dictionary = {}
+var lighting_phase := "day"
+var ambient_light: CanvasModulate
+var shadow_layers: Array[StaticShadows] = []
 
 func _ready() -> void:
     if DirAccess.dir_exists_absolute(Vegetation.PACK_ROOT):
@@ -68,6 +73,14 @@ func _ready() -> void:
         visibility_changed.connect(_sync_depth_sort)
         _sync_depth_sort()
         floor_library = FloorDressing.load_library()
+        shadow_library = StaticShadows.load_library(overhaul_trees)
+        if not shadow_library.is_empty():
+            ambient_light = CanvasModulate.new()
+            ambient_light.name = "WoodlandAmbient"
+            ambient_light.color = shadow_library[lighting_phase]["ambient"]
+            add_child(ambient_light)
+            visibility_changed.connect(_sync_ambient_visibility)
+            _sync_ambient_visibility()
     grove = load(GROVE_PATH)
     resume_at_player()
 
@@ -118,6 +131,11 @@ func _grow_chunk(key: Vector2i, slots: int) -> bool:
         node.set_meta("floor_tree_bases", [])
         add_child(node)
         chunks[key] = node
+        if not shadow_library.is_empty():
+            var layer := StaticShadows.new()
+            layer.configure(shadow_library, lighting_phase)
+            node.add_child(layer)
+            shadow_layers.append(layer)
         var generator := RandomNumberGenerator.new()
         generator.seed = hash(key) + 937721
         unfinished[key] = [0, generator]
@@ -231,6 +249,9 @@ func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_r
     tree.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
     var footprint: Vector4 = TREE_FOOTPRINTS.get(entry["file"], Vector4(0, -10, 12, 10))
     var ground_center := Vector2(footprint.x, footprint.y)
+    var shadow_layer := parent.get_node_or_null("StaticTreeShadows") as StaticShadows
+    if shadow_layer != null:
+        shadow_layer.add_tree(str(entry["file"]), pos + Vector2(0, ground_center.y))
     # Shift the sort origin to the trunk, compensating for the player's feet
     # offset. Counter-shift the sprite artwork to preserve its exact position.
     var anchor_shift := ground_center - PLAYER_FEET_OFFSET
@@ -265,6 +286,22 @@ func _add_tree_footprint(parent: Node2D, center_pos: Vector2, radii: Vector2) ->
 func _sync_depth_sort() -> void:
     if is_instance_valid(depth_parent):
         depth_parent.y_sort_enabled = is_visible_in_tree() or original_y_sort
+
+# Preview discrete lighting phases only; not a clock or a per-frame light.
+func cycle_lighting() -> String:
+    if shadow_library.is_empty():
+        return ""
+    var next := (StaticShadows.PHASES.find(lighting_phase) + 1) % StaticShadows.PHASES.size()
+    lighting_phase = StaticShadows.PHASES[next]
+    ambient_light.color = shadow_library[lighting_phase]["ambient"]
+    for layer in shadow_layers:
+        if is_instance_valid(layer):
+            layer.set_phase(lighting_phase)
+    return lighting_phase.capitalize()
+
+func _sync_ambient_visibility() -> void:
+    if is_instance_valid(ambient_light):
+        ambient_light.visible = is_visible_in_tree()
 
 func _sync_tree_visibility(chunk: Node2D, tree: Sprite2D) -> void:
     if is_instance_valid(tree):
