@@ -74,4 +74,5 @@ func _draw() -> void:
     draw_texture_rect(grass, bounds, true)
     for entry in chunks:
         var page: int = entry["page"]
-        draw_texture_rect_region(atlases[page], entry["world"], entry["source"], Color.WHITE, true)
+        # Keep world and atlas axes aligned. Fifth argument is transpose, sixth is clip_uv.
+        draw_texture_rect_region(atlases[page], entry["world"], entry["source"], Color.WHITE, false, true)
