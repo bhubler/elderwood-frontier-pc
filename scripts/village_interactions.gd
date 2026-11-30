@@ -1126,6 +1126,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
         get_viewport().set_input_as_handled()
     elif inventory_only:
         return
+    elif event.keycode == KEY_K and is_instance_valid(forest) and forest.active:
+        if not inventory_open and not conversation_open and not player.choosing_race:
+            var phase: String = forest.cycle_lighting()
+            if not phase.is_empty():
+                _show_message("%s lighting preview (K to cycle)." % phase, 2.5)
+        get_viewport().set_input_as_handled()
     elif event.keycode in [KEY_SPACE, KEY_F] and is_instance_valid(forest) and forest.active:
         if not inventory_open and not conversation_open:
             _pinewood_combat_input(event.keycode == KEY_SPACE, player.facing)
