@@ -8,10 +8,14 @@ const ROOT := "res://art/overhaul/environment/settlements/elderwood_village/"
 const FEET := Vector2(0, 16)
 
 static func routes() -> Array:
-    return Layout.ROADS + Layout.TRAILS + [
+    # Keep the through roads intact; the cottages now have front approaches.
+    var roads: Array = Layout.ROADS.duplicate(true)
+    roads[2] = [Vector2(-95, 35), Vector2(-290, 130), Vector2(-275, 310), Vector2(-455, 310), Vector2(-505, 269)]
+    roads[4] = [Vector2(80, 65), Vector2(230, 200), Vector2(230, 365), Vector2(340, 365), Vector2(385, 324)]
+    return roads + Layout.TRAILS + [
         [Vector2(-100, 40), Vector2(-220, -35), Vector2(-350, -140), Vector2(-390, -147)],
         [Vector2(170, 20), Vector2(260, 35), Vector2(300, 35)],
-        [Vector2(-20, 480), Vector2(-80, 450), Vector2(-80, 430)]
+        [Vector2(-24, 528), Vector2(-180, 528), Vector2(-250, 480)]
     ]
 
 ## Ground anchored building art. Scale is measured from the visible artwork,
@@ -27,6 +31,9 @@ static func refine_building(world: Node2D, sprite: Sprite2D, front: Vector2, mul
     var target_width := clampf(original_width * multiplier, min_width, max_width)
     var factor := target_width / visible_rect.size.x
     var art_front := Vector2(visible_rect.get_center().x, visible_rect.end.y) - sprite.texture.get_size() * 0.5
+    # Flip about the texture center, compensating for uneven transparent margins.
+    if sprite.flip_h:
+        art_front.x = -art_front.x
     sprite.scale = Vector2.ONE * factor
     sprite.position = front - FEET
     sprite.offset = -art_front + FEET / factor
@@ -48,6 +55,10 @@ static func refine_building(world: Node2D, sprite: Sprite2D, front: Vector2, mul
         bottom + Vector2(half_width * 0.68, 0),
         bottom + Vector2(-half_width * 0.68, 0)
     ])
+    if sprite.flip_h:
+        for i in range(footprint.size()):
+            footprint[i].x = front.x * 2.0 - footprint[i].x
+        footprint.reverse()
     sprite.set_meta("solid_footprint", footprint)
 
 static func refine_inn(world: Node2D, sprite: Sprite2D) -> void:
