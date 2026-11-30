@@ -1,0 +1,77 @@
+extends Node2D
+## Prebaked original-art ground layer; leaves the existing terrain/cache untouched.
+const ROOT := "res://art/overhaul/environment/terrain/east_pinewood/"
+var grass: Texture2D
+var atlases: Array[Texture2D] = []
+var chunks: Array[Dictionary] = []
+var bounds := Rect2()
+var chunk_size := 512
+var resolution := 256
+
+func configure(routes: Array) -> bool:
+    var manifest_path := ROOT + "ground.json"
+    if not FileAccess.file_exists(manifest_path):
+        return false
+    var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+    if not parsed is Dictionary or int(parsed.get("schema", 0)) != 1:
+        return false
+    var baked_routes: Variant = parsed.get("routes", [])
+    if not baked_routes is Array or baked_routes.size() != routes.size():
+        return false
+    for i in range(routes.size()):
+        if baked_routes[i].size() != routes[i].size():
+            return false
+        for j in range(routes[i].size()):
+            var p: Array = baked_routes[i][j]
+            if p.size() != 2 or Vector2(float(p[0]), float(p[1])) != routes[i][j]:
+                push_warning("East Pinewood ground bake does not match the current road layout.")
+                return false
+    var area: Array = parsed.get("bounds", [])
+    if area.size() != 4:
+        return false
+    bounds = Rect2(float(area[0]), float(area[1]), float(area[2]), float(area[3]))
+    chunk_size = int(parsed.get("chunk", 0))
+    resolution = int(parsed.get("resolution", 0))
+    if chunk_size <= 0 or resolution <= 0 or not bounds.has_area():
+        return false
+    grass = _load_texture(str(parsed.get("grass", "")))
+    if grass == null:
+        return false
+    for filename in parsed.get("atlases", []):
+        var atlas := _load_texture(str(filename))
+        if atlas == null:
+            return false
+        atlases.append(atlas)
+    for entry in parsed.get("chunks", []):
+        var world: Array = entry.get("world", [])
+        var uv: Array = entry.get("atlas", [])
+        var page := int(entry.get("page", -1))
+        if world.size() != 2 or uv.size() != 2 or page < 0 or page >= atlases.size():
+            return false
+        var source := Rect2(float(uv[0]), float(uv[1]), resolution, resolution)
+        if not Rect2(Vector2.ZERO, atlases[page].get_size()).encloses(source):
+            return false
+        chunks.append({"world": Rect2(float(world[0]), float(world[1]), chunk_size, chunk_size), "source": source, "page": page})
+    if chunks.is_empty():
+        return false
+    name = "PreparedPaintedGround"
+    z_index = 2
+    texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+    texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+    return true
+
+func _load_texture(filename: String) -> Texture2D:
+    if filename.is_empty() or filename.get_file() != filename:
+        return null
+    var path := ROOT + filename
+    if not ResourceLoader.exists(path):
+        return null
+    return load(path) as Texture2D
+
+func _draw() -> void:
+    if grass == null:
+        return
+    draw_texture_rect(grass, bounds, true)
+    for entry in chunks:
+        var page: int = entry["page"]
+        draw_texture_rect_region(atlases[page], entry["world"], entry["source"], Color.WHITE, true)
