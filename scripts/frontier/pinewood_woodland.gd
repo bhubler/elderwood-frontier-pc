@@ -9,6 +9,33 @@ const CHUNK_SIZE := 880
 const OVERHAUL_ROOT := "res://art/overhaul/environment/vegetation/pinewood_pilot/"
 const LANDMARKS := [Layout.CARAVAN, Layout.WATCH, Layout.CRYPT, Layout.CABIN, Layout.SHRINE, Ruins.ENTRANCE + Vector2(0, -110)]
 const GROVE_PATH := "res://art/landmarks/pine_grove.png"
+# Ground-plane footprints measured against the installed pilot sprites at their
+# approved display heights. Vector4 = offset x/y, horizontal/vertical radius.
+# Deliberately excludes the canopy and thin root tips.
+const TREE_FOOTPRINTS := {
+    "ef_tree_ancientoak_01.png": Vector4(-8, -34, 89, 31),
+    "ef_tree_ancientpine_01.png": Vector4(-3, -32, 68, 28),
+    "ef_tree_dead_01.png": Vector4(-6, -17, 24, 14),
+    "ef_tree_dead_02.png": Vector4(-46, -18, 25, 15),
+    "ef_tree_dead_03.png": Vector4(-30, -17, 32, 15),
+    "ef_tree_juvenileoak_01.png": Vector4(0, -5, 7, 5),
+    "ef_tree_juvenileoak_02.png": Vector4(2, -6, 8, 5),
+    "ef_tree_largeoak_01.png": Vector4(-4, -24, 55, 21),
+    "ef_tree_largeoak_02.png": Vector4(-9, -24, 53, 21),
+    "ef_tree_largepine_01.png": Vector4(1, -13, 24, 12),
+    "ef_tree_largepine_02.png": Vector4(0, -14, 30, 13),
+    "ef_tree_oak_01.png": Vector4(-4, -21, 49, 18),
+    "ef_tree_oak_02.png": Vector4(-8, -20, 44, 17),
+    "ef_tree_oak_03.png": Vector4(-9, -20, 48, 18),
+    "ef_tree_pine_01.png": Vector4(3, -10, 20, 9),
+    "ef_tree_pine_02.png": Vector4(1, -10, 20, 9),
+    "ef_tree_pine_03.png": Vector4(-2, -12, 23, 10),
+    "ef_tree_saplingoak_01.png": Vector4(0, -3, 5, 3),
+    "ef_tree_saplingoak_02.png": Vector4(0, -3, 5, 3),
+    "ef_tree_young_01.png": Vector4(0, -5, 7, 5),
+    "ef_tree_young_02.png": Vector4(0, -5, 7, 5),
+    "ef_tree_young_03.png": Vector4(0, -3, 5, 3),
+}
 
 var player: Node2D
 var grove: Texture2D
@@ -101,9 +128,10 @@ func _grow_chunk(key: Vector2i, slots: int) -> bool:
             or ForestLayout.near_route(world_point - Vector2(0, 90), nearby_roads, 113.0):
             continue
         var selection := rng.randi()
-        var bundled := false
+        var custom := false
         if is_instance_valid(vegetation) and not vegetation.tree_scenes.is_empty():
-            bundled = _place_overhaul_tree(chunk, p, selection, nearby_roads, world_point)
+            custom = _place_overhaul_tree(chunk, p, selection, nearby_roads, world_point)
+        var bundled := custom
         if not bundled:
             bundled = is_instance_valid(vegetation) and vegetation.place_tree(chunk, p, selection)
         if not bundled:
@@ -113,7 +141,7 @@ func _grow_chunk(key: Vector2i, slots: int) -> bool:
             sprite.offset.y = -grove.get_height() * 0.5
             sprite.z_index = -2
             chunk.add_child(sprite)
-        if Layout.FOREST.has_point(world_point):
+        if Layout.FOREST.has_point(world_point) and not custom:
             if bundled:
                 WorldCollision.circle(chunk, "TreeTrunk", p, 12.0)
             else:
@@ -153,7 +181,7 @@ func _load_overhaul_trees() -> void:
         var texture := load(path) as Texture2D
         if texture == null:
             return
-        loaded.append({"texture": texture, "height": height, "age": str(entry.get("age", "mature"))})
+        loaded.append({"texture": texture, "height": height, "age": str(entry.get("age", "mature")), "file": filename})
     overhaul_trees = loaded
     var shadow_path := OVERHAUL_ROOT + "contact_shadow.png"
     if ResourceLoader.exists(shadow_path):
@@ -189,14 +217,28 @@ func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_r
     tree.scale = Vector2.ONE * factor
     tree.offset = Vector2(0, -texture.get_height() * 0.5)
     parent.add_child(tree)
+    var footprint: Vector4 = TREE_FOOTPRINTS.get(entry["file"], Vector4(0, -10, 12, 10))
+    var ground_center := Vector2(footprint.x, footprint.y)
+    tree.set_meta("ground_depth_offset", ground_center.y)
+    if Layout.FOREST.has_point(world_point):
+        _add_tree_footprint(parent, pos + ground_center, Vector2(footprint.z, footprint.w))
     if not tree_depth_groups.has(parent):
         tree_depth_groups[parent] = []
     tree_depth_groups[parent].append(tree)
     _set_tree_depth(tree)
     return true
 
-# Compare the player's physical feet with each grounded tree anchor.
-# Only active chunk sprites are visited; collisions and shadow layers stay unchanged.
+# One convex ground-plane collider per custom tree, attached to its existing
+# streamed chunk. No runtime image analysis or additional bodies per root.
+func _add_tree_footprint(parent: Node2D, center_pos: Vector2, radii: Vector2) -> void:
+    var outline := PackedVector2Array()
+    for i in range(12):
+        var angle := TAU * float(i) / 12.0
+        outline.append(center_pos + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+    WorldCollision.polygon(parent, "TreeTrunk", outline)
+
+# Compare the player's physical feet with the tree's trunk ground center.
+# Only active chunk sprites are visited; shadow layers stay unchanged.
 func _update_tree_depth() -> void:
     for key in active_chunks:
         if not chunks.has(key):
@@ -207,7 +249,8 @@ func _update_tree_depth() -> void:
 
 func _set_tree_depth(tree: Sprite2D) -> void:
     var player_feet_y := player.global_position.y + 16.0
-    var target := player.z_index + 1 if player_feet_y < tree.global_position.y else player.z_index - 1
+    var trunk_y := tree.global_position.y + float(tree.get_meta("ground_depth_offset", 0.0))
+    var target := player.z_index + 1 if player_feet_y < trunk_y else player.z_index - 1
     if tree.z_index != target:
         tree.z_index = target
 
