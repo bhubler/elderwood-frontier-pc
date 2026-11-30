@@ -6,6 +6,7 @@ const WorldCollision := preload("res://scripts/world_collision.gd")
 const Vegetation := preload("res://scripts/wilderness_vegetation.gd")
 const Ruins := preload("res://scripts/frontier/awakening_ruins.gd")
 const CHUNK_SIZE := 880
+const OVERHAUL_ROOT := "res://art/overhaul/environment/vegetation/pinewood_pilot/"
 const LANDMARKS := [Layout.CARAVAN, Layout.WATCH, Layout.CRYPT, Layout.CABIN, Layout.SHRINE, Ruins.ENTRANCE + Vector2(0, -110)]
 const GROVE_PATH := "res://art/landmarks/pine_grove.png"
 
@@ -17,12 +18,15 @@ var center := Vector2i(9999, 9999)
 var active_chunks: Array[Vector2i] = []
 var pending_chunks: Array[Vector2i] = []
 var unfinished: Dictionary = {}
+var overhaul_trees: Array[Dictionary] = []
+var overhaul_shadow: Texture2D
 
 func _ready() -> void:
     if DirAccess.dir_exists_absolute(Vegetation.PACK_ROOT):
         vegetation = Vegetation.new()
         vegetation.use_authored_layout = true
         add_child(vegetation)
+    _load_overhaul_trees()
     grove = load(GROVE_PATH)
     resume_at_player()
 
@@ -94,7 +98,11 @@ func _grow_chunk(key: Vector2i, slots: int) -> bool:
             or ForestLayout.near_route(world_point - Vector2(0, 90), nearby_roads, 113.0):
             continue
         var selection := rng.randi()
-        var bundled := is_instance_valid(vegetation) and vegetation.place_tree(chunk, p, selection)
+        var bundled := false
+        if is_instance_valid(vegetation) and not vegetation.tree_scenes.is_empty():
+            bundled = _place_overhaul_tree(chunk, p, selection, nearby_roads, world_point)
+        if not bundled:
+            bundled = is_instance_valid(vegetation) and vegetation.place_tree(chunk, p, selection)
         if not bundled:
             var sprite := Sprite2D.new()
             sprite.texture = grove
@@ -112,6 +120,73 @@ func _grow_chunk(key: Vector2i, slots: int) -> bool:
         return true
     progress[0] = end
     return false
+
+# Optional local artwork pack. Never regenerate textures on area entry.
+# An incomplete pack retains the existing vegetation path.
+func _load_overhaul_trees() -> void:
+    var manifest_path := OVERHAUL_ROOT + "trees.json"
+    if not FileAccess.file_exists(manifest_path):
+        return
+    var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+    if not parsed is Dictionary:
+        return
+    var entries: Variant = parsed.get("trees", [])
+    if not entries is Array or entries.is_empty():
+        return
+    var loaded: Array[Dictionary] = []
+    for entry in entries:
+        if not entry is Dictionary:
+            return
+        var filename := str(entry.get("file", ""))
+        if filename.is_empty() or filename.get_file() != filename:
+            return
+        var height := float(entry.get("height", 0))
+        if height <= 0.0 or height > 450.0:
+            return
+        var path := OVERHAUL_ROOT + filename
+        if not ResourceLoader.exists(path):
+            push_warning("Pinewood pilot artwork incomplete; retaining original trees.")
+            return
+        var texture := load(path) as Texture2D
+        if texture == null:
+            return
+        loaded.append({"texture": texture, "height": height, "age": str(entry.get("age", "mature"))})
+    overhaul_trees = loaded
+    var shadow_path := OVERHAUL_ROOT + "contact_shadow.png"
+    if ResourceLoader.exists(shadow_path):
+        overhaul_shadow = load(shadow_path) as Texture2D
+
+func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_roads: Array, world_point: Vector2) -> bool:
+    if overhaul_trees.is_empty():
+        return false
+    var entry: Dictionary = overhaul_trees[posmod(selection, overhaul_trees.size())]
+    # Keep large canopies away from road approaches without moving the existing trunk.
+    if float(entry["height"]) > 300.0 and ForestLayout.near_route(world_point, nearby_roads, 210.0):
+        for offset in range(1, overhaul_trees.size()):
+            var candidate: Dictionary = overhaul_trees[posmod(selection + offset, overhaul_trees.size())]
+            if float(candidate["height"]) <= 300.0:
+                entry = candidate
+                break
+    var texture: Texture2D = entry["texture"]
+    var height: float = entry["height"]
+    var factor := height / float(texture.get_height())
+    if overhaul_shadow != null:
+        var shadow := Sprite2D.new()
+        shadow.name = "TreeContactShadow"
+        shadow.texture = overhaul_shadow
+        shadow.position = pos
+        shadow.scale = Vector2(texture.get_width() * factor * 0.44 / overhaul_shadow.get_width(), height * 0.12 / overhaul_shadow.get_height())
+        shadow.z_index = -1
+        parent.add_child(shadow)
+    var tree := Sprite2D.new()
+    tree.name = "OverhaulTree"
+    tree.texture = texture
+    tree.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+    tree.position = pos
+    tree.scale = Vector2.ONE * factor
+    tree.offset = Vector2(0, -texture.get_height() * 0.5)
+    parent.add_child(tree)
+    return true
 
 func _near_landmark(where: Vector2) -> bool:
     for landmark in LANDMARKS:
