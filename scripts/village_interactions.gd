@@ -751,7 +751,7 @@ func _make_villagers() -> void:
         npc.name = str(person["name"])
         npc.quest_available = npc.name == &"Elden" and _elden_has_offer()
         npc.position = person["pos"]
-        npc.z_index = 8
+        npc.z_index = player.z_index
         npc.artwork_height = player.character_art_height
         npc.player = player
         npc.route = PackedVector2Array(person["route"])
