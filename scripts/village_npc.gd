@@ -6,10 +6,13 @@ const ART := {
     &"Elden": preload("res://art/characters/original/elden.png"),
     &"Pip": preload("res://art/characters/original/pip.png"),
     &"Rowan": preload("res://art/characters/original/rowan.png"),
+    &"Darin": preload("res://art/characters/original/dark_elf.png"),
+    &"Lysa": preload("res://art/characters/stonehaven/townswoman.png"),
 }
 const TALK_RADIUS := 94.0
 
 var artwork_height: float
+var solid_patron := false
 var player: CharacterBody2D
 var route: PackedVector2Array
 var walk_speed := 45.0
@@ -31,7 +34,7 @@ var animation_phase := 0.0
 
 func _ready() -> void:
     motion_mode = MOTION_MODE_FLOATING
-    collision_layer = 0
+    collision_layer = 1 if solid_patron else 0
     var feet := CollisionShape2D.new()
     var shape := CircleShape2D.new()
     shape.radius = 9.0
