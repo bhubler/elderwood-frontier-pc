@@ -1019,7 +1019,8 @@ func _add_npc(key: String, where: Vector2, wardrobe := 0) -> Node2D:
             var visible_height := float(image.get_used_rect().size.y) if image != null else float(idle.get_height())
             var factor := 101.0 / maxf(visible_height, 1.0)
             actor_sprite.scale = Vector2.ONE * factor
-            actor_sprite.position.y = -39.0 * factor
+            var bottom := float(image.get_used_rect().end.y) if image != null else float(idle.get_height())
+            actor_sprite.position.y = 16.0 - (bottom - float(idle.get_height()) * 0.5) * factor
     return npc
 
 func _unhandled_input(event: InputEvent) -> void:
