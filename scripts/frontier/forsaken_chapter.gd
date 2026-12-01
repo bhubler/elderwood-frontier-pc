@@ -284,10 +284,10 @@ func _load_region(destination: String) -> void:
     if region == "stonehaven":
         _add_point("adventurers_guild", "Adventurer's Guild", Vector2(-260, 360))
         if PreparedManor.available():
-            var entrance := _civic_point("city_lord", Vector2(-264, -155))
+            var entrance := _manor_entrance()
             _add_point("lord_manor", "Enter Lord’s Manor", entrance)
             if previous == "lord_manor":
-                var arrival := entrance + Vector2(0, 65)
+                var arrival := entrance
                 player.position = CivicCity.safe_resume(civic_city_data, arrival) if civic_city_active else arrival
         else:
             _add_point("city_lord", "Stonehaven Lord", Vector2(-264, -155))
@@ -531,7 +531,9 @@ func _add_point(action: String, title: String, where: Vector2) -> Point:
     point.action_id = action
     point.title = title
     point.position = _civic_point(action, where)
-    if action == "ancient_ruin" and region == "east_pinewood":
+    if action == "lord_manor":
+        point.radius = 180.0
+    elif action == "ancient_ruin" and region == "east_pinewood":
         point.radius = 145.0
     elif civic_city_active and action == "main_gate":
         point.radius = 115.0
@@ -548,6 +550,8 @@ func _add_point(action: String, title: String, where: Vector2) -> Point:
         var hidden := action in ["hideout", "oath_vault", "goblin_hollow"] or region in ["cellar_gate", "hideout", "oath_vault"]
         var glow := InteractionArt.add_entrance_glow(point, Vector2.ZERO, hidden)
         glow.z_as_relative = false
+        if action == "lord_manor":
+            glow.z_index = 12
         if civic_city_active and action == "main_gate" and civic_city_data.get("perimeter", {}).has("textures"):
             # Keep the soft gold threshold light on the paving inside the arch.
             glow.position = CivicCity.world_point([1500, 2504]) - point.position
@@ -754,6 +758,35 @@ func _dress_stonehaven() -> void:
     for x in [-900, 66]:
         WorldCollision.box(props, "SouthRampart", Rect2(x, 470, 834, 29))
 
+func _manor_entrance() -> Vector2:
+    var old := _civic_point("city_lord", Vector2(-264, -155))
+    if not civic_city_active:
+        return old
+    # The legacy city_lord marker was designed for an NPC, not a building door.
+    # Prefer the actual manor footprint and place the interaction on its south apron.
+    var best := Rect2()
+    var distance := INF
+    for item: Dictionary in civic_city_data.get("objects", []):
+        var key := str(item.get("asset", "")).to_lower()
+        var rect: Variant = item.get("solid_rect")
+        if not rect is Array or rect.size() != 4:
+            continue
+        if not ("manor" in key or "lord" in key or "palace" in key):
+            continue
+        var footprint := CivicCity.rect_of(rect)
+        var d := footprint.get_center().distance_to(old)
+        if d < distance:
+            distance = d
+            best = footprint
+    var base := Vector2(best.get_center().x, best.end.y + 36.0) if best.has_area() else old + Vector2(0, 45)
+    for offset in [Vector2.ZERO, Vector2(0, 30), Vector2(40, 0), Vector2(-40, 0), Vector2(65, 30), Vector2(-65, 30), Vector2(0, 80)]:
+        var candidate: Vector2 = base + offset
+        if CivicCity.safe_resume(civic_city_data, candidate) == candidate:
+            print("Manor entrance: ", candidate, " legacy marker: ", old)
+            return candidate
+    print("Manor entrance fallback: ", old)
+    return old
+
 func _civic_point(action: String, fallback: Vector2) -> Vector2:
     return CivicCity.point(civic_city_data, action, fallback) if civic_city_active else fallback
 
@@ -956,6 +989,8 @@ func _unhandled_input(event: InputEvent) -> void:
         if player.position.distance_to(point.position) > point.radius:
             continue
         var hit := Rect2(point.position - Vector2(65, 54), Vector2(130, 66))
+        if point.action_id == "lord_manor":
+            hit = Rect2(point.position - Vector2(110, 210), Vector2(220, 245))
         if region == "graveyard" and point.action_id == "crypt_approach":
             hit = Rect2(point.position - Vector2(68, 105), Vector2(136, 116))
         if point.action_id == "cellar_gate" and region == "stonehaven":
