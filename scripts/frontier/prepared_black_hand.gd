@@ -15,10 +15,13 @@ static func install(parent: Node2D, room: String, player: Node2D) -> void:
     if room != "cellar_gate":
         var rune := Sprite2D.new()
         rune.texture = load(ROOT + "rune_decal.png")
-        rune.position = Vector2(0, 10)
+        rune.position = Vector2(-220, -62) if room == "hideout" else Vector2(0, 10)
         rune.scale = Vector2.ONE * minf(240.0 / rune.texture.get_width(), 150.0 / rune.texture.get_height())
         rune.z_index = -9
         parent.add_child(rune)
+    if room == "cellar_gate" and not data[room].any(func(e): return e["asset"] == "stairs"):
+        Collision.box(parent, "WestCellarWall", Rect2(-510, -230, 280, 520))
+        Collision.box(parent, "EastCellarWall", Rect2(230, -230, 280, 520))
     for entry: Dictionary in data[room]:
         var p := Node2D.new()
         p.position = Vector2(entry["x"], entry["y"])
