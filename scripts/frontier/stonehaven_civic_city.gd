@@ -62,7 +62,11 @@ static func load_city() -> Dictionary:
             return _load_failure("Missing interaction position: " + action)
     data["ground_texture"] = ground
     data["textures"] = textures
-    data["perimeter"] = _load_perimeter(textures)
+    data["perimeter"] = _load_refined_perimeter()
+    if not data["perimeter"].has("textures"):
+        var failure: String = str(data["perimeter"].get("load_error", "M8.3 not installed"))
+        data["perimeter"] = _load_perimeter(textures)
+        data["perimeter"]["refinement_error"] = failure
     print("Civic City v0.4 LOADED: %d objects, %d sprite textures." % [objects.size(), textures.size()])
     return data
 
@@ -224,10 +228,57 @@ static func _load_perimeter(city_textures: Dictionary) -> Dictionary:
         "Curtain_EW": wall, "Curtain_NS": side, "Rampart_Tower": tower, "South_Gate": gate
     }}
 
+# The refined pack uses independent, alpha-masked wall modules and a
+# deterministic offline layout. Old perimeter remains usable if a file is absent.
+const REFINED_ROOT := ROOT + "perimeter_v3/"
+
+static func _load_refined_perimeter() -> Dictionary:
+    var path := REFINED_ROOT + "perimeter.json"
+    if not FileAccess.file_exists(path):
+        return {"load_error": "M8.3 perimeter artwork not installed"}
+    var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not data is Dictionary or int(data.get("schema", 0)) != 3 or not _matches_pair(data.get("size", []), BOUNDS.size):
+        return {"load_error": "Invalid M8.3 perimeter manifest"}
+    var objects: Variant = data.get("objects", [])
+    var solids: Variant = data.get("solids", [])
+    if not objects is Array or objects.size() != 68 or not solids is Array or solids.size() != 15:
+        return {"load_error": "Incomplete M8.3 perimeter layout"}
+    var textures: Dictionary = {}
+    for item in objects:
+        if not item is Dictionary:
+            return {"load_error": "Invalid M8.3 placement"}
+        var asset := str(item.get("asset", ""))
+        if asset not in ["Curtain_EW_Heavy", "Curtain_NS_Heavy", "Corner_Bastion", "South_Gate_Heavy", "Side_Gate_Span"]:
+            return {"load_error": "Invalid M8.3 wall asset: " + asset}
+        if float(item.get("width", 0)) <= 0.0 or float(item.get("height", 0)) <= 0.0:
+            return {"load_error": "Invalid M8.3 wall dimensions"}
+        if not textures.has(asset):
+            var tex := _wall_texture(REFINED_ROOT + asset + ".png")
+            if tex == null:
+                return {"load_error": "Missing M8.3 texture: " + asset}
+            textures[asset] = tex
+    for rect in solids:
+        if not rect is Array or rect.size() != 4 or not rect_of(rect).has_area():
+            return {"load_error": "Invalid M8.3 collision section"}
+    var approach := _wall_texture(REFINED_ROOT + "South_Approach.png")
+    if approach == null or approach.get_size() != Vector2(300, 180):
+        return {"load_error": "Missing or invalid M8.3 south approach"}
+    data["approach"] = approach
+    data["textures"] = textures
+    return data
+
 static func install_perimeter(parent: Node2D, city: Dictionary, actor_z: int) -> bool:
     var data: Dictionary = city.get("perimeter", {})
     if not data.has("textures"):
         return false
+    if data.has("approach"):
+        var approach := Sprite2D.new()
+        approach.name = "SouthGateApproach"
+        approach.texture = data["approach"]
+        approach.centered = false
+        approach.position = world_point([1350, 2550])
+        approach.z_index = -8
+        parent.add_child(approach)
     for item in data["objects"]:
         var tex: Texture2D = data["textures"][item["asset"]]
         var foot := world_point([item["x"], item["y"]])
