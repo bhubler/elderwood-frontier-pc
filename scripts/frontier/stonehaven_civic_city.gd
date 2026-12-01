@@ -62,7 +62,7 @@ static func load_city() -> Dictionary:
             return _load_failure("Missing interaction position: " + action)
     data["ground_texture"] = ground
     data["textures"] = textures
-    data["perimeter"] = _load_perimeter()
+    data["perimeter"] = _load_perimeter(textures)
     print("Civic City v0.4 LOADED: %d objects, %d sprite textures." % [objects.size(), textures.size()])
     return data
 
@@ -141,50 +141,92 @@ static func install(parent: Node2D, data: Dictionary, actor_z: int) -> void:
         if rect is Array:
             Collision.box(parent, "CivicFootprint", rect_of(rect))
 
-# Optional prepared perimeter. The approved city stays intact if this pack is absent.
+# The layout is fixed to the validated M8.2 generator output. Keep the
+# layout in code so a missing optional JSON or PNG import cannot erase walls.
 const PERIMETER_ROOT := ROOT + "perimeter/"
 
-static func _load_perimeter() -> Dictionary:
-    var path := PERIMETER_ROOT + "perimeter.json"
-    if not FileAccess.file_exists(path):
-        push_warning("Stonehaven perimeter artwork is not installed.")
-        return {}
-    var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-    if not data is Dictionary or int(data.get("schema", 0)) != 1 or not _matches_pair(data.get("size", []), BOUNDS.size):
-        push_warning("Stonehaven perimeter manifest is invalid.")
-        return {}
-    var objects: Variant = data.get("objects", [])
-    var solids: Variant = data.get("solids", [])
-    if not objects is Array or objects.size() != 66 or not solids is Array or solids.size() != 15:
-        push_warning("Stonehaven perimeter manifest is incomplete.")
-        return {}
-    var textures: Dictionary = {}
-    for item in objects:
-        if not item is Dictionary:
-            return {}
-        var asset := str(item.get("asset", ""))
-        if asset not in ["Curtain_EW", "Curtain_NS", "Rampart_Tower", "South_Gate"]:
-            return {}
-        if float(item.get("width", 0)) <= 0.0 or float(item.get("height", 0)) <= 0.0:
-            return {}
-        if not textures.has(asset):
-            var filename := PERIMETER_ROOT + asset + ".png"
-            if not ResourceLoader.exists(filename):
-                push_warning("Missing perimeter texture: " + filename)
-                return {}
-            var texture := load(filename) as Texture2D
-            if texture == null:
-                return {}
-            textures[asset] = texture
-    for rect in solids:
-        if not rect is Array or rect.size() != 4 or not rect_of(rect).has_area():
-            return {}
-    data["textures"] = textures
-    return data
+static func _wall_texture(path: String) -> Texture2D:
+    if ResourceLoader.exists(path):
+        var tex := load(path) as Texture2D
+        if tex != null:
+            return tex
+    # Support local PNGs copied in before the editor has imported them.
+    if FileAccess.file_exists(path):
+        var image := Image.load_from_file(path)
+        if image != null and not image.is_empty():
+            return ImageTexture.create_from_image(image)
+    return null
+
+static func _perimeter_place(objects: Array, asset: String, x: float, y: float, width: float, height: float, flip := false) -> void:
+    objects.append({"asset": asset, "x": x, "y": y, "width": width, "height": height, "flip": flip})
+
+static func _perimeter_ew(objects: Array, a: float, b: float, y: float) -> void:
+    var count := ceili((b - a) / 350.0)
+    var length := (b - a) / count
+    for i in range(count):
+        _perimeter_place(objects, "Curtain_EW", a + (i + 0.5) * length, y, length + 2.0, 92.0)
+
+static func _perimeter_ns(objects: Array, x: float, a: float, b: float, flip: bool) -> void:
+    var count := ceili((b - a) / 122.0)
+    var length := (b - a) / count
+    for i in range(count):
+        _perimeter_place(objects, "Curtain_NS", x, a + (i + 1) * length, 58.0, length + 80.0, flip)
+        if i == 0:
+            objects[-1]["sort_y"] = a - 1.0 if a == 44.0 else a + 27.0
+
+static func _load_perimeter(city_textures: Dictionary) -> Dictionary:
+    var wall := _wall_texture(PERIMETER_ROOT + "Curtain_EW.png")
+    if wall == null:
+        wall = _wall_texture("res://art/stonehaven/curtain_wall.png")
+    var gate := _wall_texture(PERIMETER_ROOT + "South_Gate.png")
+    if gate == null:
+        gate = _wall_texture("res://art/stonehaven/gatehouse.png")
+    var side := _wall_texture(PERIMETER_ROOT + "Curtain_NS.png")
+    if side == null:
+        side = city_textures.get("Enclosure_wall_NS_76") as Texture2D
+    if side == null:
+        side = _wall_texture(ROOT + "sprites/Enclosure_wall_NS_76.png")
+    var tower := _wall_texture(PERIMETER_ROOT + "Rampart_Tower.png")
+    if tower == null and gate != null and gate.get_width() >= 145 and gate.get_height() >= 338:
+        var crop := AtlasTexture.new()
+        crop.atlas = gate
+        crop.region = Rect2(0, 0, 145, 338)
+        crop.filter_clip = true
+        tower = crop
+    var missing: PackedStringArray = []
+    if wall == null:
+        missing.append("curtain_wall.png")
+    if gate == null:
+        missing.append("gatehouse.png")
+    if side == null:
+        missing.append("Enclosure_wall_NS_76.png")
+    if tower == null:
+        missing.append("Rampart_Tower.png or compatible gatehouse")
+    if not missing.is_empty():
+        var reason := "Missing wall artwork: " + ", ".join(missing)
+        push_warning(reason)
+        return {"load_error": reason}
+    var objects: Array = []
+    var solids: Array = [[0, 0, 3000, 44], [0, 2486, 1435, 2520], [1565, 2486, 3000, 2520]]
+    _perimeter_ew(objects, 29.0, 2971.0, 44.0)
+    _perimeter_ew(objects, 29.0, 1329.5, 2520.0)
+    _perimeter_ew(objects, 1670.5, 2971.0, 2520.0)
+    _perimeter_place(objects, "South_Gate", 1500.0, 2520.0, 355.0, 355.0 * 338.0 / 560.0)
+    for x in [29.0, 2971.0]:
+        var flip: bool = x > 1500.0
+        for section in [Vector2(44, 925), Vector2(1135, 2520)]:
+            _perimeter_ns(objects, x, section.x, section.y, flip)
+            solids.append([x - 29.0, section.x, x + 29.0, section.y])
+        for y in [44.0, 925.0, 1163.0, 2520.0]:
+            _perimeter_place(objects, "Rampart_Tower", x, y, 92.0, 186.0, flip)
+            solids.append([maxf(0.0, x - 37.0), y - 28.0, minf(3000.0, x + 37.0), y])
+    return {"objects": objects, "solids": solids, "textures": {
+        "Curtain_EW": wall, "Curtain_NS": side, "Rampart_Tower": tower, "South_Gate": gate
+    }}
 
 static func install_perimeter(parent: Node2D, city: Dictionary, actor_z: int) -> bool:
     var data: Dictionary = city.get("perimeter", {})
-    if data.is_empty():
+    if not data.has("textures"):
         return false
     for item in data["objects"]:
         var tex: Texture2D = data["textures"][item["asset"]]
