@@ -506,7 +506,7 @@ func _add_point(action: String, title: String, where: Vector2) -> Point:
         var hidden := action in ["hideout", "oath_vault", "goblin_hollow"] or region in ["cellar_gate", "hideout", "oath_vault"]
         var glow := InteractionArt.add_entrance_glow(point, Vector2.ZERO, hidden)
         glow.z_as_relative = false
-        if civic_city_active and action == "main_gate" and not civic_city_data.get("perimeter", {}).is_empty():
+        if civic_city_active and action == "main_gate" and civic_city_data.get("perimeter", {}).has("textures"):
             # Keep the soft gold threshold light on the paving inside the arch.
             glow.position = CivicCity.world_point([1500, 2504]) - point.position
             glow.scale.x *= 0.75
@@ -959,6 +959,12 @@ func _process(_delta: float) -> void:
     hud.text = "%s  |  HP %d/%d  |  Mana %d/%d  |  Level %d\n%s\nLMB / Space attack  ·  RMB / F Fireball  ·  L grimoire  ·  Q summon  ·  J journal  ·  I inventory\n%s" % [
         Layouts.REGIONS[region]["title"], health, _effective_max_health(), floori(mana), State.MAX_MANA, state.level(), prompt, notice
     ]
+    if civic_city_active:
+        var perimeter: Dictionary = civic_city_data.get("perimeter", {})
+        if perimeter.has("load_error"):
+            hud.text += "\n" + str(perimeter["load_error"])
+        elif perimeter.has("textures"):
+            hud.text += "\nStonehaven M8.2.1: perimeter loaded (%d wall pieces)." % perimeter["objects"].size()
     if journal_panel.visible:
         journal_text.text = "%s\n%d XP  ·  %d unspent character points  ·  Conjuration rank %d (%d casts)\nBlack Hand reputation %d%s\n\nJ or Esc to close" % [
             state.journal() + "\n\nAdventurer's Guild\n" + state.guild_journal(), state.experience, state.training_points(),
