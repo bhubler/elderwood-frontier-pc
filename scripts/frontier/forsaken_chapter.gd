@@ -762,32 +762,10 @@ func _manor_entrance() -> Vector2:
     var old := _civic_point("city_lord", Vector2(-264, -155))
     if not civic_city_active:
         return old
-    # The legacy city_lord marker was designed for an NPC, not a building door.
-    # Prefer the actual manor footprint and place the interaction on its south apron.
-    var best := Rect2()
-    var distance := INF
-    for item: Dictionary in civic_city_data.get("objects", []):
-        var key := str(item.get("asset", "")).to_lower()
-        var rect: Variant = item.get("solid_rect")
-        if not rect is Array or rect.size() != 4:
-            continue
-        if not ("manor" in key or "lord" in key or "palace" in key):
-            continue
-        var footprint := CivicCity.rect_of(rect)
-        var d := footprint.get_center().distance_to(old)
-        if d < distance:
-            distance = d
-            best = footprint
-    var base := old + Vector2(0, -145)
-    # The actual playtest placed the former marker south of the fountain.
-    # Search around the front steps, not the southern edge of the estate.
-    for offset in [Vector2.ZERO, Vector2(0, 25), Vector2(40, 0), Vector2(-40, 0), Vector2(65, 25), Vector2(-65, 25), Vector2(0, -25), Vector2(0, 50)]:
-        var candidate: Vector2 = base + offset
-        if CivicCity.safe_resume(civic_city_data, candidate) == candidate:
-            print("Manor entrance: ", candidate, " legacy marker: ", old)
-            return candidate
-    print("Manor entrance fallback: ", old)
-    return old
+    # Calibrated from the actual M10.2 playtest: right side of front steps,
+    # north-east of the legacy fountain marker. Keep interaction placement
+    # independent of the conservative collision check used for spawn positions.
+    return old + Vector2(64, -104)
 
 func _civic_point(action: String, fallback: Vector2) -> Vector2:
     return CivicCity.point(civic_city_data, action, fallback) if civic_city_active else fallback
