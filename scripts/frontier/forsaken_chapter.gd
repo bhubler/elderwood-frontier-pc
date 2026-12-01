@@ -33,6 +33,7 @@ const Layouts = preload("res://scripts/frontier/chapter_regions.gd")
 const PinewoodWoodland := preload("res://scripts/frontier/pinewood_woodland.gd")
 const Overworld := preload("res://scripts/frontier/overworld_layout.gd")
 const CivicCity := preload("res://scripts/frontier/stonehaven_civic_city.gd")
+const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
 const ForestLayout := preload("res://scripts/forest_layout.gd")
 const WildernessTerrain := preload("res://scripts/wilderness_terrain.gd")
 const Floor = preload("res://scripts/frontier/region_floor.gd")
@@ -62,6 +63,8 @@ var stonehaven_terrain: WildernessTerrain
 var civic_city_data: Dictionary = {}
 var civic_city_active := false
 var civic_previous_sort := false
+var graveyard_exterior_sort := false
+var graveyard_previous_sort := false
 var forest_terrain: WildernessTerrain
 var forest_woodland: PinewoodWoodland
 var terrain_center := Vector2i(9999, 9999)
@@ -179,6 +182,11 @@ func _load_region(destination: String) -> void:
         _save_forest_patch_cache()
     if civic_city_active:
         y_sort_enabled = civic_previous_sort
+        props.y_sort_enabled = false
+    if previous == "graveyard" and graveyard_exterior_sort:
+        y_sort_enabled = graveyard_previous_sort
+        graveyard_exterior_sort = false
+    if previous in ["graveyard", "east_pinewood"]:
         props.y_sort_enabled = false
     civic_city_active = false
     region = destination
@@ -543,10 +551,16 @@ func _update_quest_markers() -> void:
 func _dress_region() -> void:
     match region:
         "graveyard":
+            graveyard_previous_sort = y_sort_enabled
+            graveyard_exterior_sort = StonehavenExterior.install_side(props, Vector2(408, 115), false, player.z_index)
+            if graveyard_exterior_sort:
+                y_sort_enabled = true
             _add_landmark("crypt", Layouts.NORTH + Vector2(-38, 5), 230.0)
             for where in [Vector2(-290, -112), Vector2(210, -110), Vector2(-161, 99), Vector2(253, 26), Vector2(345, 188)]:
                 _add_landmark("grave_markers", where, 118)
             for where in [Vector2(-490, -105), Vector2(477, -124), Vector2(-460, 255), Vector2(500, 245)]:
+                if graveyard_exterior_sort and where.x > 420.0:
+                    continue
                 _add_landmark("pine_grove", where, 175)
         "stonehaven":
             _dress_stonehaven()
@@ -795,8 +809,10 @@ func _dress_east_pinewood() -> void:
         for x in [-99, 99]:
             WorldCollision.box(props, "RuinButtress", Rect2(Ruins.ENTRANCE + Vector2(x - 30, -48), Vector2(60, 57)))
         WorldCollision.box(props, "RuinBackWall", Rect2(Ruins.ENTRANCE + Vector2(-129, -90), Vector2(258, 34)))
-    _add_art("res://art/wayfinding/trail_gate.png", Overworld.FOREST_WEST + Vector2(0, 27), 225)
-    _add_art("res://art/wayfinding/stonehaven_sign.png", Overworld.FOREST_WEST + Vector2(-132, 53), 88)
+    var fortified_exit := StonehavenExterior.install_side(props, Overworld.FOREST_WEST, true, player.z_index)
+    if not fortified_exit:
+        _add_art("res://art/wayfinding/trail_gate.png", Overworld.FOREST_WEST + Vector2(0, 27), 225)
+    _add_art("res://art/wayfinding/stonehaven_sign.png", Overworld.FOREST_WEST + (Vector2(78, 138) if fortified_exit else Vector2(-132, 53)), 88, 4 if fortified_exit else -1)
     _add_landmark("caravan", Overworld.CARAVAN, 350)
     _add_landmark("watchtower", Overworld.WATCH, 229)
     _add_landmark("crypt", Overworld.CRYPT, 260)
