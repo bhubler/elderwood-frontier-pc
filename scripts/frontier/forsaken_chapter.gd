@@ -36,6 +36,7 @@ const CivicCity := preload("res://scripts/frontier/stonehaven_civic_city.gd")
 const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
 const PreparedBlackHand := preload("res://scripts/frontier/prepared_black_hand.gd")
 var black_hand_art_active := false
+var previous_black_hand_vault_arrival := false
 const PreparedManor := preload("res://scripts/frontier/prepared_manor.gd")
 var manor_active := false
 var manor_return_position := Vector2.INF
@@ -189,6 +190,7 @@ func _ready() -> void:
 
 func _load_region(destination: String) -> void:
     var previous := region
+    previous_black_hand_vault_arrival = previous == "oath_vault"
     if black_hand_art_active:
         y_sort_enabled = false
         props.y_sort_enabled = false
@@ -610,10 +612,30 @@ func _dress_region() -> void:
     if black_hand_art_active:
         PreparedBlackHand.install(props, region, player)
         if region == "hideout":
-            veiled_agent = _add_npc("veiled_agent", Vector2(0, -70))
+            veiled_agent = _add_npc("veiled_agent", Vector2(-300, 70))
             if is_instance_valid(veiled_agent):
                 veiled_agent.autonomous_patrol = false
                 veiled_agent.z_index = player.z_index
+            for point in points:
+                if point.action_id == "veiled_agent":
+                    point.position = Vector2(-300, 70)
+                elif point.action_id == "oath_vault":
+                    point.position = Vector2(340, -225)
+                    # Move the existing glow with its parent interaction point.
+                    if previous_black_hand_vault_arrival:
+                        player.position = Vector2(340, -125)
+            _add_point("black_hand_oath", "Swear the Black Hand oath", Vector2(-220, -62))
+            _add_local_npc("sanctuary_leader", Vector2(300, -45), 0, "Black Hand Leader", "Magic is our hope of freedom. Learn its price before you wield its power.")
+            var leader: Node2D = local_npcs.get("sanctuary_leader_0")
+            if is_instance_valid(leader):
+                leader.autonomous_patrol = false
+                leader.z_index = player.z_index
+        elif region == "cellar_gate":
+            for i in range(2):
+                var guard := _add_npc("black_hand_guard", Vector2(-135 if i == 0 else 135, -25))
+                if is_instance_valid(guard):
+                    guard.autonomous_patrol = false
+                    guard.z_index = player.z_index
         return
     match region:
         "lord_manor":
@@ -1203,6 +1225,16 @@ func _nearest_point() -> Point:
     return nearest
 
 func _interact(action: String) -> void:
+    if action == "black_hand_oath":
+        if state.initiation == "complete":
+            notice = "Your oath has already been sworn."
+        elif state.finish_initiation():
+            inventory.remove_item(State.LEDGER)
+            notice = "You swear the oath. You are Black Hand now. (+10 reputation)"
+            _save()
+        else:
+            notice = "Speak to the Veiled Agent and recover the sealed ledger first."
+        return
     if local_npcs.has(action):
         if action.begins_with("guard_"):
             local_npcs[action].attack()
@@ -1434,6 +1466,10 @@ func _speak_to_agent() -> void:
                 veiled_agent, _accept_black_hand_initiation)
             return
         "active":
+            if black_hand_art_active and State.LEDGER in state.quest_items:
+                notice = "Veiled Agent — Take the sealed ledger to the oath altar in the northwest corner. Swear your oath there."
+                _show_speaker("Veiled Agent", veiled_agent)
+                return
             if state.finish_initiation():
                 inventory.remove_item(State.LEDGER)
                 notice = "Veiled Agent — You kept it sealed. You are Black Hand now. (+10 reputation)"
