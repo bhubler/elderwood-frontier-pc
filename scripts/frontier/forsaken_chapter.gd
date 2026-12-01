@@ -626,7 +626,7 @@ func _dress_region() -> void:
                     # Move the existing glow with its parent interaction point.
                     if previous_black_hand_vault_arrival:
                         player.position = Vector2(340, -125)
-            _add_point("black_hand_oath", "Swear the Black Hand oath", Vector2(-225, -118) if PreparedBlackHand.connected() else Vector2(-220, -62))
+            _add_point("black_hand_oath", "Swear the Black Hand oath", PreparedBlackHand.oath_position())
             _add_local_npc("sanctuary_leader", Vector2(300, -45), 0, "Black Hand Leader", "Magic is our hope of freedom. Learn its price before you wield its power.")
             var leader: Node2D = local_npcs.get("sanctuary_leader_0")
             if is_instance_valid(leader):
