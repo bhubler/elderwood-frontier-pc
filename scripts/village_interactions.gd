@@ -15,8 +15,8 @@ const EAST_PINEWOOD_TEST_TITLE := "East Pinewood · Test Shortcut"
 const PINEWOOD_ENTRANCE := Vector2(4, -670)
 const PINEWOOD_APPROACH_DISTANCE := 440.0
 const PINEWOOD_RELEASE_DISTANCE := 580.0
-const PINEWOOD_MAX_HEALTH := 14
-const PINEWOOD_MAX_MANA := 6.0
+const PINEWOOD_MAX_HEALTH := 100
+const PINEWOOD_MAX_MANA := 100.0
 const PINEWOOD_ENTRY_DISTANCE := 175.0
 const ROAD_REWARD := 35
 const RITE_WOLF_COUNT := 4
@@ -101,7 +101,7 @@ var forest: Node2D
 var pinewood_requested := false
 var chapter: Node2D
 var stonehaven_terrain_cache: TileMapLayer
-var gate_resources := Vector2.ZERO
+var gate_resources := Vector2(100, 100)
 const TravelMap := preload("res://scripts/frontier/travel_map.gd")
 const MapData := preload("res://scripts/frontier/travel_map_data.gd")
 var travel_map: TravelMap
@@ -710,7 +710,7 @@ func _drink_rite_potion(item_id: String) -> void:
     elif is_instance_valid(forest) and forest.active:
         var maximum := float(PINEWOOD_MAX_HEALTH) if is_health else PINEWOOD_MAX_MANA
         var old := float(forest.get(key))
-        var now := minf(maximum, old + (6.0 if is_health else 3.0))
+        var now := minf(maximum, old + (25.0 if is_health else 30.0))
         forest.set(key, int(now) if is_health else now)
         restored = now - old
     else:
@@ -942,6 +942,8 @@ func _mount_chapter() -> void:
         chapter.stonehaven_terrain = stonehaven_terrain_cache
         stonehaven_terrain_cache = null
     get_tree().root.add_child(chapter)
+    chapter.health = clampi(int(gate_resources.x), 1, chapter._effective_max_health())
+    chapter.mana = clampf(gate_resources.y, 0.0, 100.0)
     chapter.player.necromancer_appearance_enabled = player.necromancer_appearance_enabled
     chapter.player._choose_race(player.race)
     chapter.player.get_node("Camera2D").make_current()
@@ -952,6 +954,7 @@ func _restore_stonehaven_gate() -> void:
 func _restore_stonehaven_gate_now() -> void:
     if not is_instance_valid(chapter):
         return
+    gate_resources = Vector2(chapter.health, chapter.mana)
     _unmount_chapter()
     _prepare_pinewood(load(PINEWOOD_SCRIPT) as GDScript)
     forest.health = int(gate_resources.x)
