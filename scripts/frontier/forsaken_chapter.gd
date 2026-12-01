@@ -34,6 +34,9 @@ const PinewoodWoodland := preload("res://scripts/frontier/pinewood_woodland.gd")
 const Overworld := preload("res://scripts/frontier/overworld_layout.gd")
 const CivicCity := preload("res://scripts/frontier/stonehaven_civic_city.gd")
 const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
+const PreparedManor := preload("res://scripts/frontier/prepared_manor.gd")
+var manor_active := false
+var manor_previous_sort := false
 const PreparedGraveyard := preload("res://scripts/frontier/prepared_forsaken_graveyard.gd")
 const ForestLayout := preload("res://scripts/forest_layout.gd")
 const WildernessTerrain := preload("res://scripts/wilderness_terrain.gd")
@@ -181,6 +184,14 @@ func _ready() -> void:
 
 func _load_region(destination: String) -> void:
     var previous := region
+    if destination == "lord_manor" and not PreparedManor.available():
+        destination = "stonehaven"
+        notice = "Install the approved manor artwork package to enter the manor."
+    if manor_active:
+        y_sort_enabled = manor_previous_sort
+        props.y_sort_enabled = false
+        player.set_interior_visual_scale(1.0)
+        manor_active = false
     if previous == "east_pinewood" and destination != previous:
         _save_forest_patch_cache()
     if civic_city_active:
@@ -235,6 +246,12 @@ func _load_region(destination: String) -> void:
         if prepared_graveyard_data.is_empty():
             prepared_graveyard_data = PreparedGraveyard.load_data()
         prepared_graveyard_active = prepared_graveyard_data.has("ground_texture")
+    if region == "lord_manor":
+        manor_active = true
+        manor_previous_sort = y_sort_enabled
+        y_sort_enabled = true
+        props.y_sort_enabled = true
+        player.set_interior_visual_scale(1.3)
     var layout: Dictionary = Layouts.REGIONS[region]
     floor_art.ground = Color(layout["ground"])
     floor_art.region_id = region
@@ -266,7 +283,14 @@ func _load_region(destination: String) -> void:
         player.position = PreparedGraveyard.safe_position(prepared_graveyard_data, player.position)
     if region == "stonehaven":
         _add_point("adventurers_guild", "Adventurer's Guild", Vector2(-260, 360))
-        _add_point("city_lord", "Stonehaven Lord", Vector2(-264, -155))
+        if PreparedManor.available():
+            var entrance := _civic_point("city_lord", Vector2(-264, -155))
+            _add_point("lord_manor", "Enter Lord’s Manor", entrance)
+            if previous == "lord_manor":
+                var arrival := entrance + Vector2(0, 65)
+                player.position = CivicCity.safe_resume(civic_city_data, arrival) if civic_city_active else arrival
+        else:
+            _add_point("city_lord", "Stonehaven Lord", Vector2(-264, -155))
         _add_point("church_mentor", "Church of Stonehaven", Vector2(232, -155))
     if region == "east_pinewood" and "herbs" in state.guild_accepted:
         for index in range(10):
@@ -312,7 +336,7 @@ func _load_outdoor_terrain() -> void:
     floor_art.grass_backing = false
     floor_art.tiled_ground = false
     floor_art.z_index = -10
-    if civic_city_active or prepared_graveyard_active:
+    if civic_city_active or prepared_graveyard_active or manor_active:
         floor_art.hide()
         return
     if not ResourceLoader.exists(WildernessTerrain.TILESET_PATH):
@@ -560,6 +584,20 @@ func _update_quest_markers() -> void:
 
 func _dress_region() -> void:
     match region:
+        "lord_manor":
+            PreparedManor.install(props, player.z_index)
+            city_lord = _add_npc("noble", PreparedManor.LORD)
+            if is_instance_valid(city_lord):
+                city_lord.autonomous_patrol = false
+                city_lord.frames = PreparedManor.lord_frames()
+                var lord_sprite := city_lord.get_node("Sprite") as AnimatedSprite2D
+                lord_sprite.sprite_frames = city_lord.frames
+                var tex := city_lord.frames.get_frame_texture(&"idle", 0) as Texture2D
+                lord_sprite.scale = Vector2.ONE * 106.0 / float(tex.get_height())
+                lord_sprite.position = Vector2(0, -53)
+                lord_sprite.play(&"idle")
+                city_lord.z_index = player.z_index
+                WorldCollision.circle(city_lord, "LordFeet", Vector2.ZERO, 10.0)
         "graveyard":
             graveyard_previous_sort = y_sort_enabled
             graveyard_exterior_sort = StonehavenExterior.install_side(props, Vector2(408, 115), false, player.z_index)
@@ -681,7 +719,8 @@ func _dress_stonehaven() -> void:
     _add_local_npc("guard_spear", Vector2(722, 115))
     church_priest = _add_npc("priest", Vector2(238, -178))
     _add_local_npc("monk", Vector2(354, -118), 2)
-    city_lord = _add_npc("noble", Vector2(-255, -178))
+    if not PreparedManor.available():
+        city_lord = _add_npc("noble", Vector2(-255, -178))
     _add_local_npc("sweeper", Vector2(-212, 131), 2)
     _add_local_npc("dockhand", Vector2(403, 145), 5)
     guild_master = _add_npc("noble", Vector2(-260, 360), 2)
@@ -732,7 +771,8 @@ func _dress_civic_city() -> void:
     for role in ["blacksmith", "alchemist", "shopkeeper", "merchant_mage", "guard_sword", "guard_spear"]:
         _add_local_npc(role, _civic_npc(role))
     church_priest = _add_npc("priest", _civic_point("church_mentor", Vector2.ZERO))
-    city_lord = _add_npc("noble", _civic_point("city_lord", Vector2.ZERO))
+    if not PreparedManor.available():
+        city_lord = _add_npc("noble", _civic_point("city_lord", Vector2.ZERO))
     guild_master = _add_npc("noble", _civic_point("adventurers_guild", Vector2.ZERO), 2)
     for actor in [church_priest, city_lord, guild_master]:
         if is_instance_valid(actor):
@@ -1048,6 +1088,8 @@ func _on_summon_contact() -> void:
 
 func _bounded(where: Vector2) -> Vector2:
     var bounds := CivicCity.BOUNDS if civic_city_active else (Ruins.bounds(region) if Ruins.ROOMS.has(region) else Overworld.bounds(region, Floor.BOUNDS))
+    if manor_active:
+        bounds = PreparedManor.BOUNDS.grow(20)
     if prepared_graveyard_active:
         bounds = PreparedGraveyard.BOUNDS
     return where.clamp(bounds.position + Vector2(20, 28), bounds.end - Vector2(20, 20))
