@@ -12,6 +12,8 @@ const FORSAKEN_CHAPTER := "res://scenes/frontier/forsaken_chapter.tscn"
 const PINEWOOD_SCRIPT := "res://scripts/pinewood_forest.gd"
 const EAST_PINEWOOD_TEST_SIGN := Vector2(-255, 56)
 const EAST_PINEWOOD_TEST_TITLE := "East Pinewood · Test Shortcut"
+const BLACK_HAND_TEST_SIGN := Vector2(-505, 56)
+const BLACK_HAND_TEST_TITLE := "Black Hand · Test Shortcut"
 const PINEWOOD_ENTRANCE := Vector2(4, -670)
 const PINEWOOD_APPROACH_DISTANCE := 440.0
 const PINEWOOD_RELEASE_DISTANCE := 580.0
@@ -170,6 +172,10 @@ func _ready() -> void:
         sign.add_theme_color_override("font_color", Color("#ffda91"))
         sign.add_theme_constant_override("outline_size", 5)
         get_parent().add_child.call_deferred(sign)
+        var black_hand_sign := sign.duplicate() as Label
+        black_hand_sign.text = BLACK_HAND_TEST_TITLE
+        black_hand_sign.position = BLACK_HAND_TEST_SIGN - Vector2(112, 28)
+        get_parent().add_child.call_deferred(black_hand_sign)
     _show_message("Welcome to Elderwood Village. WASD to move, E to interact, I for inventory.", 5.0)
 
 func _make_interface() -> void:
@@ -878,6 +884,10 @@ func _nearby_route() -> Dictionary:
     elif inside_inn:
         if _near_inn_exit():
             return _route(Vector2(4200, 205), Rect2(4125, 156, 150, 75), "Elderwood Village", _leave_inn)
+    elif _near_black_hand_test_sign():
+        return _route(BLACK_HAND_TEST_SIGN,
+            Rect2(BLACK_HAND_TEST_SIGN - Vector2(112, 32), Vector2(224, 42)),
+            BLACK_HAND_TEST_TITLE, _enter_black_hand_test)
     elif _near_east_pinewood_test_sign():
         return _route(EAST_PINEWOOD_TEST_SIGN,
             Rect2(EAST_PINEWOOD_TEST_SIGN - Vector2(112, 32), Vector2(224, 42)),
@@ -1200,7 +1210,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
                 _talk_to_innkeeper()
         else:
             var nearest := _nearest_person()
-            if _near_east_pinewood_test_sign():
+            if _near_black_hand_test_sign():
+                _enter_black_hand_test()
+            elif _near_east_pinewood_test_sign():
                 _enter_east_pinewood_test()
             elif _near_pinewood_entrance() and not player.choosing_race:
                 _enter_pinewood()
@@ -1245,6 +1257,25 @@ func _pip_road_dialogue() -> String:
     return "%d %s still threatening our sheep in Pinewood Forest. Return when the village is safe." % [
         remaining, "wolf is" if remaining == 1 else "wolves are"
     ]
+
+func _near_black_hand_test_sign() -> bool:
+    return OS.has_feature("editor") and not player.choosing_race and not quest_offer.visible \
+        and player.global_position.distance_to(BLACK_HAND_TEST_SIGN) < 85.0
+
+func _enter_black_hand_test() -> void:
+    if OS.has_feature("editor"):
+        AreaTransition.run(get_tree(), _enter_black_hand_test_now)
+
+func _enter_black_hand_test_now() -> void:
+    if not OS.has_feature("editor") or is_instance_valid(chapter):
+        return
+    var scene := load(FORSAKEN_CHAPTER) as PackedScene
+    if scene == null:
+        return
+    chapter = scene.instantiate()
+    chapter.resume_region = "hideout"
+    chapter.resume_position = Vector2(0, 145)
+    _mount_chapter()
 
 func _near_east_pinewood_test_sign() -> bool:
     return OS.has_feature("editor") and not player.choosing_race and not quest_offer.visible \
