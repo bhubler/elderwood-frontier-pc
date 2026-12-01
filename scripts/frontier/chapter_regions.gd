@@ -38,6 +38,10 @@ const REGIONS := {
             ["cellar_gate", "Hidden Drainage Door", STONEHAVEN_DRAIN],
         ],
     },
+    "lord_manor": {
+        "title": "Stonehaven — Lord’s Manor", "ground": "#37271f",
+        "points": [["stonehaven", "Return to Stonehaven", EXIT], ["city_lord", "Lord of Stonehaven", Vector2(305, 72)]],
+    },
     "east_pinewood": {
         "title": "Pinewood Forest", "ground": "#293b30",
         "points": [
