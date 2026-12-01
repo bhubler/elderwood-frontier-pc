@@ -14,13 +14,14 @@ const WildernessTerrain := preload("res://scripts/wilderness_terrain.gd")
 const WildernessVegetation := preload("res://scripts/wilderness_vegetation.gd")
 const PaintedGround := preload("res://scripts/frontier/prepared_painted_ground.gd")
 const CorridorVisuals := preload("res://scripts/frontier/pinewood_corridor_visuals.gd")
+const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
 const STONEHAVEN_GATEHOUSE := preload("res://art/stonehaven/gatehouse.png")
 const STONEHAVEN_WALL := preload("res://art/stonehaven/curtain_wall.png")
 const MONSTER_ART := "res://art/pinewood/briar_wolves.png"
 const SOUTH_ENTRY := Vector2(0, 704)
 const SOUTH_EXIT := Vector2(0, 795)
 const SOUTH_GATE := Vector2(0, 835)
-const STONEHAVEN_DISTRICT_SIGN := Vector2(184, -794)
+const STONEHAVEN_DISTRICT_SIGN := Vector2(300, -794)
 const MAX_HEALTH := 14
 const MAX_MANA := 6.0
 const FIREBALL_COST := 2.0
@@ -37,6 +38,7 @@ var wolves: Array[Wolf] = []
 var defeated_wolves: Array[int] = []
 var trees: Array[Vector2] = []
 var boundary_trees: Array[Vector2] = []
+var refined_gate := false
 var using_bundle_terrain := false
 var using_bundle_trees := false
 var corridor_visuals: CorridorVisuals
@@ -61,16 +63,19 @@ var swing_overlay: Node2D
 var cast_effect: AnimatedSprite2D
 
 func _ready() -> void:
+	refined_gate = StonehavenExterior.install_south(self, player.z_index)
 	InteractionArt.add_entrance_glow(self, SOUTH_GATE)
 	InteractionArt.add_entrance_glow(self, Vector2(0, -640))
-	InteractionArt.add_entrance_glow(self, Vector2(0, -826))
+	if not refined_gate:
+		InteractionArt.add_entrance_glow(self, Vector2(0, -826))
 	WorldCollision.polygon(self, "ForestEdge", PackedVector2Array([
 		Vector2(-900, -920), Vector2(900, -920), Vector2(900, 870), Vector2(-900, 870)
 	]), CollisionPolygon2D.BUILD_SEGMENTS)
 	for offset in [-85, 85]:
 		WorldCollision.circle(self, "TrailGatePost", SOUTH_GATE + Vector2(offset, 0), 14.0)
-	WorldCollision.box(self, "StonehavenWestWall", Rect2(-900, -666, 800, 42))
-	WorldCollision.box(self, "StonehavenEastWall", Rect2(100, -666, 800, 42))
+	if not refined_gate:
+		WorldCollision.box(self, "StonehavenWestWall", Rect2(-900, -666, 800, 42))
+		WorldCollision.box(self, "StonehavenEastWall", Rect2(100, -666, 800, 42))
 	swing_overlay = Node2D.new()
 	swing_overlay.name = "SwingOverlay"
 	swing_overlay.z_index = 11
@@ -83,13 +88,16 @@ func _ready() -> void:
 	swing_overlay.add_child(cast_effect)
 	_place_trees()
 	_place_boundary_trees()
+	if refined_gate:
+		# The city-facing side is paved; woodland must not protrude through it.
+		boundary_trees = boundary_trees.filter(func(at: Vector2) -> bool: return at.y >= -624.0 or absf(at.x) >= 1500.0)
 	_load_wilderness_art()
 	var lettering := Node2D.new()
 	lettering.z_index = 3
 	lettering.draw.connect(func() -> void:
 		WayfindingArt.draw_landmark(lettering, SOUTH_GATE, WayfindingArt.ELDERWOOD_GATE)
 		WayfindingArt.draw_landmark(lettering, Vector2(-226, 269), WayfindingArt.STONEHAVEN_SIGN)
-		WayfindingArt.draw_landmark(lettering, STONEHAVEN_DISTRICT_SIGN, WayfindingArt.STONEHAVEN_SIGN)
+		WayfindingArt.draw_landmark(lettering, STONEHAVEN_DISTRICT_SIGN if refined_gate else Vector2(184, -794), WayfindingArt.STONEHAVEN_SIGN)
 	)
 	add_child(lettering)
 	_spawn_wolf(Vector2(-357, 127), 0)
@@ -439,7 +447,8 @@ func _draw() -> void:
 	if not using_bundle_trees:
 		for p in trees:
 			_draw_pine(p)
-	_draw_gate()
+	if not refined_gate:
+		_draw_gate()
 	if not using_bundle_trees:
 		for p in boundary_trees:
 			_draw_pine(p)
