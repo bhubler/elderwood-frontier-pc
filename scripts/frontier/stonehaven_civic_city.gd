@@ -260,10 +260,10 @@ static func _load_refined_perimeter() -> Dictionary:
     for rect in solids:
         if not rect is Array or rect.size() != 4 or not rect_of(rect).has_area():
             return {"load_error": "Invalid M8.3 collision section"}
-    var approach := _wall_texture(REFINED_ROOT + "South_Approach.png")
-    if approach == null or approach.get_size() != Vector2(300, 180):
-        return {"load_error": "Missing or invalid M8.3 south approach"}
-    data["approach"] = approach
+    # The exterior is dirt; the optional road texture must never prevent wall loading.
+    var dirt := _wall_texture(REFINED_ROOT + "Dirt_Approach.png")
+    if dirt != null and dirt.get_size() == Vector2(128, 400):
+        data["dirt_approach"] = dirt
     data["textures"] = textures
     return data
 
@@ -271,14 +271,25 @@ static func install_perimeter(parent: Node2D, city: Dictionary, actor_z: int) ->
     var data: Dictionary = city.get("perimeter", {})
     if not data.has("textures"):
         return false
-    if data.has("approach"):
-        var approach := Sprite2D.new()
-        approach.name = "SouthGateApproach"
-        approach.texture = data["approach"]
-        approach.centered = false
-        approach.position = world_point([1350, 2550])
-        approach.z_index = -8
-        parent.add_child(approach)
+    if data.has("dirt_approach"):
+        # Extend the existing woodland dirt outside the city, never its paving.
+        var south := Sprite2D.new()
+        south.name = "SouthGateDirtApproach"
+        south.texture = data["dirt_approach"]
+        south.scale = Vector2(2, 2)
+        south.position = world_point([1500, 2950])
+        south.z_index = -8
+        south.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+        parent.add_child(south)
+        var east := Sprite2D.new()
+        east.name = "EastGateDirtApproach"
+        east.texture = data["dirt_approach"]
+        east.scale = Vector2(2, 2)
+        east.rotation = -PI / 2.0
+        east.position = world_point([3400, 1030])
+        east.z_index = -8
+        east.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+        parent.add_child(east)
     for item in data["objects"]:
         var tex: Texture2D = data["textures"][item["asset"]]
         var foot := world_point([item["x"], item["y"]])
