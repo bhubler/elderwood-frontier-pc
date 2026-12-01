@@ -778,8 +778,10 @@ func _manor_entrance() -> Vector2:
         if d < distance:
             distance = d
             best = footprint
-    var base := Vector2(best.get_center().x, best.end.y + 36.0) if best.has_area() else old + Vector2(0, 45)
-    for offset in [Vector2.ZERO, Vector2(0, 30), Vector2(40, 0), Vector2(-40, 0), Vector2(65, 30), Vector2(-65, 30), Vector2(0, 80)]:
+    var base := old + Vector2(0, -145)
+    # The actual playtest placed the former marker south of the fountain.
+    # Search around the front steps, not the southern edge of the estate.
+    for offset in [Vector2.ZERO, Vector2(0, 25), Vector2(40, 0), Vector2(-40, 0), Vector2(65, 25), Vector2(-65, 25), Vector2(0, -25), Vector2(0, 50)]:
         var candidate: Vector2 = base + offset
         if CivicCity.safe_resume(civic_city_data, candidate) == candidate:
             print("Manor entrance: ", candidate, " legacy marker: ", old)
