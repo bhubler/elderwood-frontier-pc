@@ -22,8 +22,8 @@ const SOUTH_ENTRY := Vector2(0, 704)
 const SOUTH_EXIT := Vector2(0, 795)
 const SOUTH_GATE := Vector2(0, 835)
 const STONEHAVEN_DISTRICT_SIGN := Vector2(300, -794)
-const MAX_HEALTH := 14
-const MAX_MANA := 6.0
+const MAX_HEALTH := 100
+const MAX_MANA := 100.0
 const FIREBALL_COST := 2.0
 const FIREBALL_DAMAGE := 4
 const CAST_WINDUP_TIME := 0.18
@@ -42,6 +42,7 @@ var refined_gate := false
 var using_bundle_terrain := false
 var using_bundle_trees := false
 var corridor_visuals: CorridorVisuals
+var south_gate_art: Sprite2D
 var health := MAX_HEALTH
 var mana := MAX_MANA
 var cast_cooldown := 0.0
@@ -97,12 +98,19 @@ func _ready() -> void:
 	var lettering := Node2D.new()
 	lettering.z_index = 3
 	lettering.draw.connect(func() -> void:
-		WayfindingArt.draw_landmark(lettering, SOUTH_GATE, WayfindingArt.ELDERWOOD_GATE)
 		WayfindingArt.draw_landmark(lettering, Vector2(-226, 269), WayfindingArt.STONEHAVEN_SIGN)
 		if not refined_gate:
 			WayfindingArt.draw_landmark(lettering, Vector2(184, -794), WayfindingArt.STONEHAVEN_SIGN)
 	)
 	add_child(lettering)
+	var gate_texture := WayfindingArt._texture(WayfindingArt.ELDERWOOD_GATE)
+	if gate_texture != null:
+		south_gate_art = Sprite2D.new()
+		south_gate_art.texture = gate_texture
+		south_gate_art.centered = false
+		south_gate_art.position = SOUTH_GATE - Vector2(gate_texture.get_width() * 0.5, gate_texture.get_height())
+		south_gate_art.z_index = player.z_index + 1
+		add_child(south_gate_art)
 	if refined_gate:
 		var sign_texture := WayfindingArt._texture(WayfindingArt.STONEHAVEN_SIGN)
 		if sign_texture != null:
@@ -228,6 +236,8 @@ func _spawn_wolf(at: Vector2, variant: int) -> void:
 func _physics_process(delta: float) -> void:
 	if not active:
 		return
+	if is_instance_valid(south_gate_art):
+		south_gate_art.z_index = player.z_index + (1 if to_local(player.global_position).y + 16.0 < SOUTH_GATE.y else -1)
 	swing_cooldown = maxf(0.0, swing_cooldown - delta)
 	if swing_effect > 0.0:
 		swing_effect = maxf(0.0, swing_effect - delta)
