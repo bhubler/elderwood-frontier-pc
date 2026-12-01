@@ -13,7 +13,15 @@ var player: CharacterBody2D
 
 const WorldCollision := preload("res://scripts/world_collision.gd")
 
+const Architecture := preload("res://scripts/interior_architecture.gd")
+var prepared := false
+
 func _ready() -> void:
+    var architecture := Architecture.new()
+    prepared = architecture.prepare(self, player)
+    if prepared:
+        return
+    architecture.free()
     InteractionArt.add_entrance_glow(self, Vector2(0, 199))
     if ResourceLoader.exists(Terrain.TILESET_PATH):
         var tiles := Terrain.new()
@@ -47,6 +55,8 @@ func _ready() -> void:
     Prop.place(self, "manors/rug", Vector2(-2, 180), Vector2.ZERO, null, 1)
 
 func _draw() -> void:
+    if prepared:
+        return
     draw_rect(Rect2(-420,-270,840,540), Color("#201c1b"))
     draw_rect(Rect2(-390,-240,780,480), Color("#76553a"))
     for x in range(-380,390,65):
