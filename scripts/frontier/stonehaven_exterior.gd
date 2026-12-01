@@ -54,7 +54,7 @@ static func install_south(parent: Node2D, actor_z: int) -> bool:
     parent.y_sort_enabled = true
     # From the south edge of the actual city, not a newly tiled approximation.
     _ground(parent, data["ground"], Rect2(0, 1854, 3000, 696), SOUTH_ORIGIN)
-    _ground(parent, data["approach"], Rect2(0, 0, 300, 180), Vector2(-150, -624))
+    # City paving ends at the southern wall line (y = -624).
     for item in data["objects"]:
         if float(item["y"]) >= 2486.0 and str(item["asset"]) in ["Curtain_EW_Heavy", "South_Gate_Heavy", "Corner_Bastion"]:
             _wall(parent, data, item, SOUTH_ORIGIN, actor_z)
@@ -77,10 +77,7 @@ static func install_side(parent: Node2D, entrance: Vector2, east: bool, actor_z:
     var origin := Vector2(wall_x - edge_x, entrance.y - 1030.0)
     var source := Rect2(2360 if east else 0, 0, 640, 2550)
     _ground(parent, data["ground"], source, origin)
-    # Extend the actual east/west avenue to the interaction point outside the wall.
-    var apron := Rect2(2910 if east else 0, 925, 90, 210)
-    var apron_origin := Vector2(wall_x - 2910.0 if east else wall_x - 90.0, origin.y)
-    _ground(parent, data["ground"], apron, apron_origin)
+    # No stone apron outside the wall: the exterior road meets the threshold.
     for item in data["objects"]:
         var x := float(item["x"])
         if absf(x - (2971.0 if east else 29.0)) > 1.0:
