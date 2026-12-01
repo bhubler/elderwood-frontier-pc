@@ -75,22 +75,23 @@ static func install_side(parent: Node2D, entrance: Vector2, east: bool, actor_z:
     var wall_x := entrance.x - 90.0 if east else entrance.x + 90.0
     var edge_x := 3000.0 if east else 0.0
     var origin := Vector2(wall_x - edge_x, entrance.y - 1030.0)
-    var source := Rect2(2360 if east else 0, 360, 640, 1340)
+    var source := Rect2(2360 if east else 0, 0, 640, 2550)
     _ground(parent, data["ground"], source, origin)
+    # Extend the actual east/west avenue to the interaction point outside the wall.
+    var apron := Rect2(2910 if east else 0, 925, 90, 210)
+    var apron_origin := Vector2(wall_x - 2910.0 if east else wall_x - 90.0, origin.y)
+    _ground(parent, data["ground"], apron, apron_origin)
     for item in data["objects"]:
         var x := float(item["x"])
-        var y := float(item["y"])
         if absf(x - (2971.0 if east else 29.0)) > 1.0:
-            continue
-        if y < 360.0 or y > 1700.0:
             continue
         if str(item["asset"]) in ["Curtain_NS_Heavy", "Side_Gate_Span", "Corner_Bastion"]:
             _wall(parent, data, item, origin, actor_z)
     for rect in data["solids"]:
         if (east and float(rect[0]) < 2934.0) or (not east and float(rect[2]) > 66.0):
             continue
-        var top := maxf(float(rect[1]), 360.0)
-        var bottom := minf(float(rect[3]), 1700.0)
+        var top := float(rect[1])
+        var bottom := float(rect[3])
         if bottom > top:
             Collision.box(parent, "SideExteriorRampart", Rect2(origin + Vector2(float(rect[0]), top), Vector2(float(rect[2]) - float(rect[0]), bottom - top)))
     print("Stonehaven exterior: matching %s gate installed." % ("east" if east else "west"))
