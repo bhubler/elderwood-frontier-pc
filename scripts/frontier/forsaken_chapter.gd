@@ -618,7 +618,7 @@ func _dress_region() -> void:
                 veiled_agent.z_index = player.z_index
             for point in points:
                 if point.action_id == "cellar_gate" and PreparedBlackHand.connected():
-                    point.position = Vector2(0, 610)
+                    point.position = Vector2(0, 750) if PreparedBlackHand.deep_architecture() else Vector2(0, 610)
                 elif point.action_id == "veiled_agent":
                     point.position = Vector2(-300, 70)
                 elif point.action_id == "oath_vault":
@@ -634,11 +634,23 @@ func _dress_region() -> void:
                 leader.z_index = player.z_index
             if PreparedBlackHand.connected():
                 for i in range(2):
-                    var sentry := _add_npc("black_hand_guard", Vector2(-105 if i == 0 else 105, 450))
+                    var sentry := _add_npc("black_hand_guard", Vector2(-105 if i == 0 else 105, 610 if PreparedBlackHand.deep_architecture() else 450))
                     if is_instance_valid(sentry):
                         sentry.autonomous_patrol = false
+                        if PreparedBlackHand.deep_architecture():
+                            var texture := load(PreparedBlackHand.ROOT + "sentry_idle.png") as Texture2D
+                            var frames := SpriteFrames.new()
+                            frames.add_animation(&"idle")
+                            frames.add_frame(&"idle", texture)
+                            sentry.frames = frames
+                            var sentry_sprite := sentry.get_node("Sprite") as AnimatedSprite2D
+                            sentry_sprite.sprite_frames = frames
+                            sentry_sprite.scale = Vector2.ONE * 106.0 / float(texture.get_height())
+                            sentry_sprite.position = Vector2(0, -37)
+                            sentry_sprite.flip_h = i == 1
+                            sentry_sprite.play(&"idle")
                 if not previous_black_hand_vault_arrival and player.position.y >= 125.0 and player.position.y <= 160.0:
-                    player.position = Vector2(0, 535)
+                    player.position = Vector2(0, 695) if PreparedBlackHand.deep_architecture() else Vector2(0, 535)
         elif region == "cellar_gate" and not PreparedBlackHand.connected():
             for i in range(2):
                 var guard := _add_npc("black_hand_guard", Vector2(-135 if i == 0 else 135, -25))
@@ -1169,7 +1181,7 @@ func _on_summon_contact() -> void:
 func _bounded(where: Vector2) -> Vector2:
     var bounds := CivicCity.BOUNDS if civic_city_active else (Ruins.bounds(region) if Ruins.ROOMS.has(region) else Overworld.bounds(region, Floor.BOUNDS))
     if black_hand_art_active:
-        bounds = Rect2(-490, -245, 980, 883) if region == "hideout" and PreparedBlackHand.connected() else Rect2(-490, -245, 980, 515)
+        bounds = Rect2(-490, -245, 980, 1045) if region == "hideout" and PreparedBlackHand.deep_architecture() else (Rect2(-490, -245, 980, 883) if region == "hideout" and PreparedBlackHand.connected() else Rect2(-490, -245, 980, 515))
     if manor_active:
         bounds = PreparedManor.BOUNDS.grow(20)
     if prepared_graveyard_active:
