@@ -135,6 +135,10 @@ var people := [
 var villagers: Array[VillageNPC] = []
 var speaker: VillageNPC
 var interior: Node2D
+var innkeeper: VillageNPC
+const INNKEEPER_POSITION := Vector2(4478, -73)
+const INNKEEPER_SERVICE := Vector2(4478, 23)
+const INN_EXIT := Vector2(4200, 199)
 var return_position := Vector2.ZERO
 var previous_camera_zoom := Vector2.ONE
 
@@ -756,6 +760,11 @@ func _make_villagers() -> void:
         npc.player = player
         npc.route = PackedVector2Array(person["route"])
         npc.route.append(npc.position)
+        if npc.name == &"Mara":
+            innkeeper = npc
+            npc.position = INNKEEPER_POSITION
+            npc.route = PackedVector2Array()
+            npc.z_index = player.z_index - 2
         npc.pause_time = person["wait"]
         npc.walk_speed = person["speed"]
         villagers.append(npc)
@@ -807,7 +816,14 @@ func _process(_delta: float) -> void:
     elif in_forest:
         prompt.text = _pinewood_prompt()
     elif inside_inn:
-        prompt.text = "Wayfarer Inn — E near the doorway to leave | I inventory"
+        if is_instance_valid(innkeeper):
+            innkeeper.z_index = player.z_index + (1 if player.position.y < innkeeper.position.y else -2)
+        if _near_innkeeper():
+            prompt.text = "E — Talk to Mara (Innkeeper) | I inventory"
+        elif _near_inn_exit():
+            prompt.text = "E — Return to Elderwood Village | I inventory"
+        else:
+            prompt.text = "Wayfarer Inn — E near the doorway or reception | I inventory"
     else:
         var nearby := _nearest_person()
         if _near_pinewood_entrance():
@@ -846,7 +862,7 @@ func _nearby_route() -> Dictionary:
                 Rect2(forest.to_global(Vector2(-280, -962)), Vector2(560, 338)),
                 "Enter Stonehaven", _enter_stonehaven_district)
     elif inside_inn:
-        if player.position.distance_to(Vector2(4200, 120)) < 190.0:
+        if _near_inn_exit():
             return _route(Vector2(4200, 205), Rect2(4125, 156, 150, 75), "Elderwood Village", _leave_inn)
     elif _near_east_pinewood_test_sign():
         return _route(EAST_PINEWOOD_TEST_SIGN,
@@ -964,6 +980,12 @@ func _unhandled_input(event: InputEvent) -> void:
         var world_cursor: Vector2 = player.get_canvas_transform().affine_inverse() * event.position
         if not route.is_empty() and route.hit.has_point(world_cursor):
             route.action.call()
+            get_viewport().set_input_as_handled()
+            return
+    if inside_inn and event.button_index == MOUSE_BUTTON_LEFT and _near_innkeeper() and not inventory_open and not conversation_open:
+        var cursor_inn: Vector2 = player.get_canvas_transform().affine_inverse() * event.position
+        if Rect2(INNKEEPER_POSITION - Vector2(40, 80), Vector2(80, 100)).has_point(cursor_inn) or Rect2(INNKEEPER_SERVICE - Vector2(80, 90), Vector2(160, 100)).has_point(cursor_inn):
+            _talk_to_innkeeper()
             get_viewport().set_input_as_handled()
             return
     if not is_instance_valid(forest) or not forest.active or inventory_open or conversation_open:
@@ -1145,10 +1167,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
         elif is_instance_valid(forest) and forest.active:
             _activate_offered_route()
         elif inside_inn:
-            if player.position.distance_to(Vector2(4200, 120)) < 190.0:
+            if _near_inn_exit():
                 _leave_inn()
-            else:
-                show_person_dialogue("Mara · Innkeeper", "Make yourself at home. The fire is warm and the road can wait.", null, VillageNPC.ART[&"Mara"])
+            elif _near_innkeeper():
+                _talk_to_innkeeper()
         else:
             var nearest := _nearest_person()
             if _near_east_pinewood_test_sign():
@@ -1307,6 +1329,19 @@ func _nearest_person() -> int:
             distance = d
             best = i
     return best
+
+func _near_innkeeper() -> bool:
+    return inside_inn and is_instance_valid(innkeeper) and (player.position.distance_to(INNKEEPER_SERVICE) < 100.0 or player.position.distance_to(INNKEEPER_POSITION) < 100.0)
+
+func _near_inn_exit() -> bool:
+    return inside_inn and player.position.distance_to(INN_EXIT) < 90.0
+
+func _talk_to_innkeeper() -> void:
+    if not _near_innkeeper():
+        return
+    speaker = innkeeper
+    speaker.talking = true
+    show_person_dialogue("Mara · Innkeeper", "Make yourself at home. The fire is warm and the road can wait.", speaker, VillageNPC.ART[&"Mara"])
 
 func _enter_inn() -> void:
     AreaTransition.run(get_tree(), _enter_inn_now)
