@@ -34,6 +34,8 @@ const PinewoodWoodland := preload("res://scripts/frontier/pinewood_woodland.gd")
 const Overworld := preload("res://scripts/frontier/overworld_layout.gd")
 const CivicCity := preload("res://scripts/frontier/stonehaven_civic_city.gd")
 const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
+const PreparedBlackHand := preload("res://scripts/frontier/prepared_black_hand.gd")
+var black_hand_art_active := false
 const PreparedManor := preload("res://scripts/frontier/prepared_manor.gd")
 var manor_active := false
 var manor_return_position := Vector2.INF
@@ -187,6 +189,11 @@ func _ready() -> void:
 
 func _load_region(destination: String) -> void:
     var previous := region
+    if black_hand_art_active:
+        y_sort_enabled = false
+        props.y_sort_enabled = false
+        player.set_interior_visual_scale(1.0)
+        black_hand_art_active = false
     if destination == "lord_manor" and previous == "stonehaven":
         # Remember the actual reachable position used to enter the building.
         manor_return_position = player.position
@@ -255,6 +262,11 @@ func _load_region(destination: String) -> void:
     if region == "lord_manor":
         manor_active = true
         manor_previous_sort = y_sort_enabled
+        y_sort_enabled = true
+        props.y_sort_enabled = true
+        player.set_interior_visual_scale(1.3)
+    black_hand_art_active = PreparedBlackHand.available(region)
+    if black_hand_art_active:
         y_sort_enabled = true
         props.y_sort_enabled = true
         player.set_interior_visual_scale(1.3)
@@ -344,7 +356,7 @@ func _load_outdoor_terrain() -> void:
     floor_art.grass_backing = false
     floor_art.tiled_ground = false
     floor_art.z_index = -10
-    if civic_city_active or prepared_graveyard_active or manor_active:
+    if civic_city_active or prepared_graveyard_active or manor_active or black_hand_art_active:
         floor_art.hide()
         return
     if not ResourceLoader.exists(WildernessTerrain.TILESET_PATH):
@@ -595,6 +607,14 @@ func _update_quest_markers() -> void:
         ledger_ready or (state.mentorship_faction == "black_hand" and mentor_turn_in))
 
 func _dress_region() -> void:
+    if black_hand_art_active:
+        PreparedBlackHand.install(props, region, player)
+        if region == "hideout":
+            veiled_agent = _add_npc("veiled_agent", Vector2(0, -70))
+            if is_instance_valid(veiled_agent):
+                veiled_agent.autonomous_patrol = false
+                veiled_agent.z_index = player.z_index
+        return
     match region:
         "lord_manor":
             PreparedManor.install(props, player.z_index)
@@ -1106,6 +1126,8 @@ func _on_summon_contact() -> void:
 
 func _bounded(where: Vector2) -> Vector2:
     var bounds := CivicCity.BOUNDS if civic_city_active else (Ruins.bounds(region) if Ruins.ROOMS.has(region) else Overworld.bounds(region, Floor.BOUNDS))
+    if black_hand_art_active:
+        bounds = Rect2(-490, -245, 980, 515)
     if manor_active:
         bounds = PreparedManor.BOUNDS.grow(20)
     if prepared_graveyard_active:
