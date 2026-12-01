@@ -140,6 +140,8 @@ var health := MAX_HEALTH
 var mana := float(State.MAX_MANA)
 var attack_wait := 0.0
 var fireball: Fireball
+var hud_last_notice := ""
+var hud_notice_remaining := 0.0
 var notice := "The old road ends at the Forsaken Graveyard."
 var can_save := true
 var save_path := SAVE_PATH
@@ -1047,25 +1049,16 @@ func _process(_delta: float) -> void:
         enemy.target = null if blocked or health <= 0 or not _can_reach_enemy() else player
     inventory.update_resource_bars(health, _effective_max_health(), mana, State.MAX_MANA)
     var point := _nearest_point()
-    var prompt := "Approach a doorway or person to interact." if point == null else "E  %s" % point.title
-    hud.text = "%s  |  HP %d/%d  |  Mana %d/%d  |  Level %d\n%s\nLMB / Space attack  ·  RMB / F Fireball  ·  L grimoire  ·  Q summon  ·  J journal  ·  I inventory\n%s" % [
-        Layouts.REGIONS[region]["title"], health, _effective_max_health(), floori(mana), State.MAX_MANA, state.level(), prompt, notice
-    ]
-    if civic_city_active and region != "stonehaven":
-        var perimeter: Dictionary = civic_city_data.get("perimeter", {})
-        if perimeter.has("load_error"):
-            hud.text += "\n" + str(perimeter["load_error"])
-        elif perimeter.has("textures"):
-            if int(perimeter.get("schema", 0)) == 3:
-                hud.text += "\nStonehaven M8.3: fortified perimeter loaded (%d wall pieces)." % perimeter["objects"].size()
-            else:
-                hud.text += "\nStonehaven M8.2.1: perimeter loaded (%d wall pieces)." % perimeter["objects"].size()
-                if perimeter.has("refinement_error"):
-                    hud.text += "\n" + str(perimeter["refinement_error"])
-    if region == "stonehaven":
-        # Resource bars already show health and mana. Only contextual interaction
-        # hints belong on the city HUD; technical diagnostics stay in the console.
-        hud.text = "" if point == null or blocked else "E — %s" % point.title
+    # Shared campaign HUD: contextual interaction only, in every region.
+    # Keep gameplay feedback transient rather than permanently printing controls.
+    if notice != hud_last_notice:
+        hud_last_notice = notice
+        hud_notice_remaining = 4.0
+    hud_notice_remaining = maxf(0.0, hud_notice_remaining - _delta)
+    var hint := "" if point == null or blocked else "E — %s" % point.title
+    if not blocked and hud_notice_remaining > 0.0 and not notice.is_empty() and not notice.begins_with("Civic City") and not notice.begins_with("The old road ends"):
+        hint += ("\n" if not hint.is_empty() else "") + notice
+    hud.text = hint
     if journal_panel.visible:
         journal_text.text = "%s\n%d XP  ·  %d unspent character points  ·  Conjuration rank %d (%d casts)\nBlack Hand reputation %d%s\n\nJ or Esc to close" % [
             state.journal() + "\n\nAdventurer's Guild\n" + state.guild_journal(), state.experience, state.training_points(),
