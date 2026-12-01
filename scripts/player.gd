@@ -46,6 +46,22 @@ const DEFAULT_CHARACTER_ART_HEIGHT := 68.0
 const RACE_ART_FEET_Y := 18.0
 
 var character_art_height := DEFAULT_CHARACTER_ART_HEIGHT
+var interior_visual_scale := 1.0
+
+func set_interior_visual_scale(multiplier: float) -> void:
+    interior_visual_scale = multiplier
+    if race_sprite != null:
+        _refresh_character_appearance()
+        _animate_necromancer(0.0, false)
+        _update_sword_sprite()
+    if animated_sprite != null:
+        animated_sprite.scale = Vector2.ONE * 0.14 * multiplier
+        animated_sprite.position.y = 18.0 - 31.0 * multiplier
+    if cast_sprite != null:
+        cast_sprite.scale = Vector2.ONE * multiplier
+        cast_sprite.position.y = RACE_ART_FEET_Y - 39.0 * multiplier
+    queue_redraw()
+
 var race_sprite: Sprite2D
 var animated_sprite: Sprite2D
 var necromancer_sprite: Sprite2D
@@ -190,7 +206,7 @@ func _refresh_character_appearance() -> void:
     race_sprite.texture = race_texture
     race_sprite.visible = not necromancer_active and race_texture != null
     if race_sprite.visible:
-        var height := character_art_height
+        var height := character_art_height * interior_visual_scale
         race_sprite.scale = Vector2.ONE * (height / race_texture.get_height())
         race_sprite.position = Vector2(0, RACE_ART_FEET_Y - height / 2.0)
         race_sprite.flip_h = facing.x < 0.0
@@ -213,9 +229,9 @@ func _animate_necromancer(delta: float, moving: bool) -> void:
     necromancer_idle_clock += delta
     # A subtle living idle and step motion, not a fabricated directional sprite sheet.
     var motion: float = sin(stride) * 2.1 if moving else sin(necromancer_idle_clock * 2.1) * 0.75
-    necromancer_sprite.position = Vector2(0, -35 + motion)
+    necromancer_sprite.position = Vector2(0, 18.0 - 53.0 * interior_visual_scale + motion)
     necromancer_sprite.rotation = sin(stride) * 0.012 if moving else 0.0
-    necromancer_sprite.scale = Vector2.ONE * necromancer_scale
+    necromancer_sprite.scale = Vector2.ONE * necromancer_scale * interior_visual_scale
     if moving and absf(facing.x) > 0.15:
         necromancer_sprite.flip_h = facing.x < 0.0
 
@@ -318,7 +334,8 @@ func play_cast(direction: Vector2, windup: float) -> void:
         cast_sprite = AnimatedSprite2D.new()
         cast_sprite.sprite_frames = frames
         cast_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-        cast_sprite.position = Vector2(0, RACE_ART_FEET_Y - 39)
+        cast_sprite.position = Vector2(0, RACE_ART_FEET_Y - 39.0 * interior_visual_scale)
+        cast_sprite.scale = Vector2.ONE * interior_visual_scale
         add_child(cast_sprite)
         cast_sprite.animation_finished.connect(cancel_cast_pose)
     cast_sprite.flip_h = direction.x < 0.0
@@ -355,7 +372,7 @@ func _update_sword_sprite() -> void:
     var row := 1 if direction.y < -0.32 else 0
     sword_sprite.region_rect = Rect2(frame * SWORD_FRAME_SIZE, row * SWORD_FRAME_SIZE,
         SWORD_FRAME_SIZE, SWORD_FRAME_SIZE)
-    var scale_factor := character_art_height / SWORD_ART_BODY_HEIGHT
+    var scale_factor := character_art_height * interior_visual_scale / SWORD_ART_BODY_HEIGHT
     var idle_offset := Vector2.ZERO
     if not swinging:
         var base_feet_y := race_sprite.position.y + race_sprite.texture.get_height() * race_sprite.scale.y * 0.5
@@ -385,7 +402,7 @@ func _animate_combat_pose() -> void:
     race_sprite.position.x = 0.0
     race_sprite.rotation = 0.0
     if animated_sprite != null:
-        animated_sprite.position = Vector2(0, -13)
+        animated_sprite.position = Vector2(0, 18.0 - 31.0 * interior_visual_scale)
         animated_sprite.rotation = 0.0
     for sprite in [race_sprite, animated_sprite, necromancer_sprite]:
         if sprite == null:
