@@ -7,6 +7,12 @@ static func available(room: String) -> bool:
 static func connected() -> bool:
     return ResourceLoader.exists(ROOT + "oath_seal.png")
 
+static func dimensional_walls() -> bool:
+    return ResourceLoader.exists(ROOT + "wall_west_module.png")
+
+static func oath_position() -> Vector2:
+    return Vector2(-340, -118) if dimensional_walls() else (Vector2(-225, -118) if connected() else Vector2(-220, -62))
+
 static func install(parent: Node2D, room: String, player: Node2D) -> void:
     var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROOT + "rooms.json"))
     var shell := Sprite2D.new()
@@ -22,7 +28,7 @@ static func install(parent: Node2D, room: String, player: Node2D) -> void:
     if room != "cellar_gate":
         var rune := Sprite2D.new()
         rune.texture = load(ROOT + ("oath_seal.png" if room == "hideout" and connected() else "rune_decal.png"))
-        rune.position = (Vector2(-225, -118) if connected() else Vector2(-220, -62)) if room == "hideout" else Vector2(0, 10)
+        rune.position = oath_position() if room == "hideout" else Vector2(0, 10)
         rune.scale = Vector2.ONE * minf(205.0 / rune.texture.get_width(), 125.0 / rune.texture.get_height())
         rune.z_index = -9
         parent.add_child(rune)
