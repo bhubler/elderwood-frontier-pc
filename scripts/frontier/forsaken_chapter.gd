@@ -964,7 +964,12 @@ func _process(_delta: float) -> void:
         if perimeter.has("load_error"):
             hud.text += "\n" + str(perimeter["load_error"])
         elif perimeter.has("textures"):
-            hud.text += "\nStonehaven M8.2.1: perimeter loaded (%d wall pieces)." % perimeter["objects"].size()
+            if int(perimeter.get("schema", 0)) == 3:
+                hud.text += "\nStonehaven M8.3: fortified perimeter loaded (%d wall pieces)." % perimeter["objects"].size()
+            else:
+                hud.text += "\nStonehaven M8.2.1: perimeter loaded (%d wall pieces)." % perimeter["objects"].size()
+                if perimeter.has("refinement_error"):
+                    hud.text += "\n" + str(perimeter["refinement_error"])
     if journal_panel.visible:
         journal_text.text = "%s\n%d XP  ·  %d unspent character points  ·  Conjuration rank %d (%d casts)\nBlack Hand reputation %d%s\n\nJ or Esc to close" % [
             state.journal() + "\n\nAdventurer's Guild\n" + state.guild_journal(), state.experience, state.training_points(),
