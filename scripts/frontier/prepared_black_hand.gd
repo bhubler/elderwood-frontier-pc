@@ -20,6 +20,9 @@ static func oath_position() -> Vector2:
 
 static func install(parent: Node2D, room: String, player: Node2D) -> void:
     var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROOT + "rooms.json"))
+    # Prepared architecture uses the shared world collision layer.
+    if player is CharacterBody2D:
+        player.set_collision_mask_value(1, true)
     var shell := Sprite2D.new()
     shell.texture = load(ROOT + room + "_shell.png")
     shell.centered = false
@@ -48,6 +51,7 @@ static func install(parent: Node2D, room: String, player: Node2D) -> void:
         var p := Node2D.new()
         p.position = Vector2(entry["x"], entry["y"])
         p.z_index = player.z_index
+        p.set_meta("black_hand_depth_prop", true)
         parent.add_child(p)
         var sprite := Sprite2D.new()
         sprite.texture = load(ROOT + str(entry["asset"]) + ".png")
@@ -70,3 +74,11 @@ static func install(parent: Node2D, room: String, player: Node2D) -> void:
             flame.position = Vector2(0, sprite.position.y + 2)
             p.add_child(flame)
             flame.play(&"default")
+
+# Compare the player's physical feet, not the center of the actor image.
+static func update_depth(parent: Node2D, player: Node2D) -> void:
+    var feet := player.get_node_or_null("Feet") as Node2D
+    var foot_y := feet.global_position.y if feet != null else player.global_position.y
+    for child in parent.get_children():
+        if child is Node2D and child.has_meta("black_hand_depth_prop"):
+            child.z_index = player.z_index + (1 if foot_y < child.global_position.y else -1)
