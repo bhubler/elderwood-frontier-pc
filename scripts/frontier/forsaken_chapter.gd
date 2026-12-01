@@ -1113,6 +1113,8 @@ func _remove_emissary() -> void:
         emissary_actor = null
 
 func _process(_delta: float) -> void:
+    if black_hand_art_active:
+        PreparedBlackHand.update_depth(props, player)
     if region == "east_pinewood":
         _stream_east_pinewood()
     if inventory.inventory_open:
