@@ -617,20 +617,29 @@ func _dress_region() -> void:
                 veiled_agent.autonomous_patrol = false
                 veiled_agent.z_index = player.z_index
             for point in points:
-                if point.action_id == "veiled_agent":
+                if point.action_id == "cellar_gate" and PreparedBlackHand.connected():
+                    point.position = Vector2(0, 610)
+                elif point.action_id == "veiled_agent":
                     point.position = Vector2(-300, 70)
                 elif point.action_id == "oath_vault":
                     point.position = Vector2(340, -225)
                     # Move the existing glow with its parent interaction point.
                     if previous_black_hand_vault_arrival:
                         player.position = Vector2(340, -125)
-            _add_point("black_hand_oath", "Swear the Black Hand oath", Vector2(-220, -62))
+            _add_point("black_hand_oath", "Swear the Black Hand oath", Vector2(-225, -118) if PreparedBlackHand.connected() else Vector2(-220, -62))
             _add_local_npc("sanctuary_leader", Vector2(300, -45), 0, "Black Hand Leader", "Magic is our hope of freedom. Learn its price before you wield its power.")
             var leader: Node2D = local_npcs.get("sanctuary_leader_0")
             if is_instance_valid(leader):
                 leader.autonomous_patrol = false
                 leader.z_index = player.z_index
-        elif region == "cellar_gate":
+            if PreparedBlackHand.connected():
+                for i in range(2):
+                    var sentry := _add_npc("black_hand_guard", Vector2(-105 if i == 0 else 105, 450))
+                    if is_instance_valid(sentry):
+                        sentry.autonomous_patrol = false
+                if not previous_black_hand_vault_arrival and player.position.y >= 125.0 and player.position.y <= 160.0:
+                    player.position = Vector2(0, 535)
+        elif region == "cellar_gate" and not PreparedBlackHand.connected():
             for i in range(2):
                 var guard := _add_npc("black_hand_guard", Vector2(-135 if i == 0 else 135, -25))
                 if is_instance_valid(guard):
@@ -1001,6 +1010,16 @@ func _add_npc(key: String, where: Vector2, wardrobe := 0) -> Node2D:
                 npc.autonomous_patrol = false
                 break
     props.add_child(npc)
+    if black_hand_art_active:
+        npc.z_index = player.z_index
+        var actor_sprite := npc.get_node("Sprite") as AnimatedSprite2D
+        var idle := npc.frames.get_frame_texture(&"idle", 0) as Texture2D
+        if idle != null:
+            var image := idle.get_image()
+            var visible_height := float(image.get_used_rect().size.y) if image != null else float(idle.get_height())
+            var factor := 101.0 / maxf(visible_height, 1.0)
+            actor_sprite.scale = Vector2.ONE * factor
+            actor_sprite.position.y = -39.0 * factor
     return npc
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1149,7 +1168,7 @@ func _on_summon_contact() -> void:
 func _bounded(where: Vector2) -> Vector2:
     var bounds := CivicCity.BOUNDS if civic_city_active else (Ruins.bounds(region) if Ruins.ROOMS.has(region) else Overworld.bounds(region, Floor.BOUNDS))
     if black_hand_art_active:
-        bounds = Rect2(-490, -245, 980, 515)
+        bounds = Rect2(-490, -245, 980, 883) if region == "hideout" and PreparedBlackHand.connected() else Rect2(-490, -245, 980, 515)
     if manor_active:
         bounds = PreparedManor.BOUNDS.grow(20)
     if prepared_graveyard_active:
