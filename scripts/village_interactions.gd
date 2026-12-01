@@ -831,29 +831,29 @@ func _process(_delta: float) -> void:
             patron.z_index = player.z_index + (1 if patron.position.y > player.position.y else -1)
         var nearby_patron := _nearest_inn_patron()
         if nearby_patron >= 0:
-            prompt.text = "E — Talk to %s | I inventory" % INN_PATRONS[nearby_patron]["name"]
+            prompt.text = "E — Talk to %s" % INN_PATRONS[nearby_patron]["name"]
         elif _near_innkeeper():
-            prompt.text = "E — Talk to Mara (Innkeeper) | I inventory"
+            prompt.text = "E — Talk to Mara (Innkeeper)"
         elif _near_inn_exit():
-            prompt.text = "E — Return to Elderwood Village | I inventory"
+            prompt.text = "E — Return to Elderwood Village"
         else:
-            prompt.text = "Wayfarer Inn — E near the doorway or reception | I inventory"
+            prompt.text = ""
     else:
         var nearby := _nearest_person()
         if _near_pinewood_entrance():
-            prompt.text = "Click the gate or press E — Pinewood Forest | I inventory"
+            prompt.text = "Click the gate or press E — Pinewood Forest"
         elif player.position.distance_to(Vector2(-390, -190)) < 105.0:
-            prompt.text = "E — Enter the Wayfarer Inn | I inventory"
+            prompt.text = "E — Enter the Wayfarer Inn"
         elif nearby >= 0:
-            prompt.text = "E — Talk to %s (%s) | I inventory" % [people[nearby]["name"], people[nearby]["role"]]
+            prompt.text = "E — Talk to %s (%s)" % [people[nearby]["name"], people[nearby]["role"]]
         elif player.position.distance_to(Vector2(-390, -190)) < 155.0:
-            prompt.text = "E — Enter the Wayfarer Inn | I inventory"
+            prompt.text = "E — Enter the Wayfarer Inn"
         elif _elden_has_offer() and opening_greeting_shown:
-            prompt.text = "Objective: Speak to Elder Elden | I inventory"
+            prompt.text = "Objective: Speak to Elder Elden"
         elif guild_referral_accepted and playthrough_progress.get_value("chapter", "guild_rank", "") == "":
-            prompt.text = "Objective: Join the Adventurer’s Guild in Stonehaven | M map"
+            prompt.text = "Objective: Join the Adventurer’s Guild in Stonehaven"
         else:
-            prompt.text = "WASD move | E interact | I inventory"
+            prompt.text = ""
 
 func _route(anchor: Vector2, hit: Rect2, destination: String, action: Callable) -> Dictionary:
     return {"anchor": anchor, "hit": hit, "destination": destination, "action": action}
@@ -1333,17 +1333,16 @@ func _on_wolf_defeated(variant: int) -> void:
 
 func _pinewood_prompt() -> String:
     if forest.in_stonehaven():
-        return "Stonehaven Gate | Walk north, click the gate, or press E to enter"
-    var status := "LMB swing | RMB Fireball | I inventory"
+        return "E — Enter Stonehaven"
     if _near_forest_exit():
-        return "Click the gate or press E — Elderwood Village | " + status
+        return "E — Elderwood Village"
     if forest.to_local(player.global_position).distance_to(Vector2(0, -666)) < 178.0:
-        return "Click the gate, press E, or walk through — Stonehaven"
+        return "E — Enter Stonehaven"
     if road_quest == RoadQuest.ACTIVE:
         if forest.wolves.is_empty():
-            return "Return to Elder Elden | " + status
-        return "Rite of Manhood (%d/4) | %s" % [RITE_WOLF_COUNT - forest.wolves.size(), status]
-    return "Pinewood Forest | " + status
+            return "Return to Elder Elden"
+        return "Rite of Manhood (%d/4)" % (RITE_WOLF_COUNT - forest.wolves.size())
+    return ""
 
 func _nearest_person() -> int:
     if inside_inn:
