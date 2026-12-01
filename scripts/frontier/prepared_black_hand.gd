@@ -4,6 +4,9 @@ const Collision := preload("res://scripts/world_collision.gd")
 const ROOMS := ["cellar_gate", "hideout", "oath_vault"]
 static func available(room: String) -> bool:
     return room in ROOMS and FileAccess.file_exists(ROOT + "rooms.json") and ResourceLoader.exists(ROOT + room + "_shell.png")
+static func connected() -> bool:
+    return ResourceLoader.exists(ROOT + "oath_seal.png")
+
 static func install(parent: Node2D, room: String, player: Node2D) -> void:
     var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROOT + "rooms.json"))
     var shell := Sprite2D.new()
@@ -12,11 +15,15 @@ static func install(parent: Node2D, room: String, player: Node2D) -> void:
     shell.position = Vector2(-510, -360)
     shell.z_index = -10
     parent.add_child(shell)
+    if room == "hideout" and connected():
+        # Main chamber, narrow south passage and attached guardroom.
+        for rect in [Rect2(-510,-360,30,650), Rect2(480,-360,30,650), Rect2(-510,-360,1020,130), Rect2(-510,270,430,24), Rect2(80,270,430,24), Rect2(-510,294,430,66), Rect2(80,294,430,66), Rect2(-510,360,330,300), Rect2(180,360,330,300), Rect2(-180,638,360,22)]:
+            Collision.box(parent, "HideoutWall", rect)
     if room != "cellar_gate":
         var rune := Sprite2D.new()
-        rune.texture = load(ROOT + "rune_decal.png")
-        rune.position = Vector2(-220, -62) if room == "hideout" else Vector2(0, 10)
-        rune.scale = Vector2.ONE * minf(240.0 / rune.texture.get_width(), 150.0 / rune.texture.get_height())
+        rune.texture = load(ROOT + ("oath_seal.png" if room == "hideout" and connected() else "rune_decal.png"))
+        rune.position = (Vector2(-225, -118) if connected() else Vector2(-220, -62)) if room == "hideout" else Vector2(0, 10)
+        rune.scale = Vector2.ONE * minf(205.0 / rune.texture.get_width(), 125.0 / rune.texture.get_height())
         rune.z_index = -9
         parent.add_child(rune)
     if room == "cellar_gate" and not data[room].any(func(e): return e["asset"] == "stairs"):
@@ -44,7 +51,7 @@ static func install(parent: Node2D, room: String, player: Node2D) -> void:
                 frames.add_frame(&"default", load(ROOT + "candle_%d.png" % i))
             var flame := AnimatedSprite2D.new()
             flame.sprite_frames = frames
-            flame.scale = Vector2.ONE * 0.35
-            flame.position = Vector2(0, sprite.position.y + 6)
+            flame.scale = Vector2.ONE * 0.23
+            flame.position = Vector2(0, sprite.position.y + 2)
             p.add_child(flame)
             flame.play(&"default")
