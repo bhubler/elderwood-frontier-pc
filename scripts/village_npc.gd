@@ -10,6 +10,10 @@ const ART := {
     &"Lysa": preload("res://art/characters/stonehaven/townswoman.png"),
 }
 const TALK_RADIUS := 94.0
+const LYSA_FRAMES := preload("res://art/characters/stonehaven/townswoman.tres")
+var idle_frame := 0
+var idle_elapsed := 0.0
+var idle_textures: Array[Texture2D] = []
 
 var artwork_height: float
 var solid_patron := false
@@ -45,6 +49,26 @@ func _ready() -> void:
     var texture: Texture2D = ART.get(name)
     if texture == null:
         return
+    if name == &"Lysa":
+        # This source is a 4x3 sheet, not a standalone character texture.
+        # Crop each authored idle frame to a common opaque bounding rectangle.
+        var bounds := Rect2i()
+        for i in range(LYSA_FRAMES.get_frame_count(&"idle")):
+            var frame := LYSA_FRAMES.get_frame_texture(&"idle", i) as AtlasTexture
+            var used := frame.atlas.get_image().get_region(Rect2i(frame.region)).get_used_rect()
+            if used.has_area():
+                bounds = used if not bounds.has_area() else bounds.merge(used)
+        if bounds.has_area():
+            for i in range(LYSA_FRAMES.get_frame_count(&"idle")):
+                var frame := LYSA_FRAMES.get_frame_texture(&"idle", i) as AtlasTexture
+                var cropped := AtlasTexture.new()
+                cropped.atlas = frame.atlas
+                cropped.region = Rect2(Vector2(Rect2i(frame.region).position + bounds.position), Vector2(bounds.size))
+                cropped.filter_clip = true
+                idle_textures.append(cropped)
+            texture = idle_textures[0]
+        else:
+            texture = LYSA_FRAMES.get_frame_texture(&"idle", 0)
     var sprite := Sprite2D.new()
     sprite.name = "Artwork"
     sprite.texture = texture
@@ -64,6 +88,14 @@ func _physics_process(delta: float) -> void:
         _walk_route(delta)
 
     if artwork != null:
+        if not idle_textures.is_empty():
+            idle_elapsed += delta
+            var frame_duration := 1.0 / LYSA_FRAMES.get_animation_speed(&"idle")
+            if idle_elapsed >= frame_duration:
+                idle_elapsed = fmod(idle_elapsed, frame_duration)
+                idle_frame = (idle_frame + 1) % idle_textures.size()
+                artwork.texture = idle_textures[idle_frame]
+            return
         var walking := velocity.length_squared() > 1.0 and get_real_velocity().length_squared() > 1.0
         var animation_speed := 14.0 if walking else 2.8
         var lift := 2.6 if walking else 0.8
