@@ -36,6 +36,7 @@ const CivicCity := preload("res://scripts/frontier/stonehaven_civic_city.gd")
 const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
 const PreparedManor := preload("res://scripts/frontier/prepared_manor.gd")
 var manor_active := false
+var manor_return_position := Vector2.INF
 var manor_previous_sort := false
 const PreparedGraveyard := preload("res://scripts/frontier/prepared_forsaken_graveyard.gd")
 const ForestLayout := preload("res://scripts/forest_layout.gd")
@@ -184,6 +185,9 @@ func _ready() -> void:
 
 func _load_region(destination: String) -> void:
     var previous := region
+    if destination == "lord_manor" and previous == "stonehaven":
+        # Remember the actual reachable position used to enter the building.
+        manor_return_position = player.position
     if destination == "lord_manor" and not PreparedManor.available():
         destination = "stonehaven"
         notice = "Install the approved manor artwork package to enter the manor."
@@ -287,8 +291,10 @@ func _load_region(destination: String) -> void:
             var entrance := _manor_entrance()
             _add_point("lord_manor", "Enter Lord’s Manor", entrance)
             if previous == "lord_manor":
-                var arrival := entrance
-                player.position = CivicCity.safe_resume(civic_city_data, arrival) if civic_city_active else arrival
+                # A generic safe_resume fallback sends the player to the city plaza.
+                # The approach position was occupied by the player before entry.
+                player.position = manor_return_position if manor_return_position != Vector2.INF else entrance
+                manor_return_position = Vector2.INF
         else:
             _add_point("city_lord", "Stonehaven Lord", Vector2(-264, -155))
         _add_point("church_mentor", "Church of Stonehaven", Vector2(232, -155))
@@ -1045,7 +1051,7 @@ func _process(_delta: float) -> void:
     hud.text = "%s  |  HP %d/%d  |  Mana %d/%d  |  Level %d\n%s\nLMB / Space attack  ·  RMB / F Fireball  ·  L grimoire  ·  Q summon  ·  J journal  ·  I inventory\n%s" % [
         Layouts.REGIONS[region]["title"], health, _effective_max_health(), floori(mana), State.MAX_MANA, state.level(), prompt, notice
     ]
-    if civic_city_active:
+    if civic_city_active and region != "stonehaven":
         var perimeter: Dictionary = civic_city_data.get("perimeter", {})
         if perimeter.has("load_error"):
             hud.text += "\n" + str(perimeter["load_error"])
@@ -1056,6 +1062,10 @@ func _process(_delta: float) -> void:
                 hud.text += "\nStonehaven M8.2.1: perimeter loaded (%d wall pieces)." % perimeter["objects"].size()
                 if perimeter.has("refinement_error"):
                     hud.text += "\n" + str(perimeter["refinement_error"])
+    if region == "stonehaven":
+        # Resource bars already show health and mana. Only contextual interaction
+        # hints belong on the city HUD; technical diagnostics stay in the console.
+        hud.text = "" if point == null or blocked else "E — %s" % point.title
     if journal_panel.visible:
         journal_text.text = "%s\n%d XP  ·  %d unspent character points  ·  Conjuration rank %d (%d casts)\nBlack Hand reputation %d%s\n\nJ or Esc to close" % [
             state.journal() + "\n\nAdventurer's Guild\n" + state.guild_journal(), state.experience, state.training_points(),
