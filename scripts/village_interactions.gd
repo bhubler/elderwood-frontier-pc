@@ -136,6 +136,11 @@ var villagers: Array[VillageNPC] = []
 var speaker: VillageNPC
 var interior: Node2D
 var innkeeper: VillageNPC
+var inn_patrons: Array[VillageNPC] = []
+const INN_PATRONS := [
+    {"name": "Darin", "role": "Traveling adventurer", "position": Vector2(4020, -48), "words": "A warm meal and a dry bed. Better than another night beneath the pines."},
+    {"name": "Lysa", "role": "Village resident", "position": Vector2(4330, -92), "words": "Mara keeps a fine hearth. I come here whenever the evenings grow cold."}
+]
 const INNKEEPER_POSITION := Vector2(4478, -73)
 const INNKEEPER_SERVICE := Vector2(4478, 23)
 const INN_EXIT := Vector2(4200, 199)
@@ -765,6 +770,10 @@ func _make_villagers() -> void:
             npc.position = INNKEEPER_POSITION
             npc.route = PackedVector2Array()
             npc.z_index = player.z_index - 2
+            npc.artwork_height *= 1.3
+            npc.solid_patron = true
+            npc.hide()
+            npc.process_mode = Node.PROCESS_MODE_DISABLED
         npc.pause_time = person["wait"]
         npc.walk_speed = person["speed"]
         villagers.append(npc)
@@ -817,8 +826,13 @@ func _process(_delta: float) -> void:
         prompt.text = _pinewood_prompt()
     elif inside_inn:
         if is_instance_valid(innkeeper):
-            innkeeper.z_index = player.z_index + (1 if player.position.y < innkeeper.position.y else -2)
-        if _near_innkeeper():
+            innkeeper.z_index = player.z_index - 2
+        for patron in inn_patrons:
+            patron.z_index = player.z_index + (1 if patron.position.y > player.position.y else -1)
+        var nearby_patron := _nearest_inn_patron()
+        if nearby_patron >= 0:
+            prompt.text = "E — Talk to %s | I inventory" % INN_PATRONS[nearby_patron]["name"]
+        elif _near_innkeeper():
             prompt.text = "E — Talk to Mara (Innkeeper) | I inventory"
         elif _near_inn_exit():
             prompt.text = "E — Return to Elderwood Village | I inventory"
@@ -982,6 +996,14 @@ func _unhandled_input(event: InputEvent) -> void:
             route.action.call()
             get_viewport().set_input_as_handled()
             return
+    if inside_inn and event.button_index == MOUSE_BUTTON_LEFT and not inventory_open and not conversation_open:
+        var patron_cursor: Vector2 = player.get_canvas_transform().affine_inverse() * event.position
+        for i in range(inn_patrons.size()):
+            var patron := inn_patrons[i]
+            if player.position.distance_to(patron.position) < 95.0 and Rect2(patron.position - Vector2(35, 85), Vector2(70, 105)).has_point(patron_cursor):
+                _talk_to_patron(i)
+                get_viewport().set_input_as_handled()
+                return
     if inside_inn and event.button_index == MOUSE_BUTTON_LEFT and _near_innkeeper() and not inventory_open and not conversation_open:
         var cursor_inn: Vector2 = player.get_canvas_transform().affine_inverse() * event.position
         if Rect2(INNKEEPER_POSITION - Vector2(40, 80), Vector2(80, 100)).has_point(cursor_inn) or Rect2(INNKEEPER_SERVICE - Vector2(80, 90), Vector2(160, 100)).has_point(cursor_inn):
@@ -1169,6 +1191,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
         elif inside_inn:
             if _near_inn_exit():
                 _leave_inn()
+            elif _nearest_inn_patron() >= 0:
+                _talk_to_patron(_nearest_inn_patron())
             elif _near_innkeeper():
                 _talk_to_innkeeper()
         else:
@@ -1330,6 +1354,35 @@ func _nearest_person() -> int:
             best = i
     return best
 
+func _spawn_inn_patrons() -> void:
+    for data: Dictionary in INN_PATRONS:
+        var npc := VillageNPC.new()
+        npc.name = str(data["name"])
+        npc.position = data["position"]
+        npc.artwork_height = player.character_art_height * 1.3
+        npc.player = player
+        npc.route = PackedVector2Array()
+        npc.solid_patron = true
+        npc.z_index = player.z_index - 1
+        get_parent().add_child(npc)
+        inn_patrons.append(npc)
+
+func _nearest_inn_patron() -> int:
+    var best := -1
+    var distance := 95.0
+    for i in range(inn_patrons.size()):
+        var d := player.position.distance_to(inn_patrons[i].position)
+        if d < distance:
+            best = i
+            distance = d
+    return best
+
+func _talk_to_patron(index: int) -> void:
+    var data: Dictionary = INN_PATRONS[index]
+    speaker = inn_patrons[index]
+    speaker.talking = true
+    show_person_dialogue("%s · %s" % [data["name"], data["role"]], str(data["words"]), speaker, VillageNPC.ART.get(speaker.name))
+
 func _near_innkeeper() -> bool:
     return inside_inn and is_instance_valid(innkeeper) and (player.position.distance_to(INNKEEPER_SERVICE) < 100.0 or player.position.distance_to(INNKEEPER_POSITION) < 100.0)
 
@@ -1351,6 +1404,11 @@ func _enter_inn_now() -> void:
     inside_inn = true
     return_position = player.position
     player.position = Vector2(4200, 105)
+    player.set_interior_visual_scale(1.3)
+    if is_instance_valid(innkeeper):
+        innkeeper.show()
+        innkeeper.process_mode = Node.PROCESS_MODE_INHERIT
+    _spawn_inn_patrons()
     _show_message("The Wayfarer Inn — a warm refuge on the frontier. Walk south to the doorway and press E to leave.", 5.0)
 
 func _leave_inn() -> void:
@@ -1358,6 +1416,13 @@ func _leave_inn() -> void:
 
 func _leave_inn_now() -> void:
     inside_inn = false
+    player.set_interior_visual_scale(1.0)
+    if is_instance_valid(innkeeper):
+        innkeeper.hide()
+        innkeeper.process_mode = Node.PROCESS_MODE_DISABLED
+    for patron in inn_patrons:
+        patron.queue_free()
+    inn_patrons.clear()
     interior.queue_free()
     interior = null
     player.position = Vector2(-390, -140)
