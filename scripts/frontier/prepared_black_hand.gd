@@ -10,7 +10,12 @@ static func connected() -> bool:
 static func dimensional_walls() -> bool:
     return ResourceLoader.exists(ROOT + "wall_west_module.png")
 
+static func deep_architecture() -> bool:
+    return FileAccess.file_exists(ROOT + "depth_geometry.json") and ResourceLoader.exists(ROOT + "depth_hall_north.png")
+
 static func oath_position() -> Vector2:
+    if deep_architecture():
+        return Vector2(-340, -100)
     return Vector2(-340, -118) if dimensional_walls() else (Vector2(-225, -118) if connected() else Vector2(-220, -62))
 
 static func install(parent: Node2D, room: String, player: Node2D) -> void:
@@ -21,7 +26,11 @@ static func install(parent: Node2D, room: String, player: Node2D) -> void:
     shell.position = Vector2(-510, -360)
     shell.z_index = -10
     parent.add_child(shell)
-    if room == "hideout" and connected():
+    if room == "hideout" and deep_architecture():
+        var geometry: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROOT + "depth_geometry.json"))
+        for rect: Array in geometry["walls"]:
+            Collision.box(parent, "DepthWall", Rect2(rect[0], rect[1], rect[2], rect[3]))
+    elif room == "hideout" and connected():
         # Main chamber, narrow south passage and attached guardroom.
         for rect in [Rect2(-510,-360,30,650), Rect2(480,-360,30,650), Rect2(-510,-360,1020,130), Rect2(-510,270,430,24), Rect2(80,270,430,24), Rect2(-510,294,430,66), Rect2(80,294,430,66), Rect2(-510,360,330,300), Rect2(180,360,330,300), Rect2(-180,638,360,22)]:
             Collision.box(parent, "HideoutWall", rect)
