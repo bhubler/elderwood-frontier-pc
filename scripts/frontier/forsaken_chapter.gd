@@ -34,6 +34,7 @@ const PinewoodWoodland := preload("res://scripts/frontier/pinewood_woodland.gd")
 const Overworld := preload("res://scripts/frontier/overworld_layout.gd")
 const CivicCity := preload("res://scripts/frontier/stonehaven_civic_city.gd")
 const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
+const PreparedGraveyard := preload("res://scripts/frontier/prepared_forsaken_graveyard.gd")
 const ForestLayout := preload("res://scripts/forest_layout.gd")
 const WildernessTerrain := preload("res://scripts/wilderness_terrain.gd")
 const Floor = preload("res://scripts/frontier/region_floor.gd")
@@ -65,6 +66,8 @@ var civic_city_active := false
 var civic_previous_sort := false
 var graveyard_exterior_sort := false
 var graveyard_previous_sort := false
+var prepared_graveyard_data: Dictionary = {}
+var prepared_graveyard_active := false
 var forest_terrain: WildernessTerrain
 var forest_woodland: PinewoodWoodland
 var terrain_center := Vector2i(9999, 9999)
@@ -189,6 +192,7 @@ func _load_region(destination: String) -> void:
     if previous in ["graveyard", "east_pinewood"]:
         props.y_sort_enabled = false
     civic_city_active = false
+    prepared_graveyard_active = false
     region = destination
     ruin_walls.clear()
     if is_instance_valid(stonehaven_terrain):
@@ -227,6 +231,10 @@ func _load_region(destination: String) -> void:
             civic_previous_sort = y_sort_enabled
             y_sort_enabled = true
             props.y_sort_enabled = true
+    if region == "graveyard":
+        if prepared_graveyard_data.is_empty():
+            prepared_graveyard_data = PreparedGraveyard.load_data()
+        prepared_graveyard_active = prepared_graveyard_data.has("ground_texture")
     var layout: Dictionary = Layouts.REGIONS[region]
     floor_art.ground = Color(layout["ground"])
     floor_art.region_id = region
@@ -254,6 +262,8 @@ func _load_region(destination: String) -> void:
             player.position = CivicCity.safe_resume(civic_city_data, player.position)
         resume_position = Vector2.INF
     _dress_region()
+    if prepared_graveyard_active:
+        player.position = PreparedGraveyard.safe_position(prepared_graveyard_data, player.position)
     if region == "stonehaven":
         _add_point("adventurers_guild", "Adventurer's Guild", Vector2(-260, 360))
         _add_point("city_lord", "Stonehaven Lord", Vector2(-264, -155))
@@ -302,7 +312,7 @@ func _load_outdoor_terrain() -> void:
     floor_art.grass_backing = false
     floor_art.tiled_ground = false
     floor_art.z_index = -10
-    if civic_city_active:
+    if civic_city_active or prepared_graveyard_active:
         floor_art.hide()
         return
     if not ResourceLoader.exists(WildernessTerrain.TILESET_PATH):
@@ -553,6 +563,11 @@ func _dress_region() -> void:
         "graveyard":
             graveyard_previous_sort = y_sort_enabled
             graveyard_exterior_sort = StonehavenExterior.install_side(props, Vector2(408, 115), false, player.z_index)
+            if prepared_graveyard_active:
+                PreparedGraveyard.install(props, prepared_graveyard_data, player.z_index)
+                graveyard_exterior_sort = true
+                y_sort_enabled = true
+                return
             if graveyard_exterior_sort:
                 y_sort_enabled = true
             _add_landmark("crypt", Layouts.NORTH + Vector2(-38, 5), 230.0)
@@ -1033,6 +1048,8 @@ func _on_summon_contact() -> void:
 
 func _bounded(where: Vector2) -> Vector2:
     var bounds := CivicCity.BOUNDS if civic_city_active else (Ruins.bounds(region) if Ruins.ROOMS.has(region) else Overworld.bounds(region, Floor.BOUNDS))
+    if prepared_graveyard_active:
+        bounds = PreparedGraveyard.BOUNDS
     return where.clamp(bounds.position + Vector2(20, 28), bounds.end - Vector2(20, 20))
 
 func _unhandled_key_input(event: InputEvent) -> void:
