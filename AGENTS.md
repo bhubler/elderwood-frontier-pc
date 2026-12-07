@@ -45,6 +45,16 @@
 
 - Present quest-chain handoffs in the speaking NPC’s dialogue with an explicit Accept action. Keep pending offers available after dismissal. Show illustrated reward tiles with hover details when turning in quests.
 
+## Permanent interior generation standard (Black Hand M11.8)
+
+- Use the approved M11.8 Black Hand Sanctuary as the reference for first-pass interior architecture. Build straight square exterior faces and corners, with recessed/sloped inward-facing wall planes for elevated three-quarter depth. Align caps, returns and corridor junctions; keep physics independent of wall opacity.
+- Separate playable floor, structural walls, non-playable ground, scenic facades and decoration. Non-playable ground should use richer painted detail than walkable floor, never a duplicate painted room or full concept illustration masquerading as game output.
+- Classify walls by exposed compound perimeter versus internal subdivision, not simply by facing south. Exposed perimeter facades may carry detailed waterworks, sewers, carved rock, magical architecture or other setting-appropriate scenery. Internal south walls remain ordinary unless a specific feature is justified. Use prepared sprites or bounded shaders; inherit wall opacity where needed. Scenic objects do not create new gameplay mechanics or collision.
+- Place complete high-quality non-playable props close to room walls, reachable player sightlines and pockets between rooms. Use coherent storage groups, correct foot anchors, full transparent silhouettes and consistent player scale. Exclude walkable surfaces, doors, water and overlapping props. Keep distant unseen corners sparse. Validate at normal camera zoom, not only in overview.
+- Entrances require clear thresholds, enclosed stairs or equivalent visual boundaries and matching physical restrictions. Do not imply access to decorative ground.
+- Keep runtime lean: load only resources used by the active region, deduplicate identical assets, prepare art offline, and separate source atlases, generators, obsolete revisions and debug previews from shipped runtime. Do not generate terrain or art on entry. Check actual Godot load times separately from archive size.
+- Preserve existing campaign actors, inventory, combat, dialogue, progression, entrance/exit routes and saved games when installing prepared interiors. Validate resource references, collision, room reachability, wall fading, animations, and actual player-camera visibility. Keep third-party purchased assets local. Test normal entry and return before marking integrated content final.
+
 ## Permanent Elderwood Development Protocol
 
 - Implementation is the default. When the user says generate it, create it, make it, do it, or proceed, they mean actual implementation using reusable game assets, functional code, and generator systems.
