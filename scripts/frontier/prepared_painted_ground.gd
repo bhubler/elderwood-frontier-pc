@@ -38,7 +38,12 @@ func configure(routes: Array, root_path: String = ROOT, clip_ground: bool = fals
     resolution = int(parsed.get("resolution", 0))
     if chunk_size <= 0 or resolution <= 0 or not bounds.has_area():
         return false
-    grass = _load_texture(str(parsed.get("grass", "")))
+    # Explicit opt-in for byte-identical regional textures. Keep local manifests compatible.
+    var grass_resource := str(parsed.get("shared_grass", ""))
+    if grass_resource == ROOT + "grass.png" and ResourceLoader.exists(grass_resource):
+        grass = load(grass_resource) as Texture2D
+    else:
+        grass = _load_texture(str(parsed.get("grass", "")))
     if grass == null:
         return false
     for filename in parsed.get("atlases", []):

@@ -3,6 +3,7 @@
   "chunk": 512,
   "resolution": 256,
   "grass": "grass.png",
+  "shared_grass": "res://art/overhaul/environment/terrain/east_pinewood/grass.png",
   "atlases": [
     "roads_00.png"
   ],
