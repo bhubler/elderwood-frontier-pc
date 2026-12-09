@@ -47,6 +47,7 @@ static func install(parent: Node2D, room: String, player: Node2D) -> void:
     if room == "cellar_gate" and not data[room].any(func(e): return e["asset"] == "stairs"):
         Collision.box(parent, "WestCellarWall", Rect2(-510, -230, 280, 520))
         Collision.box(parent, "EastCellarWall", Rect2(230, -230, 280, 520))
+    var candle_frames: SpriteFrames
     for entry: Dictionary in data[room]:
         var p := Node2D.new()
         p.position = Vector2(entry["x"], entry["y"])
@@ -64,12 +65,13 @@ static func install(parent: Node2D, room: String, player: Node2D) -> void:
         if f.x > 0 and f.y > 0:
             Collision.box(p, "Footprint", Rect2(Vector2(-f.x/2,-f.y),f))
         if entry["asset"] == "wax_candles":
-            var frames := SpriteFrames.new()
-            frames.set_animation_speed(&"default", 6.0)
-            for i in range(4):
-                frames.add_frame(&"default", load(ROOT + "candle_%d.png" % i))
+            if candle_frames == null:
+                candle_frames = SpriteFrames.new()
+                candle_frames.set_animation_speed(&"default", 6.0)
+                for i in range(4):
+                    candle_frames.add_frame(&"default", load(ROOT + "candle_%d.png" % i))
             var flame := AnimatedSprite2D.new()
-            flame.sprite_frames = frames
+            flame.sprite_frames = candle_frames
             flame.scale = Vector2.ONE * 0.23
             flame.position = Vector2(0, sprite.position.y + 2)
             p.add_child(flame)

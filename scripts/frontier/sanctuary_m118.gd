@@ -41,6 +41,12 @@ static func at(p: Vector2) -> Vector2:
 static func point(a: Array) -> Vector2:
     return Vector2(float(a[0]), float(a[1]))
 
+static func _polygon_points(coordinates: Array) -> PackedVector2Array:
+    var poly := PackedVector2Array()
+    for p: Array in coordinates:
+        poly.append(point(p))
+    return poly
+
 func configure(player: Node2D) -> void:
     actor = player
     name = "SanctuaryM118"
@@ -122,14 +128,9 @@ func _ready() -> void:
     masks = _data("occlusion.json")
     actors = layout.actors
     for coordinates: Array in layout.walkable:
-        var poly := PackedVector2Array()
-        for p: Array in coordinates:
-            poly.append(point(p))
-        walkable.append(poly)
+        walkable.append(_polygon_points(coordinates))
     for coordinates: Array in layout.polygons:
-        var poly := PackedVector2Array()
-        for p: Array in coordinates:
-            poly.append(point(p))
+        var poly := _polygon_points(coordinates)
         polygons.append(poly)
         var body := StaticBody2D.new()
         body.collision_layer = 1
