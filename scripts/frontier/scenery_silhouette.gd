@@ -4,6 +4,7 @@ extends Sprite2D
 const INK := preload("res://scripts/frontier/scenery_silhouette.gdshader")
 const INTERVAL := 0.10
 const RANGE := 320.0
+static var _palette_materials: Dictionary = {}
 var _field: RefCounted
 var _source: Node2D
 var _anchor: Node2D
@@ -21,13 +22,24 @@ func configure(field: RefCounted, source: Node2D, anchor: Node2D, viewer: Node2D
     z_as_relative = false
     z_index = 80
     use_parent_material = false
-    var ink := ShaderMaterial.new()
-    ink.shader = INK
-    ink.set_shader_parameter("silhouette_color", color)
-    material = ink
+    if not _palette_materials.has(color):
+        var ink := ShaderMaterial.new()
+        ink.shader = INK
+        ink.set_shader_parameter("silhouette_color", color)
+        _palette_materials[color] = ink
+    material = _palette_materials[color]
     hide()
 
+func set_field(field: RefCounted) -> void:
+    _field = field
+    _clock = 0.0
+    hide()
+    set_process(field != null)
+
 func _process(delta: float) -> void:
+    if _field == null:
+        hide()
+        return
     if not is_instance_valid(_source) or not is_instance_valid(_anchor) or not is_instance_valid(_viewer):
         hide()
         return

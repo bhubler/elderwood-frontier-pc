@@ -146,6 +146,7 @@ const LOCAL_DIALOGUE := {
 }
 var summon: Node2D
 var summon_actor: Node2D
+var summon_silhouette: Sprite2D
 var summon_windup := 0.0
 var summon_remaining := 0.0
 var summon_attack_wait := 0.0
@@ -374,7 +375,22 @@ func _load_region(destination: String) -> void:
         if state.emissary_pending:
             _bring_emissary()
     summon.position = player.position + Vector2(34, 24)
+    _refresh_summon_visibility()
     player.get_node("Camera2D").reset_smoothing()
+
+func _refresh_summon_visibility() -> void:
+    var field: Occlusion = null
+    if civic_city_active:
+        field = civic_occlusion
+    elif region == "east_pinewood" and is_instance_valid(forest_woodland) and not forest_woodland.overhaul_trees.is_empty():
+        field = forest_woodland.occlusion
+    if not is_instance_valid(summon_actor):
+        return
+    summon.z_index = player.z_index if field != null else 6
+    if is_instance_valid(summon_silhouette):
+        summon_silhouette.call("set_field", field)
+    elif field != null:
+        summon_silhouette = field.watch(summon_actor.get_node("Sprite"), summon, player, Occlusion.SUMMON)
 
 func _load_outdoor_terrain() -> void:
     outdoor_terrain = null
@@ -2050,6 +2066,7 @@ func _cast_summon() -> void:
             summon_actor.autonomous_patrol = false
             summon_actor.attack_contact.connect(_on_summon_contact)
             summon.add_child(summon_actor)
+        _refresh_summon_visibility()
         _summon_effect(&"windup", player.position + Vector2(0, -18))
         state.record_summon()
         notice = "A skeleton rises for 35 seconds."

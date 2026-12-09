@@ -14,6 +14,7 @@ const WildernessTerrain := preload("res://scripts/wilderness_terrain.gd")
 const WildernessVegetation := preload("res://scripts/wilderness_vegetation.gd")
 const PaintedGround := preload("res://scripts/frontier/prepared_painted_ground.gd")
 const CorridorVisuals := preload("res://scripts/frontier/pinewood_corridor_visuals.gd")
+const Occlusion := preload("res://scripts/frontier/scenery_occlusion.gd")
 const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
 const STONEHAVEN_GATEHOUSE := preload("res://art/stonehaven/gatehouse.png")
 const STONEHAVEN_WALL := preload("res://art/stonehaven/curtain_wall.png")
@@ -225,7 +226,7 @@ func _spawn_wolf(at: Vector2, variant: int) -> void:
 	add_child(wolf)
 	if is_instance_valid(corridor_visuals) and is_instance_valid(wolf.artwork):
 		wolf.z_index = player.z_index
-		corridor_visuals.occlusion.watch(wolf.artwork, wolf, player, corridor_visuals.Occlusion.HOSTILE, wolf.can_show_silhouette)
+		corridor_visuals.occlusion.watch(wolf.artwork, wolf, player, Occlusion.HOSTILE, wolf.can_show_silhouette)
 	wolves.append(wolf)
 
 func _wolf_texture(variant: int) -> Texture2D:

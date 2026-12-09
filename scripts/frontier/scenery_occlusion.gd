@@ -65,7 +65,7 @@ func obscures(marker: Sprite2D, anchor: Node2D) -> bool:
             if not is_instance_valid(candidate) or seen.has(candidate):
                 continue
             seen[candidate] = true
-            if not candidate.is_visible_in_tree() or candidate.is_queued_for_deletion():
+            if not candidate.is_visible_in_tree() or candidate.is_queued_for_deletion() or candidate.modulate.a * candidate.self_modulate.a < 0.5:
                 continue
             # Supported scenery and actors are on the same sorted layer.
             # A tree with a foot anchor behind the actor must not reveal it.
