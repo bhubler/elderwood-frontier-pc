@@ -9,6 +9,12 @@ const FloorDressing := preload("res://scripts/frontier/pinewood_floor_dressing.g
 const StaticShadows := preload("res://scripts/frontier/pinewood_static_shadows.gd")
 const Occlusion := preload("res://scripts/frontier/scenery_occlusion.gd")
 var occlusion := Occlusion.new()
+const PLAYER_FADE_INTERVAL := 0.05
+const PLAYER_TREE_ALPHA := 0.18
+const PLAYER_FADE_SPEED := 7.0
+var _player_fade_clock := 0.0
+var _player_faded: Dictionary = {}
+var _player_covering: Dictionary = {}
 const CHUNK_SIZE := 880
 const OVERHAUL_ROOT := "res://art/overhaul/environment/vegetation/pinewood_pilot/"
 const LANDMARKS := [Layout.CARAVAN, Layout.WATCH, Layout.CRYPT, Layout.CABIN, Layout.SHRINE, Ruins.ENTRANCE + Vector2(0, -110)]
@@ -284,6 +290,52 @@ func _add_tree_footprint(parent: Node2D, center_pos: Vector2, radii: Vector2) ->
 func _sync_depth_sort() -> void:
     if is_instance_valid(depth_parent):
         depth_parent.y_sort_enabled = is_visible_in_tree() or original_y_sort
+    if not is_visible_in_tree():
+        _restore_player_trees()
+    _player_fade_clock = 0.0
+
+func _process(delta: float) -> void:
+    if not is_visible_in_tree() or not is_instance_valid(player) or not player.is_visible_in_tree() or not player.has_method("visibility_body_bounds"):
+        _restore_player_trees()
+        return
+    _player_fade_clock -= delta
+    if _player_fade_clock <= 0.0:
+        _player_fade_clock = PLAYER_FADE_INTERVAL
+        var body: Rect2 = player.call("visibility_body_bounds")
+        _player_covering.clear()
+        for tree in occlusion.player_covering_sprites(player, body):
+            _player_covering[tree] = true
+            if not _player_faded.has(tree):
+                _player_faded[tree] = tree.self_modulate.a
+    # Animate only the small set of trees that currently fade or recover.
+    for tree in _player_faded.keys():
+        if not is_instance_valid(tree):
+            _player_faded.erase(tree)
+            continue
+        var original: float = _player_faded[tree]
+        if not tree.is_visible_in_tree():
+            _restore_player_tree(tree)
+            continue
+        var covering := _player_covering.has(tree)
+        var target := original * PLAYER_TREE_ALPHA if covering else original
+        tree.self_modulate.a = move_toward(tree.self_modulate.a, target, delta * PLAYER_FADE_SPEED)
+        if not covering and is_equal_approx(tree.self_modulate.a, original):
+            _restore_player_tree(tree)
+
+func _restore_player_tree(tree: Sprite2D) -> void:
+    if _player_faded.has(tree):
+        if is_instance_valid(tree):
+            tree.self_modulate.a = _player_faded[tree]
+        _player_faded.erase(tree)
+    _player_covering.erase(tree)
+
+func _restore_player_trees() -> void:
+    for tree in _player_faded.keys():
+        if is_instance_valid(tree):
+            _restore_player_tree(tree)
+    _player_faded.clear()
+    _player_covering.clear()
+    _player_fade_clock = 0.0
 
 # Preview discrete lighting phases only; not a clock or a per-frame light.
 func cycle_lighting() -> String:
@@ -304,6 +356,8 @@ func _sync_ambient_visibility() -> void:
 func _sync_tree_visibility(chunk: Node2D, tree: Sprite2D) -> void:
     if is_instance_valid(tree):
         tree.visible = chunk.is_visible_in_tree()
+        if not tree.visible:
+            _restore_player_tree(tree)
 
 func _attach_floor_visual(chunk: Node2D, sprite: Sprite2D, local_anchor: Vector2) -> void:
     sprite.position = depth_parent.to_local(chunk.to_global(local_anchor))
@@ -337,12 +391,14 @@ func _release_chunk_visuals(chunk: Node2D) -> void:
         _release_tree_visual(sprite)
 
 func _release_tree_visual(tree: Sprite2D) -> void:
+    _restore_player_tree(tree)
     occlusion.unregister_sprite(tree)
     if is_instance_valid(tree) and not tree.is_queued_for_deletion():
         tree.queue_free()
     tree_visuals.erase(tree)
 
 func _exit_tree() -> void:
+    _restore_player_trees()
     occlusion.clear()
     for tree in tree_visuals:
         if is_instance_valid(tree) and not tree.is_queued_for_deletion():

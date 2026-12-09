@@ -49,6 +49,14 @@ const RACE_ART_FEET_Y := 18.0
 var character_art_height := DEFAULT_CHARACTER_ART_HEIGHT
 var interior_visual_scale := 1.0
 
+# Stable body probe for scenery visibility. Ignore the sword's reach, cast
+# effects and stride bob; those must not cause trees to flicker.
+func visibility_body_bounds() -> Rect2:
+    var height := character_art_height * interior_visual_scale
+    var width := clampf(height * 0.38, 20.0, 45.0)
+    var body := Rect2(-width * 0.5, RACE_ART_FEET_Y - height * 0.94, width, height * 0.90)
+    return global_transform * body
+
 func set_interior_visual_scale(multiplier: float) -> void:
     interior_visual_scale = multiplier
     if race_sprite != null:

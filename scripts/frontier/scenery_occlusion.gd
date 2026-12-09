@@ -58,24 +58,7 @@ func obscures(marker: Sprite2D, anchor: Node2D) -> bool:
         return false
     var rect := marker.get_rect()
     var world_bounds: Rect2 = marker.get_global_transform() * rect
-    var candidates: Array[Sprite2D] = []
-    var seen: Dictionary = {}
-    for key in _keys(world_bounds):
-        for candidate in _cells.get(key, []):
-            if not is_instance_valid(candidate) or seen.has(candidate):
-                continue
-            seen[candidate] = true
-            if not candidate.is_visible_in_tree() or candidate.is_queued_for_deletion() or candidate.modulate.a * candidate.self_modulate.a < 0.5:
-                continue
-            # Supported scenery and actors are on the same sorted layer.
-            # A tree with a foot anchor behind the actor must not reveal it.
-            if candidate.z_index < anchor.z_index:
-                continue
-            if candidate.z_index == anchor.z_index and candidate.global_position.y <= anchor.global_position.y:
-                continue
-            var cover: Rect2 = candidate.get_global_transform() * candidate.get_rect()
-            if cover.intersects(world_bounds):
-                candidates.append(candidate)
+    var candidates := _foreground_candidates(world_bounds, anchor, false)
     if candidates.is_empty():
         return false
     # Test real sprite coverage, not just large transparent canopy rectangles.
@@ -96,3 +79,45 @@ func obscures(marker: Sprite2D, anchor: Node2D) -> bool:
     # Ignore a tiny leaf crossing a corner; retain the whole readable silhouette
     # when a meaningful part of the actor or item is concealed.
     return opaque > 0 and covered >= 1 and float(covered) / float(opaque) >= 0.30
+
+# Use the same depth and spatial lookup for both visibility modes. The player
+# must keep detecting trees after they fade, or their alpha would oscillate.
+func _foreground_candidates(world_bounds: Rect2, anchor: Node2D, include_faded: bool) -> Array[Sprite2D]:
+    var candidates: Array[Sprite2D] = []
+    var seen: Dictionary = {}
+    for key in _keys(world_bounds):
+        for candidate in _cells.get(key, []):
+            if not is_instance_valid(candidate) or seen.has(candidate):
+                continue
+            seen[candidate] = true
+            if not candidate.is_visible_in_tree() or candidate.is_queued_for_deletion():
+                continue
+            if not include_faded and candidate.modulate.a * candidate.self_modulate.a < 0.5:
+                continue
+            # Supported scenery and actors are on the same sorted layer.
+            # A tree with a foot anchor behind the actor must not reveal it.
+            if candidate.z_index < anchor.z_index:
+                continue
+            if candidate.z_index == anchor.z_index and candidate.global_position.y <= anchor.global_position.y:
+                continue
+            var cover: Rect2 = candidate.get_global_transform() * candidate.get_rect()
+            if cover.intersects(world_bounds):
+                candidates.append(candidate)
+    return candidates
+
+func player_covering_sprites(anchor: Node2D, body_bounds: Rect2) -> Array[Sprite2D]:
+    var result: Array[Sprite2D] = []
+    if not body_bounds.has_area():
+        return result
+    for candidate in _foreground_candidates(body_bounds, anchor, true):
+        # Stable torso/head probe independent of the current artwork frame.
+        # Ignore sparse leaf edges but fade every overlapping foreground tree.
+        var hits := 0
+        for y in range(5):
+            for x in range(3):
+                var world := body_bounds.position + body_bounds.size * Vector2((x + 0.5) / 3.0, (y + 0.5) / 5.0)
+                if candidate.is_pixel_opaque(candidate.to_local(world)):
+                    hits += 1
+        if hits >= 2:
+            result.append(candidate)
+    return result

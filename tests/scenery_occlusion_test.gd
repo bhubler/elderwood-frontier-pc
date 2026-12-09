@@ -27,7 +27,22 @@ func _run() -> void:
     var ok := field.obscures(sprite, actor)
     if not ok:
         push_error("Expected foreground coverage")
+    var probe := Rect2(-15, -25, 30, 50)
+    if not field.player_covering_sprites(actor, probe).has(tree):
+        push_error("Expected player tree fade coverage")
+        ok = false
+    tree.self_modulate.a = 0.18
+    if not field.player_covering_sprites(actor, probe).has(tree):
+        push_error("Faded tree must remain in the player query")
+        ok = false
+    if field.obscures(sprite, actor):
+        push_error("Faded tree should not produce an enemy silhouette")
+        ok = false
+    tree.self_modulate.a = 1.0
     tree.hide()
+    if not field.player_covering_sprites(actor, probe).is_empty():
+        push_error("Hidden tree must not cover the player")
+        ok = false
     if field.obscures(sprite, actor):
         push_error("Hidden scenery must not cover")
         ok = false
