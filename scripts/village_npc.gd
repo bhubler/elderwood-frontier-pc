@@ -15,6 +15,7 @@ const LYSA_FRAMES := preload("res://art/characters/stonehaven/townswoman.tres")
 var idle_frame := 0
 var idle_elapsed := 0.0
 var idle_textures: Array[Texture2D] = []
+static var _lysa_idle_cache: Array[Texture2D] = []
 
 var artwork_height: float
 var solid_patron := false
@@ -44,22 +45,8 @@ func _ready() -> void:
     if texture == null:
         return
     if name == &"Lysa":
-        # This source is a 4x3 sheet, not a standalone character texture.
-        # Crop each authored idle frame to a common opaque bounding rectangle.
-        var bounds := Rect2i()
-        for i in range(LYSA_FRAMES.get_frame_count(&"idle")):
-            var frame := LYSA_FRAMES.get_frame_texture(&"idle", i) as AtlasTexture
-            var used := frame.atlas.get_image().get_region(Rect2i(frame.region)).get_used_rect()
-            if used.has_area():
-                bounds = used if not bounds.has_area() else bounds.merge(used)
-        if bounds.has_area():
-            for i in range(LYSA_FRAMES.get_frame_count(&"idle")):
-                var frame := LYSA_FRAMES.get_frame_texture(&"idle", i) as AtlasTexture
-                var cropped := AtlasTexture.new()
-                cropped.atlas = frame.atlas
-                cropped.region = Rect2(Vector2(Rect2i(frame.region).position + bounds.position), Vector2(bounds.size))
-                cropped.filter_clip = true
-                idle_textures.append(cropped)
+        idle_textures = _lysa_idle_frames()
+        if not idle_textures.is_empty():
             texture = idle_textures[0]
         else:
             texture = LYSA_FRAMES.get_frame_texture(&"idle", 0)
@@ -73,6 +60,37 @@ func _ready() -> void:
     sprite.position = Vector2(0, 15.0 - height / 2.0)
     add_child(sprite)
     artwork = sprite
+
+# Reuse immutable atlas regions; each actor keeps its own idle timer and frame index.
+static func _lysa_idle_frames() -> Array[Texture2D]:
+    if not _lysa_idle_cache.is_empty():
+        return _lysa_idle_cache
+    var count := LYSA_FRAMES.get_frame_count(&"idle")
+    if count == 0:
+        return _lysa_idle_cache
+    var first := LYSA_FRAMES.get_frame_texture(&"idle", 0) as AtlasTexture
+    if first == null or first.atlas == null:
+        return _lysa_idle_cache
+    var source := first.atlas.get_image()
+    if source == null:
+        return _lysa_idle_cache
+    var bounds := Rect2i()
+    for i in range(count):
+        var frame := LYSA_FRAMES.get_frame_texture(&"idle", i) as AtlasTexture
+        if frame == null or frame.atlas != first.atlas:
+            return _lysa_idle_cache
+        var used := source.get_region(Rect2i(frame.region)).get_used_rect()
+        if used.has_area():
+            bounds = used if not bounds.has_area() else bounds.merge(used)
+    if bounds.has_area():
+        for i in range(count):
+            var frame := LYSA_FRAMES.get_frame_texture(&"idle", i) as AtlasTexture
+            var cropped := AtlasTexture.new()
+            cropped.atlas = frame.atlas
+            cropped.region = Rect2(Vector2(Rect2i(frame.region).position + bounds.position), Vector2(bounds.size))
+            cropped.filter_clip = true
+            _lysa_idle_cache.append(cropped)
+    return _lysa_idle_cache
 
 func _physics_process(delta: float) -> void:
     velocity = Vector2.ZERO

@@ -35,6 +35,7 @@ const CLEARING := Layout.PINEWOOD_CLEARING
 
 var player: CharacterBody2D
 var wolves: Array[Wolf] = []
+var _wolf_textures: Array[Texture2D] = []
 var defeated_wolves: Array[int] = []
 var trees: Array[Vector2] = []
 var boundary_trees: Array[Vector2] = []
@@ -219,19 +220,27 @@ func _spawn_wolf(at: Vector2, variant: int) -> void:
 	wolf.position = at
 	wolf.player = player
 	wolf.variant = variant
-	# The transparent atlas contains one creature centered in each half.
-	if ResourceLoader.exists(MONSTER_ART):
-		var atlas := load(MONSTER_ART) as Texture2D
-		if atlas != null:
-			var half := atlas.get_width() / 2.0
-			var image := atlas.get_image()
-			var area := Rect2i(roundi((variant % 2) * half), 0, floori(half), atlas.get_height())
-			var sprite := image.get_region(area)
-			var tight := sprite.get_used_rect()
-			if tight.has_area():
-				wolf.art = ImageTexture.create_from_image(sprite.get_region(tight))
+	wolf.art = _wolf_texture(variant)
 	add_child(wolf)
 	wolves.append(wolf)
+
+func _wolf_texture(variant: int) -> Texture2D:
+	# One atlas read and at most two cropped textures per forest instance.
+	if _wolf_textures.is_empty():
+		_wolf_textures.resize(2)
+		if ResourceLoader.exists(MONSTER_ART):
+			var atlas := load(MONSTER_ART) as Texture2D
+			if atlas != null:
+				var image := atlas.get_image()
+				if image != null:
+					var half := atlas.get_width() / 2.0
+					for i in range(2):
+						var area := Rect2i(roundi(i * half), 0, floori(half), atlas.get_height())
+						var sprite := image.get_region(area)
+						var tight := sprite.get_used_rect()
+						if tight.has_area():
+							_wolf_textures[i] = ImageTexture.create_from_image(sprite.get_region(tight))
+	return _wolf_textures[variant % 2]
 
 func _physics_process(delta: float) -> void:
 	if not active:

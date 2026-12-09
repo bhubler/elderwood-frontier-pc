@@ -5,6 +5,7 @@ const NPC_SCENE := preload("res://scenes/npc/animated_npc.tscn")
 const ActorRules := preload("res://scripts/npc/actor_rules.gd")
 const WARDROBE := ActorRules.APPEARANCE
 const ART := "res://art/characters/stonehaven/"
+static var _wardrobe_materials: Dictionary = {}
 
 const SHADES := [
 	Color("#716047"), Color("#777744"), Color("#6d5249"), Color("#5f626c"),
@@ -59,13 +60,19 @@ static func create(sheet: String, wardrobe := 0, solid_actor := false) -> Node2D
 	npc.frames = load(path)
 	npc.solid_ground = solid_actor
 	if wardrobe > 0:
-		var dye := ShaderMaterial.new()
-		dye.shader = WARDROBE
 		var shade_index := posmod(wardrobe - 1 + sheet.hash(), SHADES.size())
-		dye.set_shader_parameter("shade", SHADES[shade_index])
-		dye.set_shader_parameter("amount", 0.40)
-		dye.set_shader_parameter("solid_ink", true)
-		npc.get_node("Sprite").material = dye
+		npc.get_node("Sprite").material = _wardrobe_material(shade_index)
 	else:
 		npc.get_node("Sprite").material = ActorRules.ink()
 	return npc
+
+# Nine immutable palette materials at most; actors retain their own animation and tint.
+static func _wardrobe_material(shade_index: int) -> ShaderMaterial:
+	if not _wardrobe_materials.has(shade_index):
+		var dye := ShaderMaterial.new()
+		dye.shader = WARDROBE
+		dye.set_shader_parameter("shade", SHADES[shade_index])
+		dye.set_shader_parameter("amount", 0.40)
+		dye.set_shader_parameter("solid_ink", true)
+		_wardrobe_materials[shade_index] = dye
+	return _wardrobe_materials[shade_index] as ShaderMaterial
