@@ -195,6 +195,7 @@ func _load_wilderness_art() -> void:
 	add_child(custom)
 	if custom.installed:
 		corridor_visuals = custom
+		y_sort_enabled = true
 		using_bundle_trees = true
 		return
 	custom.queue_free()
@@ -222,6 +223,9 @@ func _spawn_wolf(at: Vector2, variant: int) -> void:
 	wolf.variant = variant
 	wolf.art = _wolf_texture(variant)
 	add_child(wolf)
+	if is_instance_valid(corridor_visuals) and is_instance_valid(wolf.artwork):
+		wolf.z_index = player.z_index
+		corridor_visuals.occlusion.watch(wolf.artwork, wolf, player, corridor_visuals.Occlusion.HOSTILE, wolf.can_show_silhouette)
 	wolves.append(wolf)
 
 func _wolf_texture(variant: int) -> Texture2D:

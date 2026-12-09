@@ -31,6 +31,8 @@ const RUIN_TREASURE := {
 var ruin_walls: Array[Rect2] = []
 const Layouts = preload("res://scripts/frontier/chapter_regions.gd")
 const PinewoodWoodland := preload("res://scripts/frontier/pinewood_woodland.gd")
+const Occlusion := preload("res://scripts/frontier/scenery_occlusion.gd")
+var civic_occlusion := Occlusion.new()
 const Overworld := preload("res://scripts/frontier/overworld_layout.gd")
 const CivicCity := preload("res://scripts/frontier/stonehaven_civic_city.gd")
 const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
@@ -232,6 +234,7 @@ func _load_region(destination: String) -> void:
     civic_city_active = false
     prepared_graveyard_active = false
     region = destination
+    civic_occlusion.clear()
     ruin_walls.clear()
     if is_instance_valid(stonehaven_terrain):
         stonehaven_terrain.collision_enabled = false
@@ -610,6 +613,9 @@ func _add_herb_art(herb: Point) -> void:
         leaves.scale = Vector2.ONE * (28.0 / leaves.texture.get_height())
     leaves.position.y = -5
     herb.add_child(leaves)
+    if region == "east_pinewood" and is_instance_valid(forest_woodland) and not forest_woodland.overhaul_trees.is_empty():
+        herb.z_index = player.z_index
+        forest_woodland.occlusion.watch(leaves, herb, player, Occlusion.LOOT)
 
 func _update_quest_markers() -> void:
     var guild_turn_in := state.lord_stage == "locked" and state.guild_assignments_complete()
@@ -942,6 +948,9 @@ func _civic_npc(role: String) -> Vector2:
 
 func _dress_civic_city() -> void:
     CivicCity.install(props, civic_city_data, player.z_index)
+    for child in props.get_children():
+        if child is Sprite2D and child.has_meta("silhouette_occluder"):
+            civic_occlusion.register_sprite(child)
     var drain := _civic_point("cellar_gate", Layouts.STONEHAVEN_DRAIN)
     _add_art(LANDMARK_ROOT + "drainage_hatch.png", drain + Vector2(0, 12), 105.0, -2)
     InteractionArt.add_entrance_glow(props, drain, true)
@@ -1063,6 +1072,8 @@ func _dress_east_pinewood() -> void:
         forest_woodland = PinewoodWoodland.new()
         forest_woodland.player = player
         props.add_child(forest_woodland)
+    if not forest_woodland.overhaul_trees.is_empty():
+        props.y_sort_enabled = true
 
 func _add_local_vendor(key: String, shop: String, where: Vector2) -> void:
     _add_landmark(shop, where, 195)
@@ -1120,6 +1131,8 @@ func _add_npc(key: String, where: Vector2, wardrobe := 0) -> Node2D:
                 npc.autonomous_patrol = false
                 break
     props.add_child(npc)
+    if civic_city_active:
+        civic_occlusion.watch(npc.get_node("Sprite"), npc, player, Occlusion.NEUTRAL)
     if black_hand_art_active:
         npc.z_index = player.z_index
         var actor_sprite := npc.get_node("Sprite") as AnimatedSprite2D
@@ -1189,6 +1202,9 @@ func _add_enemy(definition: Array, where := Vector2.ZERO) -> void:
     enemy.defeated.connect(_on_victory)
     enemy.attack_landed.connect(_take_damage)
     props.add_child(enemy)
+    if region == "east_pinewood" and is_instance_valid(forest_woodland) and not forest_woodland.overhaul_trees.is_empty() and is_instance_valid(enemy.presentation):
+        enemy.z_index = player.z_index
+        forest_woodland.occlusion.watch(enemy.presentation.get_node("Sprite"), enemy, player, Occlusion.HOSTILE, enemy.can_show_silhouette)
 
 func _crypt_access_granted() -> bool:
     return not state.entry_method.is_empty() and "bonecaller" in state.defeated and not is_instance_valid(enemy)

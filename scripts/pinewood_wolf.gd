@@ -36,6 +36,9 @@ func _ready() -> void:
 		artwork.offset.y = -art.get_height() * 0.5 + 3.0 / factor
 		add_child(artwork)
 
+func can_show_silhouette() -> bool:
+	return health > 0 and engaged
+
 func tick(delta: float) -> bool:
 	bite_cooldown = maxf(0.0, bite_cooldown - delta)
 	hit_flash = maxf(0.0, hit_flash - delta)

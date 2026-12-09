@@ -50,6 +50,9 @@ func _ready() -> void:
         presentation.defeated.connect(queue_free)
         add_child(presentation)
 
+func can_show_silhouette() -> bool:
+    return health > 0 and is_instance_valid(target) and position.distance_squared_to(target.position) <= 260.0 * 260.0
+
 func _on_sprite_contact() -> void:
     if health <= 0 or not is_instance_valid(target):
         return

@@ -134,6 +134,7 @@ static func install(parent: Node2D, data: Dictionary, actor_z: int) -> void:
         var factor := float(item["width"]) / tex.get_width()
         var art := Sprite2D.new()
         art.name = "Civic_" + str(item["asset"])
+        art.set_meta("silhouette_occluder", true)
         art.texture = tex
         art.scale = Vector2.ONE * factor
         art.position = foot - FEET

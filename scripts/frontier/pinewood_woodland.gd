@@ -7,6 +7,8 @@ const Vegetation := preload("res://scripts/wilderness_vegetation.gd")
 const Ruins := preload("res://scripts/frontier/awakening_ruins.gd")
 const FloorDressing := preload("res://scripts/frontier/pinewood_floor_dressing.gd")
 const StaticShadows := preload("res://scripts/frontier/pinewood_static_shadows.gd")
+const Occlusion := preload("res://scripts/frontier/scenery_occlusion.gd")
+var occlusion := Occlusion.new()
 const CHUNK_SIZE := 880
 const OVERHAUL_ROOT := "res://art/overhaul/environment/vegetation/pinewood_pilot/"
 const LANDMARKS := [Layout.CARAVAN, Layout.WATCH, Layout.CRYPT, Layout.CABIN, Layout.SHRINE, Ruins.ENTRANCE + Vector2(0, -110)]
@@ -246,6 +248,7 @@ func _place_overhaul_tree(parent: Node2D, pos: Vector2, selection: int, nearby_r
         parent.add_child(shadow)
     var tree := Sprite2D.new()
     tree.name = "OverhaulTree"
+    tree.set_meta("silhouette_occluder", true)
     tree.texture = texture
     tree.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
     var footprint: Vector4 = TREE_FOOTPRINTS.get(entry["file"], Vector4(0, -10, 12, 10))
@@ -319,6 +322,8 @@ func _register_sorted_visual(chunk: Node2D, sprite: Sprite2D) -> void:
     if sprite not in visuals:
         visuals.append(sprite)
         tree_visuals.append(sprite)
+        if sprite.has_meta("silhouette_occluder"):
+            occlusion.register_sprite(sprite)
     _sync_tree_visibility(chunk, sprite)
 
 func _sync_chunk_visuals(chunk: Node2D) -> void:
@@ -332,11 +337,13 @@ func _release_chunk_visuals(chunk: Node2D) -> void:
         _release_tree_visual(sprite)
 
 func _release_tree_visual(tree: Sprite2D) -> void:
+    occlusion.unregister_sprite(tree)
     if is_instance_valid(tree) and not tree.is_queued_for_deletion():
         tree.queue_free()
     tree_visuals.erase(tree)
 
 func _exit_tree() -> void:
+    occlusion.clear()
     for tree in tree_visuals:
         if is_instance_valid(tree) and not tree.is_queued_for_deletion():
             tree.queue_free()

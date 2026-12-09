@@ -71,6 +71,12 @@
 - Use the shared actor ground footprint (layer 2, movement mask 3), with a small shape at the feet, and player movement mask 3. Walls remain on layer 1 so existing wall-only line-of-sight and projectile checks remain valid. Normal NPCs, wolves and corporeal enemies should block movement; moving actors should respect walls and other actors. Release collision on defeat. Summoned allies may remain nonblocking for passage safety; spectral actors require an explicit exception.
 - Validate player movement, patrols, access to quest speakers, enemy melee and spell damage, defeat cleanup, and room entrance clearance when adding a new actor. Do not blindly change licensed art or make decorative visual effects opaque.
 
+## Character and loot visibility
+
+- Preserve opaque scenery and existing player visibility behavior. In supported outdoor areas, show a render-only silhouette for nearby detected hostiles, neutral NPCs, known friendly actors, summons or collectible ground items when approved foreground scenery covers them. Crimson for hostile, amber for neutral, green for friendly, purple for summons, pale gold for loot. Never use silhouettes as collision or combat targets.
+- Register only eligible static foreground scenery in a region-local spatial index. Test actual sprite alpha and depth, not whole transparent sprite rectangles. Keep checks bounded and reuse the current animated frame; no duplicate AI, physics or texture loading. The first implementation highlights the full silhouette when meaningful coverage is detected.
+- Ground pickups and future dropped loot use the same visibility hook on the actual pickup sprite. Keep collection radius, inventory rewards, persistence and discovery rules independent of rendering. Do not expose enemies or loot through unexplored rooms, solid dungeon partitions or fog of war. Indoor support requires explicit same-room visibility rules.
+
 ## Permanent Elderwood Development Protocol
 
 - Implementation is the default. When the user says generate it, create it, make it, do it, or proceed, they mean actual implementation using reusable game assets, functional code, and generator systems.
