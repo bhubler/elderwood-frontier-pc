@@ -50,17 +50,20 @@ static func appearances(role: String) -> Array[Dictionary]:
 			result.append({"sheet": entry[0], "wardrobe": wardrobe})
 	return result
 
-static func create(sheet: String, wardrobe := 0) -> Node2D:
+static func create(sheet: String, wardrobe := 0, solid_town_actor := false) -> Node2D:
 	var path := ART + sheet + ".tres"
 	if not ResourceLoader.exists(path, "SpriteFrames"):
 		return null
 	var npc := NPC_SCENE.instantiate() as Node2D
 	npc.frames = load(path)
-	if wardrobe > 0:
+	npc.solid_ground = solid_town_actor
+	if wardrobe > 0 or solid_town_actor:
 		var dye := ShaderMaterial.new()
 		dye.shader = WARDROBE
-		var shade_index := posmod(wardrobe - 1 + sheet.hash(), SHADES.size())
-		dye.set_shader_parameter("shade", SHADES[shade_index])
-		dye.set_shader_parameter("amount", 0.78)
+		if wardrobe > 0:
+			var shade_index := posmod(wardrobe - 1 + sheet.hash(), SHADES.size())
+			dye.set_shader_parameter("shade", SHADES[shade_index])
+			dye.set_shader_parameter("amount", 0.40 if solid_town_actor else 0.78)
+		dye.set_shader_parameter("solid_ink", solid_town_actor)
 		npc.get_node("Sprite").material = dye
 	return npc

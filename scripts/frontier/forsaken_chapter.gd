@@ -1103,7 +1103,7 @@ func _add_art(path: String, where: Vector2, width: float, layer := -1) -> bool:
     return true
 
 func _add_npc(key: String, where: Vector2, wardrobe := 0) -> Node2D:
-    var npc := NpcLibrary.create(key, wardrobe)
+    var npc := NpcLibrary.create(key, wardrobe, region == "stonehaven")
     if npc == null:
         return null
     npc.position = where
