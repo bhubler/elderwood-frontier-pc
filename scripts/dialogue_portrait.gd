@@ -1,4 +1,5 @@
 extends TextureRect
+const ActorRules := preload("res://scripts/npc/actor_rules.gd")
 ## Displays the speaker's in-world artwork, including their wardrobe variant.
 
 func _init() -> void:
@@ -11,13 +12,14 @@ func _init() -> void:
 
 func show_speaker(actor: Node, fallback: Texture2D = null, tight := false) -> void:
     texture = fallback
-    material = null
+    material = ActorRules.ink() if fallback != null else null
     flip_h = false
     if is_instance_valid(actor):
         var art := actor.get_node_or_null("Artwork") as Sprite2D
         var animator := actor.get_node_or_null("Sprite") as AnimatedSprite2D
         if art != null:
             texture = art.texture
+            material = art.material
             flip_h = art.flip_h
         elif animator != null and animator.sprite_frames != null and animator.sprite_frames.has_animation(&"idle"):
             texture = animator.sprite_frames.get_frame_texture(&"idle", 0)

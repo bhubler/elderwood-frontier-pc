@@ -1,4 +1,5 @@
 extends CharacterBody2D
+const ActorRules := preload("res://scripts/npc/actor_rules.gd")
 
 const MAX_HEALTH := 6
 const NOTICE_DISTANCE := 210.0
@@ -19,17 +20,21 @@ var bite_lunge := 0.0
 var hit_flash := 0.0
 var facing_left := true
 var art: Texture2D
+var artwork: Sprite2D
 
 func _ready() -> void:
 	home = position
-	motion_mode = MOTION_MODE_FLOATING
-	collision_layer = 0
+	ActorRules.footprint(self, 13.0)
 	z_index = 9
-	var feet := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = 13.0
-	feet.shape = circle
-	add_child(feet)
+	# Only the wolf artwork uses the coverage shader; keep procedural shadows and UI separate.
+	if art != null:
+		artwork = Sprite2D.new()
+		artwork.texture = art
+		artwork.material = ActorRules.ink()
+		var factor := minf(88.0 / art.get_width(), 67.0 / art.get_height())
+		artwork.scale = Vector2.ONE * factor
+		artwork.offset.y = -art.get_height() * 0.5 + 3.0 / factor
+		add_child(artwork)
 
 func tick(delta: float) -> bool:
 	bite_cooldown = maxf(0.0, bite_cooldown - delta)
@@ -66,6 +71,8 @@ func tick(delta: float) -> bool:
 
 func strike(damage: int) -> void:
 	health = maxi(0, health - damage)
+	if health == 0:
+		ActorRules.release(self)
 	engaged = true
 	hit_flash = 0.18
 	bite_windup = 0.0
@@ -98,11 +105,10 @@ func _draw() -> void:
 		bob += 4.0
 		draw_arc(Vector2.ZERO, 22.0, 0.0, TAU, 20, Color("#f5a85e"), 2.0, true)
 	var pose := Vector2(-advance if facing_left else advance, bob)
-	if art != null:
-		var size := art.get_size() * minf(88.0 / art.get_width(), 67.0 / art.get_height())
-		draw_set_transform(pose, 0.0, Vector2(1 if facing_left else -1, 1))
-		draw_texture_rect(art, Rect2(Vector2(-size.x * 0.5, -size.y + 3.0), size), false, tint)
-		draw_set_transform(Vector2.ZERO)
+	if artwork != null:
+		artwork.position = pose
+		artwork.flip_h = not facing_left
+		artwork.self_modulate = tint
 	else:
 		var fur := (Color("#576052") if variant == 0 else Color("#78634d")) * tint
 		draw_set_transform(pose, 0.0, Vector2(1 if facing_left else -1, 1))

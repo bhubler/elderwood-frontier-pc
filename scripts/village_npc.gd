@@ -1,4 +1,5 @@
 extends CharacterBody2D
+const ActorRules := preload("res://scripts/npc/actor_rules.gd")
 
 const InteractionArt := preload("res://scripts/interaction_art.gd")
 const ART := {
@@ -37,14 +38,7 @@ var next_stop := 0
 var animation_phase := 0.0
 
 func _ready() -> void:
-    motion_mode = MOTION_MODE_FLOATING
-    collision_layer = 1 if solid_patron else 0
-    var feet := CollisionShape2D.new()
-    var shape := CircleShape2D.new()
-    shape.radius = 9.0
-    feet.shape = shape
-    feet.position.y = 15.0
-    add_child(feet)
+    ActorRules.footprint(self, 9.0, Vector2(0, 15))
 
     var texture: Texture2D = ART.get(name)
     if texture == null:
@@ -72,6 +66,7 @@ func _ready() -> void:
     var sprite := Sprite2D.new()
     sprite.name = "Artwork"
     sprite.texture = texture
+    sprite.material = ActorRules.ink()
     sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     var height := artwork_height
     sprite.scale = Vector2.ONE * (height / texture.get_height())

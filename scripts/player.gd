@@ -1,4 +1,5 @@
 extends CharacterBody2D
+const ActorRules := preload("res://scripts/npc/actor_rules.gd")
 
 const ElderwoodType := preload("res://scripts/elderwood_type.gd")
 ## Four fixed male adventurer designs. No customization dependencies or paid character assets.
@@ -160,10 +161,12 @@ func _ready() -> void:
     _load_necromancer_appearance()
     race_sprite = Sprite2D.new()
     race_sprite.name = "OriginalRaceArtwork"
+    race_sprite.material = ActorRules.ink()
     race_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     add_child(race_sprite)
     sword_sprite = Sprite2D.new()
     sword_sprite.name = "HumanSwordSwing"
+    sword_sprite.material = ActorRules.ink()
     sword_sprite.texture = SWORD_SWING_ART
     sword_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     sword_sprite.region_enabled = true
@@ -189,6 +192,7 @@ func _load_necromancer_appearance() -> void:
             character_art_height = visible_height * necromancer_scale
     necromancer_sprite = Sprite2D.new()
     necromancer_sprite.name = "PlayableNecromancer"
+    necromancer_sprite.material = ActorRules.ink()
     necromancer_sprite.texture = tex
     necromancer_sprite.centered = true
     necromancer_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -333,6 +337,7 @@ func play_cast(direction: Vector2, windup: float) -> void:
             return
         cast_sprite = AnimatedSprite2D.new()
         cast_sprite.sprite_frames = frames
+        cast_sprite.material = ActorRules.ink()
         cast_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
         cast_sprite.position = Vector2(0, RACE_ART_FEET_Y - 39.0 * interior_visual_scale)
         cast_sprite.scale = Vector2.ONE * interior_visual_scale

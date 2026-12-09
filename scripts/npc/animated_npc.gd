@@ -1,4 +1,5 @@
 extends CharacterBody2D
+const ActorRules := preload("res://scripts/npc/actor_rules.gd")
 ## Foot-aligned NPC presentation shared by civilians and combatants.
 signal attack_contact
 signal defeated
@@ -7,8 +8,10 @@ signal defeated
 @export var patrol_offset := Vector2(43, 0)
 @export var autonomous_patrol := true
 @export var walk_speed := 24.0
-# Opt in only for peaceful campaign NPCs; combat presentations and summons stay non-solid.
+# Campaign NPCs opt in; combat parent bodies own their collisions; summons remain nonblocking.
 @export var solid_ground := false
+@export var ground_foot_offset := Vector2.ZERO
+@export var solid_ink := true
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 var home: Vector2
@@ -20,14 +23,9 @@ var down := false
 func _ready() -> void:
 	home = position
 	if solid_ground:
-		collision_layer = 1
-		collision_mask = 1
-		var footprint := CollisionShape2D.new()
-		footprint.name = "GroundFootprint"
-		var circle := CircleShape2D.new()
-		circle.radius = 9.0
-		footprint.shape = circle
-		add_child(footprint)
+		ActorRules.footprint(self, 9.0, ground_foot_offset)
+	if solid_ink and sprite.material == null:
+		sprite.material = ActorRules.ink()
 	sprite.sprite_frames = frames
 	sprite.animation_finished.connect(_finish_action)
 	sprite.frame_changed.connect(_check_contact)
@@ -85,6 +83,8 @@ func react_to_hit(lethal: bool) -> void:
 	contact_pending = false
 	if lethal and _play_action(&"defeat"):
 		down = true
+		if solid_ground:
+			ActorRules.release(self)
 	elif not lethal:
 		_play_action(&"hit")
 
