@@ -64,6 +64,13 @@
 - Prefer small behavior-preserving refactors with a clear before/after report. Run available static and engine checks, verify fresh and existing saves, normal entrances/exits, quest progression, interactions, combat and representative loading/travel performance. Do not claim measured speedups without measurements.
 - Use the normal GitHub commit/pull workflow for routine development after synchronization; reserve local installers for unusually large binary transfers or isolated tests. Finish each checkpoint with the exact remaining user-side verification steps.
 
+## Permanent physical character artwork and collision standard
+
+- Check all new character sprite sheets and individual creature sprites on both light and dark in-game backgrounds. Solid living characters and corporeal undead must not appear translucent from incorrect source alpha; preserve antialiased silhouettes, intentional magical translucency, hit tint and scripted fades.
+- Use the shared actor appearance material and restrained wardrobe recoloring for physical character artwork. Apply it to the sprite, not its shadows, health bars, spell effects or scenery. Preserve source textures, frame sizes, foot alignment and animation timing. Inspect actual runtime results at normal gameplay zoom.
+- Use the shared actor ground footprint (layer 2, movement mask 3), with a small shape at the feet, and player movement mask 3. Walls remain on layer 1 so existing wall-only line-of-sight and projectile checks remain valid. Normal NPCs, wolves and corporeal enemies should block movement; moving actors should respect walls and other actors. Release collision on defeat. Summoned allies may remain nonblocking for passage safety; spectral actors require an explicit exception.
+- Validate player movement, patrols, access to quest speakers, enemy melee and spell damage, defeat cleanup, and room entrance clearance when adding a new actor. Do not blindly change licensed art or make decorative visual effects opaque.
+
 ## Permanent Elderwood Development Protocol
 
 - Implementation is the default. When the user says generate it, create it, make it, do it, or proceed, they mean actual implementation using reusable game assets, functional code, and generator systems.

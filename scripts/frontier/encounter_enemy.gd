@@ -1,4 +1,5 @@
-extends Node2D
+extends CharacterBody2D
+const ActorRules := preload("res://scripts/npc/actor_rules.gd")
 ## One reusable melee opponent with leash, attack windup and defeat signal.
 signal defeated(encounter_id: String, reward_xp: int)
 signal attack_landed(damage: int)
@@ -30,6 +31,7 @@ var caption: Label
 func _ready() -> void:
     health = max_health
     home = position
+    ActorRules.footprint(self, 10.0 * sprite_scale)
     caption = Label.new()
     caption.position = Vector2(-130, -71)
     caption.custom_minimum_size.x = 260
@@ -111,9 +113,9 @@ func _physics_process(delta: float) -> void:
         queue_redraw()
         return
     if distance > 260 or target.position.distance_to(home) > 340:
-        position = position.move_toward(home, delta * 135)
+        _walk_toward(home, 135.0, delta)
     elif distance > 42:
-        position = position.move_toward(target.position, delta * 115)
+        _walk_toward(target.position, 115.0, delta)
     elif cooldown <= 0.0:
         windup = 0.48
         queue_redraw()
@@ -131,8 +133,18 @@ func _tick_animated_opponent(delta: float, distance: float) -> void:
         presentation.attack()
         cooldown = 1.2
         return
-    presentation.locomotion(position.direction_to(destination))
-    position = position.move_toward(destination, delta * 110.0)
+    var previous := position
+    _walk_toward(destination, 110.0, delta)
+    presentation.locomotion(previous.direction_to(position))
+
+func _walk_toward(destination: Vector2, speed: float, delta: float) -> void:
+    var travel := (destination - position).limit_length(speed * delta)
+    if not travel.is_zero_approx():
+        # Slide along solid architecture instead of teleporting through it.
+        velocity = travel / delta
+        move_and_slide()
+    else:
+        velocity = Vector2.ZERO
 
 func _attack_distance() -> float:
     match attack_style:
@@ -147,6 +159,7 @@ func take_hit(amount: int) -> void:
         return
     health = maxi(0, health - amount)
     if health == 0:
+        ActorRules.release(self)
         defeated.emit(encounter_id, reward_xp)
         if presentation != null:
             projectile_life = 0.0

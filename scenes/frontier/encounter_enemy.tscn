@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/frontier/encounter_enemy.gd" id="1"]
 
-[node name="EncounterEnemy" type="Node2D"]
+[node name="EncounterEnemy" type="CharacterBody2D"]
 z_index = 5
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
 script = ExtResource("1")

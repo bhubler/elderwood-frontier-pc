@@ -651,6 +651,8 @@ func _add_sanctuary_sentry(where: Vector2, frames: SpriteFrames) -> Node2D:
     sentry.z_index = player.z_index
     sentry.frames = frames
     sentry.autonomous_patrol = false
+    sentry.solid_ground = true
+    sentry.ground_foot_offset = Vector2(0, 16)
     props.add_child(sentry)
     var sprite := sentry.get_node("Sprite") as AnimatedSprite2D
     sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -1103,10 +1105,12 @@ func _add_art(path: String, where: Vector2, width: float, layer := -1) -> bool:
     return true
 
 func _add_npc(key: String, where: Vector2, wardrobe := 0) -> Node2D:
-    var npc := NpcLibrary.create(key, wardrobe, region == "stonehaven")
+    var npc := NpcLibrary.create(key, wardrobe, true)
     if npc == null:
         return null
     npc.position = where
+    if black_hand_art_active:
+        npc.ground_foot_offset = Vector2(0, 16)
     if civic_city_active:
         npc.z_index = player.z_index
         # Keep existing patrol behavior unless its short route hits a solid prop.
@@ -1259,6 +1263,8 @@ func _spawn_rival_recruit() -> void:
         return
     if is_instance_valid(rival_recruit_actor):
         rival_recruit_actor.hide()
+        rival_recruit_actor.set_deferred("collision_layer", 0)
+        rival_recruit_actor.set_deferred("collision_mask", 0)
         rival_recruit_actor.queue_free()
         rival_recruit_actor = null
     _add_enemy(RIVAL_DEFINITION, RIVAL_POSITION)
