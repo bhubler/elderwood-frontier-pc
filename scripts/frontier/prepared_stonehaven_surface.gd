@@ -1,6 +1,7 @@
 extends Node2D
 ## Offline-baked Stonehaven surface. The original terrain retains navigation,
 ## collision and exterior backing. This layer belongs to the cached city terrain.
+const GroundManifest := preload("res://scripts/frontier/prepared_ground_manifest.gd")
 const ROOT := "res://art/overhaul/environment/terrain/stonehaven/"
 var surface: Texture2D
 var bounds := Rect2()
@@ -12,19 +13,8 @@ func configure(routes: Array) -> bool:
     var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest))
     if not data is Dictionary or int(data.get("schema", 0)) != 1:
         return false
-    var baked: Variant = data.get("routes", [])
-    if not baked is Array or baked.size() != routes.size():
+    if not GroundManifest.routes_match(data.get("routes", []), routes, "Stonehaven surface does not match the city road layout."):
         return false
-    for i in range(routes.size()):
-        if not baked[i] is Array or baked[i].size() != routes[i].size():
-            return false
-        for j in range(routes[i].size()):
-            var p: Variant = baked[i][j]
-            if not p is Array or p.size() != 2:
-                return false
-            if Vector2(float(p[0]), float(p[1])) != routes[i][j]:
-                push_warning("Stonehaven surface does not match the city road layout.")
-                return false
     var area: Variant = data.get("bounds", [])
     if not area is Array or area.size() != 4:
         return false

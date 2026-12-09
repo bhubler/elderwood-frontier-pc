@@ -1,5 +1,6 @@
 extends Node2D
 ## Prebaked original-art ground layer; leaves the existing terrain/cache untouched.
+const GroundManifest := preload("res://scripts/frontier/prepared_ground_manifest.gd")
 const ROOT := "res://art/overhaul/environment/terrain/east_pinewood/"
 var asset_root := ROOT
 var clip_to_bounds := false
@@ -19,17 +20,8 @@ func configure(routes: Array, root_path: String = ROOT, clip_ground: bool = fals
     var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
     if not parsed is Dictionary or int(parsed.get("schema", 0)) != 1:
         return false
-    var baked_routes: Variant = parsed.get("routes", [])
-    if not baked_routes is Array or baked_routes.size() != routes.size():
+    if not GroundManifest.routes_match(parsed.get("routes", []), routes, "East Pinewood ground bake does not match the current road layout."):
         return false
-    for i in range(routes.size()):
-        if baked_routes[i].size() != routes[i].size():
-            return false
-        for j in range(routes[i].size()):
-            var p: Array = baked_routes[i][j]
-            if p.size() != 2 or Vector2(float(p[0]), float(p[1])) != routes[i][j]:
-                push_warning("East Pinewood ground bake does not match the current road layout.")
-                return false
     var area: Array = parsed.get("bounds", [])
     if area.size() != 4:
         return false
