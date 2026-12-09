@@ -55,6 +55,15 @@
 - Keep runtime lean: load only resources used by the active region, deduplicate identical assets, prepare art offline, and separate source atlases, generators, obsolete revisions and debug previews from shipped runtime. Do not generate terrain or art on entry. Check actual Godot load times separately from archive size.
 - Preserve existing campaign actors, inventory, combat, dialogue, progression, entrance/exit routes and saved games when installing prepared interiors. Validate resource references, collision, room reachability, wall fading, animations, and actual player-camera visibility. Keep third-party purchased assets local. Test normal entry and return before marking integrated content final.
 
+## Periodic maintenance and regression checkpoints
+
+- Treat completion and acceptance of a major region, quest chain, interior, combat system or substantial integration as a natural maintenance checkpoint. Proactively remind the user when a cleanup is warranted, particularly after repeated revisions or before starting another large system.
+- Before auditing, synchronize the approved local campaign with the active GitHub integration branch. Verify the revision and keep a recoverable commit. Do not refactor stale repository code over newer local work.
+- Review the complete affected runtime and shared dependencies: remove demonstrably unused or superseded code, consolidate equivalent helpers and resources, and simplify unnecessary branches, repeated calculations, loading and per-frame work. Trace dynamic resource paths, save migrations, alternate quest routes and fallback behavior before deleting anything. Do not remove functional content or purchased local assets.
+- Keep debug previews, backup folders, source artwork, generated caches and authoring tools out of shipped runtime as appropriate. Keep licensed third-party assets local; distinguish runtime dependencies from authoring-only files.
+- Prefer small behavior-preserving refactors with a clear before/after report. Run available static and engine checks, verify fresh and existing saves, normal entrances/exits, quest progression, interactions, combat and representative loading/travel performance. Do not claim measured speedups without measurements.
+- Use the normal GitHub commit/pull workflow for routine development after synchronization; reserve local installers for unusually large binary transfers or isolated tests. Finish each checkpoint with the exact remaining user-side verification steps.
+
 ## Permanent Elderwood Development Protocol
 
 - Implementation is the default. When the user says generate it, create it, make it, do it, or proceed, they mean actual implementation using reusable game assets, functional code, and generator systems.
