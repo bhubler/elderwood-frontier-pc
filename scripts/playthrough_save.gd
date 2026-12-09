@@ -40,6 +40,7 @@ static func write_slot(village: Node, slot: int) -> Error:
     file.set_value("save", "version", VERSION)
     file.set_value("save", "timestamp", Time.get_unix_time_from_system())
     file.set_value("world", "location", location)
+    file.set_value("world", "hideout_layout", 118 if is_instance_valid(chapter) and location == "hideout" and chapter.sanctuary_m118_active else 0)
     file.set_value("world", "position", actor.position)
     file.set_value("world", "resources", resources)
     file.set_value("world", "gate_resources", village.gate_resources)

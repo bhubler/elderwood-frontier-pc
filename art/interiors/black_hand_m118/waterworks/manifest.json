@@ -1,0 +1,20 @@
+[
+  {
+    "side": "west",
+    "position": [
+      218,
+      1839
+    ],
+    "surface": "west_surface.png",
+    "rim": "west_rim.png"
+  },
+  {
+    "side": "east",
+    "position": [
+      2281,
+      1839
+    ],
+    "surface": "east_surface.png",
+    "rim": "east_rim.png"
+  }
+]

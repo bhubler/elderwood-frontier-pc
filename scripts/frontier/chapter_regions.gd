@@ -4,6 +4,8 @@ const Ruins := preload("res://scripts/frontier/awakening_ruins.gd")
 const Overworld := preload("res://scripts/frontier/overworld_layout.gd")
 const EXIT := Vector2(0, 236)
 const NORTH := Vector2(0, -225)
+# Interaction is at the reaper's plinth, clear of the lectern and western cage.
+const CRYPT_REAPER := Vector2(-170, -174)
 const STONEHAVEN_DRAIN := Vector2(-796, -64)
 const REGIONS := {
     "graveyard": {
@@ -84,13 +86,13 @@ const REGIONS := {
     },
     "cellar_gate": {
         "title": "Stonehaven — Cellar Stair", "ground": "#2c2a28",
-        "points": [["stonehaven", "Eastward Quarter", EXIT], ["hideout", "Black Hand cellar", NORTH]],
+        "points": [["stonehaven", "Eastward Quarter", EXIT]],
         "enemy": ["cellar_guard", "Black Hand Guard", 52, 15, 45, "#c38772", "black_hand_guard"],
     },
     "hideout": {
         "title": "Black Hand Hideout", "ground": "#2a2931",
         "points": [
-            ["cellar_gate", "Cellar stair", EXIT],
+            ["crypt_ritual", "Return to the Bonecaller’s crypt", EXIT],
             ["veiled_agent", "The Veiled Agent", Vector2(0, -70)],
             ["oath_vault", "Oath vault", NORTH],
         ],

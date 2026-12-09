@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "bounds": [
+    -510,
+    -360,
+    1020,
+    650
+  ],
+  "walk_bounds": [
+    -473,
+    -220,
+    946,
+    485
+  ],
+  "exit": [
+    0,
+    236
+  ],
+  "objects": [
+    {
+      "asset": "hearth_noble",
+      "x": 0,
+      "y": -172,
+      "width": 185,
+      "footprint": [
+        170,
+        48
+      ],
+      "children": []
+    },
+    {
+      "asset": "banner",
+      "x": -145,
+      "y": -228,
+      "width": 65,
+      "footprint": [
+        0,
+        0
+      ],
+      "children": []
+    },
+    {
+      "asset": "banner",
+      "x": 145,
+      "y": -228,
+      "width": 65,
+      "footprint": [
+        0,
+        0
+      ],
+      "children": []
+    },
+    {
+      "asset": "stairs",
+      "x": -420,
+      "y": -130,
+      "width": 112,
+      "footprint": [
+        100,
+        95
+      ],
+      "children": []
+    },
+    {
+      "asset": "treasure_se",
+      "x": -285,
+      "y": -161,
+      "width": 108,
+      "footprint": [
+        85,
+        40
+      ],
+      "children": []
+    },
+    {
+      "asset": "armory_sw",
+      "x": 300,
+      "y": -160,
+      "width": 105,
+      "footprint": [
+        85,
+        40
+      ],
+      "children": []
+    },
+    {
+      "asset": "bookcase_sw",
+      "x": 420,
+      "y": -150,
+      "width": 92,
+      "footprint": [
+        78,
+        30
+      ],
+      "children": []
+    },
+    {
+      "asset": "plant_noble",
+      "x": -200,
+      "y": -186,
+      "width": 47,
+      "footprint": [
+        26,
+        20
+      ],
+      "children": []
+    },
+    {
+      "asset": "plant_noble",
+      "x": 215,
+      "y": -186,
+      "width": 47,
+      "footprint": [
+        26,
+        20
+      ],
+      "children": []
+    },
+    {
+      "asset": "desk_noble",
+      "x": 305,
+      "y": 155,
+      "width": 205,
+      "footprint": [
+        190,
+        66
+      ],
+      "children": []
+    },
+    {
+      "asset": "cabinet_east",
+      "x": -440,
+      "y": 100,
+      "width": 66,
+      "footprint": [
+        55,
+        100
+      ],
+      "children": []
+    },
+    {
+      "asset": "plant_noble",
+      "x": -440,
+      "y": 225,
+      "width": 57,
+      "footprint": [
+        35,
+        26
+      ],
+      "children": []
+    },
+    {
+      "asset": "plant_noble",
+      "x": 440,
+      "y": 225,
+      "width": 57,
+      "footprint": [
+        35,
+        26
+      ],
+      "children": []
+    }
+  ],
+  "lord": [
+    305,
+    72
+  ],
+  "lord_height": 106,
+  "player_height": 106,
+  "lord_asset": "lord_noble",
+  "wall_experiment": {
+    "asset": "cabinet_wall_east",
+    "x": -445.7657992565056,
+    "y": 100,
+    "width": 54.468401486988846,
+    "footprint_polygon": [
+      [
+        -27.234200743494423,
+        -48
+      ],
+      [
+        22.234200743494423,
+        -48
+      ],
+      [
+        27.234200743494423,
+        -12
+      ],
+      [
+        27.234200743494423,
+        0
+      ],
+      [
+        -27.234200743494423,
+        0
+      ]
+    ],
+    "shadow_asset": "cabinet_contact_shadow",
+    "shadow_offset": [
+      -35.234200743494426,
+      -58
+    ],
+    "shadow_size": [
+      78.46840148698885,
+      75
+    ]
+  }
+}

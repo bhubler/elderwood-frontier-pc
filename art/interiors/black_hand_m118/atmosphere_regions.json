@@ -1,0 +1,362 @@
+[
+  {
+    "asset": "mist_region_00.png",
+    "position": [
+      173,
+      403
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_01.png",
+    "position": [
+      380,
+      1170
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_02.png",
+    "position": [
+      286,
+      1411
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_03.png",
+    "position": [
+      1151,
+      1688
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_04.png",
+    "position": [
+      1593,
+      1411
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_05.png",
+    "position": [
+      1983,
+      1907
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_06.png",
+    "position": [
+      1898,
+      2239
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_03.png",
+    "position": [
+      2608,
+      1688
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_08.png",
+    "position": [
+      3050,
+      1411
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_09.png",
+    "position": [
+      1687,
+      403
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "mist_region_10.png",
+    "position": [
+      2307,
+      1060
+    ],
+    "kind": "fog"
+  },
+  {
+    "asset": "jade_pool_00.png",
+    "position": [
+      120,
+      546
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_00.png",
+    "position": [
+      173,
+      601
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_01.png",
+    "position": [
+      1270,
+      846
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_01.png",
+    "position": [
+      1323,
+      901
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_02.png",
+    "position": [
+      370,
+      1186
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_01.png",
+    "position": [
+      423,
+      1241
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_03.png",
+    "position": [
+      230,
+      1416
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_03.png",
+    "position": [
+      283,
+      1471
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_04.png",
+    "position": [
+      980,
+      1756
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_04.png",
+    "position": [
+      1033,
+      1811
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_05.png",
+    "position": [
+      1200,
+      1676
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_01.png",
+    "position": [
+      1253,
+      1731
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_06.png",
+    "position": [
+      1545,
+      1696
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_01.png",
+    "position": [
+      1598,
+      1751
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_07.png",
+    "position": [
+      2445,
+      1426
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_07.png",
+    "position": [
+      2498,
+      1481
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_08.png",
+    "position": [
+      1920,
+      1936
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_08.png",
+    "position": [
+      1973,
+      1991
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_09.png",
+    "position": [
+      2080,
+      2086
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_09.png",
+    "position": [
+      2133,
+      2141
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_10.png",
+    "position": [
+      1845,
+      2256
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_10.png",
+    "position": [
+      1898,
+      2311
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_05.png",
+    "position": [
+      2650,
+      1676
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_01.png",
+    "position": [
+      2703,
+      1731
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_12.png",
+    "position": [
+      3000,
+      1461
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_12.png",
+    "position": [
+      3053,
+      1516
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_13.png",
+    "position": [
+      4000,
+      1806
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_01.png",
+    "position": [
+      4053,
+      1861
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_14.png",
+    "position": [
+      1630,
+      426
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_14.png",
+    "position": [
+      1683,
+      481
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_15.png",
+    "position": [
+      2420,
+      826
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_01.png",
+    "position": [
+      2473,
+      881
+    ],
+    "kind": "source"
+  },
+  {
+    "asset": "jade_pool_16.png",
+    "position": [
+      2250,
+      1161
+    ],
+    "kind": "light"
+  },
+  {
+    "asset": "jade_source_14.png",
+    "position": [
+      2303,
+      1216
+    ],
+    "kind": "source"
+  }
+]

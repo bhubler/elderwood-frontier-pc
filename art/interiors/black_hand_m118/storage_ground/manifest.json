@@ -1,0 +1,1037 @@
+{
+  "chunks": [
+    {
+      "asset": "detailed_ground_0_0_clipped_-240_-100.png",
+      "position": [
+        -240,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_512_0_clipped_272_-100.png",
+      "position": [
+        272,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_1024_0_clipped_784_-100.png",
+      "position": [
+        784,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_1536_0_clipped_1296_-100.png",
+      "position": [
+        1296,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_2048_0_clipped_1808_-100.png",
+      "position": [
+        1808,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_2560_0_clipped_2320_-100.png",
+      "position": [
+        2320,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_3072_0.png",
+      "position": [
+        2832,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_3584_0.png",
+      "position": [
+        3344,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_4096_0.png",
+      "position": [
+        3856,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_4608_0.png",
+      "position": [
+        4368,
+        -100
+      ]
+    },
+    {
+      "asset": "detailed_ground_0_512_clipped_-240_412.png",
+      "position": [
+        -240,
+        412
+      ]
+    },
+    {
+      "asset": "detailed_ground_1536_512_clipped_1296_412.png",
+      "position": [
+        1296,
+        412
+      ]
+    },
+    {
+      "asset": "detailed_ground_2560_512_clipped_2320_412.png",
+      "position": [
+        2320,
+        412
+      ]
+    },
+    {
+      "asset": "detailed_ground_3072_512.png",
+      "position": [
+        2832,
+        412
+      ]
+    },
+    {
+      "asset": "detailed_ground_3584_512.png",
+      "position": [
+        3344,
+        412
+      ]
+    },
+    {
+      "asset": "detailed_ground_4096_512.png",
+      "position": [
+        3856,
+        412
+      ]
+    },
+    {
+      "asset": "detailed_ground_4608_512.png",
+      "position": [
+        4368,
+        412
+      ]
+    },
+    {
+      "asset": "detailed_ground_0_1024_clipped_-240_924.png",
+      "position": [
+        -240,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_512_1024_clipped_272_924.png",
+      "position": [
+        272,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_1024_1024_clipped_784_924.png",
+      "position": [
+        784,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_1536_1024_clipped_1296_924.png",
+      "position": [
+        1296,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_2048_1024_clipped_1808_924.png",
+      "position": [
+        1808,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_2560_1024_clipped_2320_924.png",
+      "position": [
+        2320,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_3072_1024_clipped_2832_924.png",
+      "position": [
+        2832,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_3584_1024_clipped_3344_924.png",
+      "position": [
+        3344,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_4096_1024_clipped_3856_924.png",
+      "position": [
+        3856,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_4608_1024.png",
+      "position": [
+        4368,
+        924
+      ]
+    },
+    {
+      "asset": "detailed_ground_0_1536.png",
+      "position": [
+        -240,
+        1436
+      ]
+    },
+    {
+      "asset": "detailed_ground_512_1536_clipped_272_1436.png",
+      "position": [
+        272,
+        1436
+      ]
+    },
+    {
+      "asset": "detailed_ground_1024_1536_clipped_784_1436.png",
+      "position": [
+        784,
+        1436
+      ]
+    },
+    {
+      "asset": "detailed_ground_1536_1536_clipped_1296_1436.png",
+      "position": [
+        1296,
+        1436
+      ]
+    },
+    {
+      "asset": "detailed_ground_2048_1536_clipped_1808_1436.png",
+      "position": [
+        1808,
+        1436
+      ]
+    },
+    {
+      "asset": "detailed_ground_2560_1536_clipped_2320_1436.png",
+      "position": [
+        2320,
+        1436
+      ]
+    },
+    {
+      "asset": "detailed_ground_3072_1536_clipped_2832_1436.png",
+      "position": [
+        2832,
+        1436
+      ]
+    },
+    {
+      "asset": "detailed_ground_4096_1536_clipped_3856_1436.png",
+      "position": [
+        3856,
+        1436
+      ]
+    },
+    {
+      "asset": "detailed_ground_4608_1536.png",
+      "position": [
+        4368,
+        1436
+      ]
+    },
+    {
+      "asset": "detailed_ground_0_2048.png",
+      "position": [
+        -240,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_512_2048.png",
+      "position": [
+        272,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_1024_2048.png",
+      "position": [
+        784,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_1536_2048.png",
+      "position": [
+        1296,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_2048_2048_clipped_1808_1948.png",
+      "position": [
+        1808,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_2560_2048.png",
+      "position": [
+        2320,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_3072_2048_clipped_2832_1948.png",
+      "position": [
+        2832,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_3584_2048_clipped_3344_1948.png",
+      "position": [
+        3344,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_4096_2048_clipped_3856_1948.png",
+      "position": [
+        3856,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_4608_2048.png",
+      "position": [
+        4368,
+        1948
+      ]
+    },
+    {
+      "asset": "detailed_ground_0_2560.png",
+      "position": [
+        -240,
+        2460
+      ]
+    },
+    {
+      "asset": "detailed_ground_512_2560.png",
+      "position": [
+        272,
+        2460
+      ]
+    },
+    {
+      "asset": "detailed_ground_1024_2560.png",
+      "position": [
+        784,
+        2460
+      ]
+    },
+    {
+      "asset": "detailed_ground_1536_2560.png",
+      "position": [
+        1296,
+        2460
+      ]
+    },
+    {
+      "asset": "detailed_ground_2048_2560_clipped_1808_2460.png",
+      "position": [
+        1808,
+        2460
+      ]
+    },
+    {
+      "asset": "detailed_ground_2560_2560.png",
+      "position": [
+        2320,
+        2460
+      ]
+    },
+    {
+      "asset": "detailed_ground_3072_2560.png",
+      "position": [
+        2832,
+        2460
+      ]
+    },
+    {
+      "asset": "detailed_ground_3584_2560.png",
+      "position": [
+        3344,
+        2460
+      ]
+    },
+    {
+      "asset": "detailed_ground_4096_2560.png",
+      "position": [
+        3856,
+        2460
+      ]
+    },
+    {
+      "asset": "detailed_ground_4608_2560.png",
+      "position": [
+        4368,
+        2460
+      ]
+    }
+  ],
+  "props": [
+    {
+      "asset": "north_wall_-215.png",
+      "position": [
+        -215,
+        -65
+      ]
+    },
+    {
+      "asset": "north_wall_297.png",
+      "position": [
+        297,
+        -65
+      ]
+    },
+    {
+      "asset": "north_wall_809.png",
+      "position": [
+        809,
+        -65
+      ]
+    },
+    {
+      "asset": "north_wall_1321.png",
+      "position": [
+        1321,
+        -65
+      ]
+    },
+    {
+      "asset": "north_wall_1833.png",
+      "position": [
+        1833,
+        -65
+      ]
+    },
+    {
+      "asset": "north_wall_2345.png",
+      "position": [
+        2345,
+        -65
+      ]
+    },
+    {
+      "asset": "north_wall_2857.png",
+      "position": [
+        2857,
+        -65
+      ]
+    },
+    {
+      "asset": "north_wall_3369.png",
+      "position": [
+        3369,
+        -65
+      ]
+    },
+    {
+      "asset": "north_wall_3881.png",
+      "position": [
+        3881,
+        -65
+      ]
+    },
+    {
+      "asset": "north_wall_4393.png",
+      "position": [
+        4393,
+        -65
+      ]
+    },
+    {
+      "asset": "west_wall_97.png",
+      "position": [
+        -215,
+        97
+      ]
+    },
+    {
+      "asset": "west_wall_609.png",
+      "position": [
+        -215,
+        609
+      ]
+    },
+    {
+      "asset": "west_wall_1121.png",
+      "position": [
+        -215,
+        1121
+      ]
+    },
+    {
+      "asset": "west_wall_1633.png",
+      "position": [
+        -215,
+        1633
+      ]
+    },
+    {
+      "asset": "west_wall_2145.png",
+      "position": [
+        -215,
+        2145
+      ]
+    },
+    {
+      "asset": "east_wall_97.png",
+      "position": [
+        4513,
+        97
+      ]
+    },
+    {
+      "asset": "east_wall_609.png",
+      "position": [
+        4513,
+        609
+      ]
+    },
+    {
+      "asset": "east_wall_1121.png",
+      "position": [
+        4513,
+        1121
+      ]
+    },
+    {
+      "asset": "east_wall_1633.png",
+      "position": [
+        4513,
+        1633
+      ]
+    },
+    {
+      "asset": "east_wall_2145.png",
+      "position": [
+        4513,
+        2145
+      ]
+    },
+    {
+      "asset": "south_wall_l_-215.png",
+      "position": [
+        -215,
+        2618
+      ]
+    },
+    {
+      "asset": "south_wall_l_297.png",
+      "position": [
+        297,
+        2618
+      ]
+    },
+    {
+      "asset": "south_wall_l_809.png",
+      "position": [
+        809,
+        2618
+      ]
+    },
+    {
+      "asset": "south_wall_l_1321.png",
+      "position": [
+        1321,
+        2618
+      ]
+    },
+    {
+      "asset": "south_wall_l_1833.png",
+      "position": [
+        1833,
+        2618
+      ]
+    },
+    {
+      "asset": "south_wall_l_-215.png",
+      "position": [
+        2170,
+        2618
+      ]
+    },
+    {
+      "asset": "south_wall_l_297.png",
+      "position": [
+        2682,
+        2618
+      ]
+    },
+    {
+      "asset": "south_wall_l_809.png",
+      "position": [
+        3194,
+        2618
+      ]
+    },
+    {
+      "asset": "south_wall_l_1321.png",
+      "position": [
+        3706,
+        2618
+      ]
+    },
+    {
+      "asset": "south_wall_r_4218.png",
+      "position": [
+        4218,
+        2618
+      ]
+    },
+    {
+      "asset": "torch_pier_0.png",
+      "position": [
+        -45,
+        -47
+      ]
+    },
+    {
+      "asset": "torch_pier_0.png",
+      "position": [
+        700,
+        -47
+      ]
+    },
+    {
+      "asset": "torch_pier_0.png",
+      "position": [
+        1680,
+        -47
+      ]
+    },
+    {
+      "asset": "torch_pier_0.png",
+      "position": [
+        2620,
+        -47
+      ]
+    },
+    {
+      "asset": "banner_pier_0.png",
+      "position": [
+        1350,
+        -61
+      ]
+    },
+    {
+      "asset": "final_entry_west_abutment.png",
+      "position": [
+        1822,
+        2496
+      ],
+      "layer": 6
+    },
+    {
+      "asset": "final_entry_east_abutment.png",
+      "position": [
+        2183,
+        2496
+      ],
+      "layer": 6
+    },
+    {
+      "asset": "final_entry_recessed_stairs.png",
+      "position": [
+        2018,
+        2473
+      ],
+      "layer": 6
+    },
+    {
+      "asset": "final_detail_barrel_pair.png",
+      "position": [
+        -30,
+        112
+      ],
+      "region": "northwest",
+      "anchor": [
+        30.0,
+        232
+      ],
+      "display_size": [
+        120,
+        123
+      ]
+    },
+    {
+      "asset": "final_detail_sack_crate.png",
+      "position": [
+        255,
+        101
+      ],
+      "region": "northwest",
+      "anchor": [
+        310.0,
+        215
+      ],
+      "display_size": [
+        110,
+        117
+      ]
+    },
+    {
+      "asset": "final_detail_crate_stack.png",
+      "position": [
+        633,
+        86
+      ],
+      "region": "northwest",
+      "anchor": [
+        685.0,
+        215
+      ],
+      "display_size": [
+        104,
+        132
+      ]
+    },
+    {
+      "asset": "final_detail_barrel_cluster.png",
+      "position": [
+        1208,
+        76
+      ],
+      "region": "northwest",
+      "anchor": [
+        1270.5,
+        215
+      ],
+      "display_size": [
+        125,
+        142
+      ]
+    },
+    {
+      "asset": "final_detail_crate_stack.png",
+      "position": [
+        -52,
+        528
+      ],
+      "region": "archive west",
+      "anchor": [
+        0.0,
+        657
+      ],
+      "display_size": [
+        104,
+        132
+      ]
+    },
+    {
+      "asset": "final_detail_barrel_pair.png",
+      "position": [
+        -60,
+        887
+      ],
+      "region": "archive west",
+      "anchor": [
+        0.0,
+        1007
+      ],
+      "display_size": [
+        120,
+        123
+      ]
+    },
+    {
+      "asset": "final_detail_barrel_cluster.png",
+      "position": [
+        48,
+        1358
+      ],
+      "region": "alchemy west",
+      "anchor": [
+        110.5,
+        1497
+      ],
+      "display_size": [
+        125,
+        142
+      ]
+    },
+    {
+      "asset": "final_detail_sack_crate.png",
+      "position": [
+        55,
+        1553
+      ],
+      "region": "alchemy west",
+      "anchor": [
+        110.0,
+        1667
+      ],
+      "display_size": [
+        110,
+        117
+      ]
+    },
+    {
+      "asset": "final_detail_barrel_pair.png",
+      "position": [
+        1275,
+        1287
+      ],
+      "region": "alchemy/main gap",
+      "anchor": [
+        1335.0,
+        1407
+      ],
+      "display_size": [
+        120,
+        123
+      ]
+    },
+    {
+      "asset": "final_detail_crate_stack.png",
+      "position": [
+        1398,
+        1388
+      ],
+      "region": "alchemy/main gap",
+      "anchor": [
+        1450.0,
+        1517
+      ],
+      "display_size": [
+        104,
+        132
+      ]
+    },
+    {
+      "asset": "final_detail_sack_crate.png",
+      "position": [
+        1780,
+        1108
+      ],
+      "region": "quarters/main gap",
+      "anchor": [
+        1835.0,
+        1222
+      ],
+      "display_size": [
+        110,
+        117
+      ]
+    },
+    {
+      "asset": "final_detail_barrel_pair.png",
+      "position": [
+        1985,
+        1102
+      ],
+      "region": "quarters/main gap",
+      "anchor": [
+        2045.0,
+        1222
+      ],
+      "display_size": [
+        120,
+        123
+      ]
+    },
+    {
+      "asset": "polished_chest.png",
+      "position": [
+        2172,
+        1151
+      ],
+      "region": "quarters/main gap",
+      "anchor": [
+        2209.5,
+        1215
+      ]
+    },
+    {
+      "asset": "final_detail_barrel_cluster.png",
+      "position": [
+        2748,
+        1183
+      ],
+      "region": "main/training gap",
+      "anchor": [
+        2810.5,
+        1322
+      ],
+      "display_size": [
+        125,
+        142
+      ]
+    },
+    {
+      "asset": "final_detail_crate_stack.png",
+      "position": [
+        2868,
+        1373
+      ],
+      "region": "main/training gap",
+      "anchor": [
+        2920.0,
+        1502
+      ],
+      "display_size": [
+        104,
+        132
+      ]
+    },
+    {
+      "asset": "final_detail_coffin.png",
+      "position": [
+        3108,
+        1097
+      ],
+      "region": "training north",
+      "anchor": [
+        3170.0,
+        1215
+      ],
+      "display_size": [
+        124,
+        121
+      ]
+    },
+    {
+      "asset": "final_detail_coffin_mirror.png",
+      "position": [
+        3318,
+        1097
+      ],
+      "region": "training north",
+      "anchor": [
+        3380.0,
+        1215
+      ],
+      "display_size": [
+        124,
+        121
+      ]
+    },
+    {
+      "asset": "final_detail_supply_shelf.png",
+      "position": [
+        3941,
+        1055
+      ],
+      "region": "training north",
+      "anchor": [
+        4010.0,
+        1215
+      ],
+      "display_size": [
+        138,
+        163
+      ]
+    },
+    {
+      "asset": "final_detail_barrel_pair.png",
+      "position": [
+        4290,
+        1347
+      ],
+      "region": "training east",
+      "anchor": [
+        4350.0,
+        1467
+      ],
+      "display_size": [
+        120,
+        123
+      ]
+    },
+    {
+      "asset": "final_detail_sack_crate.png",
+      "position": [
+        4345,
+        1563
+      ],
+      "region": "training east",
+      "anchor": [
+        4400.0,
+        1677
+      ],
+      "display_size": [
+        110,
+        117
+      ]
+    },
+    {
+      "asset": "final_detail_crate_stack.png",
+      "position": [
+        4298,
+        1738
+      ],
+      "region": "training east",
+      "anchor": [
+        4350.0,
+        1867
+      ],
+      "display_size": [
+        104,
+        132
+      ]
+    },
+    {
+      "asset": "final_detail_barrel_pair.png",
+      "position": [
+        1590,
+        2367
+      ],
+      "region": "entrance west",
+      "anchor": [
+        1650.0,
+        2487
+      ],
+      "display_size": [
+        120,
+        123
+      ]
+    },
+    {
+      "asset": "final_detail_sack_crate.png",
+      "position": [
+        2435,
+        2368
+      ],
+      "region": "entrance east",
+      "anchor": [
+        2490.0,
+        2482
+      ],
+      "display_size": [
+        110,
+        117
+      ]
+    }
+  ],
+  "bounds": [
+    -240,
+    -100,
+    4590,
+    2810
+  ]
+}

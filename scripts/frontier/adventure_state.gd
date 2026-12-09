@@ -14,6 +14,8 @@ var quest_items: Array[String] = []
 var entry_method := ""
 var finn_contact := false
 var emissary_pending := false
+var recruit_trial_accepted := false
+const RECRUIT_TRIAL := "black_hand_rival_recruit"
 var spell_learned := false
 var grimoire_choice := ""
 var initiation := "locked"
@@ -91,8 +93,14 @@ func enter_black_hand(method: String) -> bool:
         return false
     if method != "grimoire" and method != "guard":
         return false
+    if method == "grimoire" and RECRUIT_TRIAL not in defeated:
+        return false
+    # A character who has already chosen the forbidden trial must finish it.
+    if method == "guard" and (grimoire_choice == "study" or recruit_trial_accepted):
+        return false
     entry_method = method
     emissary_pending = false
+    recruit_trial_accepted = false
     initiation = "available"
     return true
 
@@ -100,7 +108,7 @@ func learn_summon() -> bool:
     var newly_learned := not spell_learned
     grimoire_choice = "study"
     spell_learned = true
-    emissary_pending = true
+    emissary_pending = entry_method.is_empty()
     return newly_learned
 
 func record_summon() -> void:
@@ -144,10 +152,10 @@ func journal() -> String:
         graveyard = "Complete. Summon Skeleton has been cast."
     var hand := "Ask Quiet Finn about the cellar, or investigate forbidden magic."
     if emissary_pending:
-        hand = "Speak to the emissary who appeared after your study of the grimoire."
+        hand = "Defeat the rival recruit in the Bonecaller's ritual chamber." if recruit_trial_accepted else "Speak to the Black Hand recruiter in the Bonecaller's ritual chamber."
     match initiation:
         "available":
-            hand = "Speak with the Veiled Agent beneath Stonehaven."
+            hand = "Enter the Black Hand sanctuary behind the reaper statue in the Bonecaller’s crypt. Speak with the Veiled Agent inside."
         "active":
             hand = "Recover the sealed ledger from the oath vault and return to the Veiled Agent."
             if LEDGER in quest_items:
@@ -168,6 +176,7 @@ func write_progress(file: ConfigFile) -> void:
     file.set_value("chapter", "entry_method", entry_method)
     file.set_value("chapter", "finn_contact", finn_contact)
     file.set_value("chapter", "emissary_pending", emissary_pending)
+    file.set_value("chapter", "recruit_trial_accepted", recruit_trial_accepted)
     file.set_value("chapter", "spell_learned", spell_learned)
     file.set_value("chapter", "grimoire_choice", grimoire_choice)
     file.set_value("chapter", INITIATION, initiation)
@@ -210,10 +219,14 @@ func read_progress(file: ConfigFile) -> Error:
     entry_method = file.get_value("chapter", "entry_method", "")
     finn_contact = file.get_value("chapter", "finn_contact", false)
     emissary_pending = file.get_value("chapter", "emissary_pending", false)
+    recruit_trial_accepted = file.get_value("chapter", "recruit_trial_accepted", false)
     spell_learned = file.get_value("chapter", "spell_learned", false)
     grimoire_choice = file.get_value("chapter", "grimoire_choice", "study" if spell_learned else "")
     if grimoire_choice == "study" and entry_method.is_empty():
         emissary_pending = true
+    else:
+        emissary_pending = false
+        recruit_trial_accepted = false
     initiation = file.get_value("chapter", INITIATION, "locked")
     experience = file.get_value("chapter", "experience", 0)
     conjuration_uses = file.get_value("chapter", "conjuration_uses", 0)

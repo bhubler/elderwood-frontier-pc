@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "props": [
+    {
+      "file": "Street_Lantern.png",
+      "position": [
+        -180,
+        -80
+      ],
+      "width": 24,
+      "kind": "lamp"
+    },
+    {
+      "file": "Street_Lantern.png",
+      "position": [
+        190,
+        -110
+      ],
+      "width": 24,
+      "kind": "lamp"
+    },
+    {
+      "file": "Street_Lantern.png",
+      "position": [
+        -210,
+        230
+      ],
+      "width": 24,
+      "kind": "lamp"
+    },
+    {
+      "file": "City_Bench_Wood.png",
+      "position": [
+        140,
+        -200
+      ],
+      "width": 66,
+      "kind": "bench"
+    },
+    {
+      "file": "Flower_Planter_0.png",
+      "position": [
+        -550,
+        -115
+      ],
+      "width": 60,
+      "kind": "planter"
+    },
+    {
+      "file": "Planter_0.png",
+      "position": [
+        510,
+        -155
+      ],
+      "width": 48,
+      "kind": "planter"
+    },
+    {
+      "file": "City_Flower_Bed.png",
+      "position": [
+        -185,
+        355
+      ],
+      "width": 66,
+      "kind": "flower"
+    },
+    {
+      "file": "City_Crates.png",
+      "position": [
+        402,
+        -95
+      ],
+      "width": 49,
+      "kind": "crate"
+    },
+    {
+      "file": "City_Bench_Wood.png",
+      "position": [
+        525,
+        150
+      ],
+      "width": 66,
+      "kind": "bench"
+    }
+  ]
+}

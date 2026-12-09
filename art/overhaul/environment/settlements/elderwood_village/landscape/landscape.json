@@ -1,0 +1,355 @@
+{
+  "schema": 1,
+  "assets": {
+    "stone_border": {
+      "file": "stone_border.png",
+      "source": "EF_AdaptiveUrban_v13/Assets/Garden_Wall.png",
+      "sha256": "f34b2c27c3db74cc127a26e3e4c62af3a2f8f2688d93ca9d30997fc3310094e2",
+      "size": [
+        220,
+        42
+      ]
+    },
+    "fence": {
+      "file": "fence.png",
+      "source": "EF_CivicCity_v04/Assets/Enclosure_fence_EW_85.png",
+      "sha256": "3a88efd8646bcded1fbc25b44c7e593a4ff4878873b3b6d8f00159671105673c",
+      "size": [
+        85,
+        51
+      ]
+    },
+    "flowers": {
+      "file": "flowers.png",
+      "source": "EF_CivicCity_v04/Assets/City_Flower_Bed.png",
+      "sha256": "e10b841e7dc631ebcd310b070031294618d8e1ba107169a8210aa3823d432d44",
+      "size": [
+        336,
+        221
+      ]
+    },
+    "hedge": {
+      "file": "hedge.png",
+      "source": "EF_CivicCity_v04/Assets/City_Hedge.png",
+      "sha256": "65914ff646902b4c3a8e000811e7ade42415df9dd141a3130b1e71633893e6c2",
+      "size": [
+        302,
+        216
+      ]
+    },
+    "white_shrub": {
+      "file": "white_shrub.png",
+      "source": "EF_CivicCity_v04/Assets/Urban_EF_Shrubs_WhiteFlower.png",
+      "sha256": "00f8285138cf35f4552942825f7218b2b9e90c8fda22548eba5c134e62b98969",
+      "size": [
+        289,
+        238
+      ]
+    },
+    "purple_shrub": {
+      "file": "purple_shrub.png",
+      "source": "EF_CivicCity_v04/Assets/Urban_EF_Shrubs_PurpleFlower.png",
+      "sha256": "3cfb3a96fe5353de0eafb4aee8a553d441c15fa9828513d1ef259af951535c80",
+      "size": [
+        280,
+        237
+      ]
+    },
+    "berry_shrub": {
+      "file": "berry_shrub.png",
+      "source": "EF_CivicCity_v04/Assets/Urban_EF_Shrubs_Berry.png",
+      "sha256": "25608f353c387281b52d2c8f8d84cde6883f7fdc0ca400cf45958820172fc5e5",
+      "size": [
+        285,
+        245
+      ]
+    },
+    "wildflowers": {
+      "file": "wildflowers.png",
+      "source": "EF_CivicCity_v04/Assets/Urban_EF_Vegetation_GroundPlant_ForestGreen_06_Wildflowers.png",
+      "sha256": "b60cc3f824a33694af431a9ef7bfb172b435c9fb5780a37d26d9b8c4c1534da2",
+      "size": [
+        230,
+        128
+      ]
+    }
+  },
+  "props": [
+    {
+      "zone": "west_cottage",
+      "kind": "stone_border",
+      "file": "stone_border.png",
+      "position": [
+        -660,
+        335
+      ],
+      "width": 88,
+      "solid": true,
+      "depth": 10
+    },
+    {
+      "zone": "west_cottage",
+      "kind": "flowers",
+      "file": "flowers.png",
+      "position": [
+        -654,
+        309
+      ],
+      "width": 57,
+      "solid": true,
+      "depth": 16
+    },
+    {
+      "zone": "west_cottage",
+      "kind": "white_shrub",
+      "file": "white_shrub.png",
+      "position": [
+        -713,
+        284
+      ],
+      "width": 48,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "west_cottage",
+      "kind": "wildflowers",
+      "file": "wildflowers.png",
+      "position": [
+        -590,
+        353
+      ],
+      "width": 36,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "west_cottage",
+      "kind": "berry_shrub",
+      "file": "berry_shrub.png",
+      "position": [
+        -693,
+        368
+      ],
+      "width": 47,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "south_cottage",
+      "kind": "stone_border",
+      "file": "stone_border.png",
+      "position": [
+        -405,
+        527
+      ],
+      "width": 84,
+      "solid": true,
+      "depth": 10
+    },
+    {
+      "zone": "south_cottage",
+      "kind": "flowers",
+      "file": "flowers.png",
+      "position": [
+        -445,
+        501
+      ],
+      "width": 60,
+      "solid": true,
+      "depth": 16
+    },
+    {
+      "zone": "south_cottage",
+      "kind": "purple_shrub",
+      "file": "purple_shrub.png",
+      "position": [
+        -447,
+        463
+      ],
+      "width": 52,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "south_cottage",
+      "kind": "wildflowers",
+      "file": "wildflowers.png",
+      "position": [
+        -445,
+        555
+      ],
+      "width": 36,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "east_cottage",
+      "kind": "stone_border",
+      "file": "stone_border.png",
+      "position": [
+        570,
+        375
+      ],
+      "width": 88,
+      "solid": true,
+      "depth": 10
+    },
+    {
+      "zone": "east_cottage",
+      "kind": "flowers",
+      "file": "flowers.png",
+      "position": [
+        601,
+        348
+      ],
+      "width": 59,
+      "solid": true,
+      "depth": 16
+    },
+    {
+      "zone": "east_cottage",
+      "kind": "berry_shrub",
+      "file": "berry_shrub.png",
+      "position": [
+        605,
+        310
+      ],
+      "width": 48,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "east_cottage",
+      "kind": "wildflowers",
+      "file": "wildflowers.png",
+      "position": [
+        622,
+        402
+      ],
+      "width": 34,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "east_cottage",
+      "kind": "white_shrub",
+      "file": "white_shrub.png",
+      "position": [
+        570,
+        414
+      ],
+      "width": 48,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "civic_garden",
+      "kind": "fence",
+      "file": "fence.png",
+      "position": [
+        594,
+        -191
+      ],
+      "width": 84,
+      "solid": true,
+      "depth": 10
+    },
+    {
+      "zone": "civic_garden",
+      "kind": "hedge",
+      "file": "hedge.png",
+      "position": [
+        594,
+        -221
+      ],
+      "width": 74,
+      "solid": true,
+      "depth": 16
+    },
+    {
+      "zone": "civic_garden",
+      "kind": "flowers",
+      "file": "flowers.png",
+      "position": [
+        594,
+        -250
+      ],
+      "width": 62,
+      "solid": true,
+      "depth": 16
+    },
+    {
+      "zone": "civic_garden",
+      "kind": "purple_shrub",
+      "file": "purple_shrub.png",
+      "position": [
+        661,
+        -246
+      ],
+      "width": 52,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "civic_garden",
+      "kind": "white_shrub",
+      "file": "white_shrub.png",
+      "position": [
+        548,
+        -296
+      ],
+      "width": 44,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "village_green",
+      "kind": "berry_shrub",
+      "file": "berry_shrub.png",
+      "position": [
+        105,
+        242
+      ],
+      "width": 48,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "inn_garden",
+      "kind": "berry_shrub",
+      "file": "berry_shrub.png",
+      "position": [
+        -690,
+        -114
+      ],
+      "width": 54,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "inn_garden",
+      "kind": "white_shrub",
+      "file": "white_shrub.png",
+      "position": [
+        -690,
+        -76
+      ],
+      "width": 47,
+      "solid": false,
+      "depth": 9
+    },
+    {
+      "zone": "inn_garden",
+      "kind": "wildflowers",
+      "file": "wildflowers.png",
+      "position": [
+        -635,
+        -96
+      ],
+      "width": 36,
+      "solid": false,
+      "depth": 9
+    }
+  ]
+}

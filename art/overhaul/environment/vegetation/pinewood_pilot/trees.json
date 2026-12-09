@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "source_package": "EF_ForestGenerator_v09.zip",
+  "anchor": "bottom_center",
+  "trees": [
+    {
+      "file": "ef_tree_ancientoak_01.png",
+      "height": 420,
+      "age": "ancient",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_AncientOak_01.png",
+      "source_sha256": "fa5ddca9920c5f68ee5417ac3f1396a99bb84164af2ad205b5356bf79d343f72",
+      "sha256": "360a0f2819cab5588e315df406ae9ab1f4d96d8e8cba5a7e346d40c824efc3cf",
+      "crop_bbox": [
+        282,
+        594,
+        741,
+        1000
+      ],
+      "size": [
+        459,
+        406
+      ]
+    },
+    {
+      "file": "ef_tree_ancientpine_01.png",
+      "height": 420,
+      "age": "ancient",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_AncientPine_01.png",
+      "source_sha256": "3212241a5f438a8063fddb577216b71f42502b489e9a7e8900bf9fbdb0861ae7",
+      "sha256": "ab61bbcd260248d67b0c72e2c81e9f59828935922ccc0bd154c61619ebf322c0",
+      "crop_bbox": [
+        330,
+        563,
+        694,
+        998
+      ],
+      "size": [
+        364,
+        435
+      ]
+    },
+    {
+      "file": "ef_tree_dead_01.png",
+      "height": 252,
+      "age": "damaged",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Dead_01.png",
+      "source_sha256": "d4fce293eb5b217a81af6b512b7694013f06fb1c3e5c6b568f80c51e9edf0f89",
+      "sha256": "732bb98eb4b59a11d01a683b96988ec3f9afc6a7d635378f6b076907e738b020",
+      "crop_bbox": [
+        210,
+        298,
+        814,
+        992
+      ],
+      "size": [
+        329,
+        378
+      ]
+    },
+    {
+      "file": "ef_tree_dead_02.png",
+      "height": 252,
+      "age": "damaged",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Dead_02.png",
+      "source_sha256": "1fb7b831caef19c3b57cc9dcb23fe26eb2c7b73ebd871a345ad8c1dc4b9d0a84",
+      "sha256": "18b64f7e3e0f2c7ebb1aad626772c1c96c7a086aeded6bea53013eed76cac4c0",
+      "crop_bbox": [
+        136,
+        305,
+        888,
+        992
+      ],
+      "size": [
+        414,
+        378
+      ]
+    },
+    {
+      "file": "ef_tree_dead_03.png",
+      "height": 252,
+      "age": "damaged",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Dead_03.png",
+      "source_sha256": "4ae20732894fdaf7cc62692c1212b131b2f54e654cf652c16fe2277afc98a7d9",
+      "sha256": "49b50213b741c09ea6d00cea715ade9c471d7401c3aa6181ee4aae2c538e5b8d",
+      "crop_bbox": [
+        207,
+        293,
+        792,
+        992
+      ],
+      "size": [
+        316,
+        378
+      ]
+    },
+    {
+      "file": "ef_tree_juvenileoak_01.png",
+      "height": 159,
+      "age": "young",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_JuvenileOak_01.png",
+      "source_sha256": "0c9f7bc0ebf1c591c4935e484c0f981960fc098fdef2b4f5d3e7861fd04be56b",
+      "sha256": "b3f3d4c6045970d3be599342ff6069dc16ae0e508d2c9bbe51570e00e5b9e01d",
+      "crop_bbox": [
+        394,
+        682,
+        630,
+        998
+      ],
+      "size": [
+        178,
+        238
+      ]
+    },
+    {
+      "file": "ef_tree_juvenileoak_02.png",
+      "height": 159,
+      "age": "young",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_JuvenileOak_02.png",
+      "source_sha256": "6661f84d8c48895f7794819b7ffa1f1dac1a05ab8d84a573b82e8a77da279d30",
+      "sha256": "85c33f7952288516ca54dd4a125832efefa201006a7205b47ee2e62b13b90c0a",
+      "crop_bbox": [
+        358,
+        677,
+        665,
+        999
+      ],
+      "size": [
+        227,
+        238
+      ]
+    },
+    {
+      "file": "ef_tree_largeoak_01.png",
+      "height": 345,
+      "age": "large mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_LargeOak_01.png",
+      "source_sha256": "4550f2cd6c93bfa471c1bf9827117b4425176f77320f3ecb75395b400b3b5685",
+      "sha256": "fdbb32ddc3f49545c00c0d3fdaed9eec26b81fbe984407f1ae66ac2c722c8263",
+      "crop_bbox": [
+        311,
+        645,
+        713,
+        998
+      ],
+      "size": [
+        402,
+        353
+      ]
+    },
+    {
+      "file": "ef_tree_largeoak_02.png",
+      "height": 345,
+      "age": "large mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_LargeOak_02.png",
+      "source_sha256": "a913888495a89b63ce5e7334879185d17bb021f1a18c2ce877494f8e7ed61fbf",
+      "sha256": "5c9879cf419b73a7ffc4d6d42923b20c13f22e7537a9df151bc58b21f5a5fa23",
+      "crop_bbox": [
+        333,
+        652,
+        691,
+        998
+      ],
+      "size": [
+        358,
+        346
+      ]
+    },
+    {
+      "file": "ef_tree_largepine_01.png",
+      "height": 345,
+      "age": "large mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_LargePine_01.png",
+      "source_sha256": "a1b1da0f68c44089eb2f7a8ca696566af9a3112e3cd22f0e470861a05ba6dde7",
+      "sha256": "6348b043ce76c0f89505057af8ef2a63e274ab7b7cf0f08d077631755c8d9284",
+      "crop_bbox": [
+        414,
+        627,
+        610,
+        999
+      ],
+      "size": [
+        196,
+        372
+      ]
+    },
+    {
+      "file": "ef_tree_largepine_02.png",
+      "height": 345,
+      "age": "large mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_LargePine_02.png",
+      "source_sha256": "8b613ad6740f15e0eba871084b0ce3d708ad74d8d7ab452b2ba47732fa83fdbf",
+      "sha256": "ae1cfeb63f58900cebce0430b3aba62ad2d7b3d3770ba12d4a4525dc598656f4",
+      "crop_bbox": [
+        363,
+        578,
+        662,
+        997
+      ],
+      "size": [
+        299,
+        419
+      ]
+    },
+    {
+      "file": "ef_tree_oak_01.png",
+      "height": 265,
+      "age": "mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Oak_01.png",
+      "source_sha256": "1452d6f22cf9ecdd80372e39fffbd6b6c0c8ea8dcb7b30f1eaf4dae7c160ef91",
+      "sha256": "8ab1dedea667cbcc8c7a24d7c78fdd1852cb468b22aac30cd85900973d83b0ab",
+      "crop_bbox": [
+        161,
+        291,
+        862,
+        992
+      ],
+      "size": [
+        398,
+        398
+      ]
+    },
+    {
+      "file": "ef_tree_oak_02.png",
+      "height": 265,
+      "age": "mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Oak_02.png",
+      "source_sha256": "3077b41d7107ccead6113a5a0d1f17735afefd0285c953853bcdcd0c1dd27e06",
+      "sha256": "2e61f9bca796283463b377821aa2658b7fa5137e0319c5d8b3613e57d5fb9037",
+      "crop_bbox": [
+        159,
+        285,
+        864,
+        992
+      ],
+      "size": [
+        396,
+        398
+      ]
+    },
+    {
+      "file": "ef_tree_oak_03.png",
+      "height": 265,
+      "age": "mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Oak_03.png",
+      "source_sha256": "d71c5010ccc6d78549511cf5d2430e3e206c4ad22dafdbbef9024d634a6f077e",
+      "sha256": "d7dd8dcc3f28f704af05fa7e76eb8cc001c6674edaa489867f40764adb68e863",
+      "crop_bbox": [
+        159,
+        299,
+        864,
+        992
+      ],
+      "size": [
+        404,
+        398
+      ]
+    },
+    {
+      "file": "ef_tree_pine_01.png",
+      "height": 265,
+      "age": "mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Pine_01.png",
+      "source_sha256": "4706a2689d67bd54d5d8606abf79b728fad0391ae7026b1084935b593971a2a4",
+      "sha256": "af5b7ad0687461da5fd121295a6f34fb838d77f98e3f5e590a37d7e529d493eb",
+      "crop_bbox": [
+        245,
+        285,
+        779,
+        995
+      ],
+      "size": [
+        299,
+        398
+      ]
+    },
+    {
+      "file": "ef_tree_pine_02.png",
+      "height": 265,
+      "age": "mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Pine_02.png",
+      "source_sha256": "15b43090e7c6f166499d14d383c9f7b783eae29e51f3c59e4766de5f637fdb40",
+      "sha256": "3063ab90f70a21a6730a0cc5db03eb213e64d073c3adcece4401f22caad22915",
+      "crop_bbox": [
+        275,
+        285,
+        748,
+        992
+      ],
+      "size": [
+        266,
+        398
+      ]
+    },
+    {
+      "file": "ef_tree_pine_03.png",
+      "height": 265,
+      "age": "mature",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Pine_03.png",
+      "source_sha256": "2bd62d31dd240582b8b85e52f04b3a8d6f05b9ae86000890234e36545ca09193",
+      "sha256": "16111f935d52ec6ebafb6dd4ff8c0553be40940b2df45dd71fbce4e36fd3f8ff",
+      "crop_bbox": [
+        232,
+        285,
+        792,
+        992
+      ],
+      "size": [
+        315,
+        398
+      ]
+    },
+    {
+      "file": "ef_tree_saplingoak_01.png",
+      "height": 93,
+      "age": "sapling",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_SaplingOak_01.png",
+      "source_sha256": "0019e15adc91be982a8a45eeef0c5915436c9ceeba0d14e064a4ae4b35f7d23a",
+      "sha256": "be1c3f8ee828828a0a124d396a0807f5d35c91ed36d59b37203601ed49abd656",
+      "crop_bbox": [
+        441,
+        803,
+        581,
+        999
+      ],
+      "size": [
+        100,
+        140
+      ]
+    },
+    {
+      "file": "ef_tree_saplingoak_02.png",
+      "height": 93,
+      "age": "sapling",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_SaplingOak_02.png",
+      "source_sha256": "9a714327fc762007ccab2955cdc24d4c2039f9e70ccbceaa9574590e4807649f",
+      "sha256": "a03d59d02d17284cbe808d7a3609e7e08bb0455d36d14b3e19e509ab049301d7",
+      "crop_bbox": [
+        407,
+        762,
+        617,
+        999
+      ],
+      "size": [
+        124,
+        140
+      ]
+    },
+    {
+      "file": "ef_tree_young_01.png",
+      "height": 159,
+      "age": "young",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Young_01.png",
+      "source_sha256": "1f9437868d1b56ce7c976497d54de81c5309723670a0b6bc33a6e6b9f9209179",
+      "sha256": "453bcb575cedfa5728cfd1ebbdef708e5fbb57e99d7df8d257701e21e99bb0b6",
+      "crop_bbox": [
+        227,
+        148,
+        797,
+        996
+      ],
+      "size": [
+        160,
+        238
+      ]
+    },
+    {
+      "file": "ef_tree_young_02.png",
+      "height": 159,
+      "age": "young",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Young_02.png",
+      "source_sha256": "5b2e3414af39f38c7db9209f247bda9bd3b31ea974c55fe476e31204a0dd51ae",
+      "sha256": "54d19074bbd6384b9eb76934d4c3c427d78db2e6cc22f6fb656a87be6ffa0b45",
+      "crop_bbox": [
+        278,
+        240,
+        746,
+        992
+      ],
+      "size": [
+        148,
+        238
+      ]
+    },
+    {
+      "file": "ef_tree_young_03.png",
+      "height": 93,
+      "age": "sapling",
+      "source": "EF_ForestGenerator_v09/Generator/Trees/EF_Tree_Young_03.png",
+      "source_sha256": "67e628937f16053482f849c07dad38a020a1ad4a917d4ef5b046626a4e8c11f6",
+      "sha256": "c7e3bdd7daddb1808d4eb318dacc8d790650123989517502d6ae2b883361b783",
+      "crop_bbox": [
+        333,
+        497,
+        690,
+        992
+      ],
+      "size": [
+        101,
+        140
+      ]
+    }
+  ],
+  "note": "Pilot uses 265px mature reference from v09. Ancient height capped at 420px; near-road canopy fallback chooses smaller age class."
+}

@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "bounds": [
+    -420,
+    -330,
+    840,
+    600
+  ],
+  "walk_bounds": [
+    -357,
+    -207,
+    714,
+    414
+  ],
+  "objects": [
+    {
+      "asset": "hearth",
+      "x": 0,
+      "y": -145,
+      "width": 206,
+      "footprint": [
+        188,
+        55
+      ],
+      "children": [
+        {
+          "asset": "fire_0",
+          "x": 0,
+          "y": -23,
+          "width": 28
+        }
+      ]
+    },
+    {
+      "asset": "stairs",
+      "x": -318,
+      "y": -105,
+      "width": 112,
+      "footprint": [
+        106,
+        102
+      ],
+      "children": []
+    },
+    {
+      "asset": "bookcase",
+      "x": 285,
+      "y": -139,
+      "width": 90,
+      "footprint": [
+        77,
+        31
+      ],
+      "children": []
+    },
+    {
+      "asset": "counter",
+      "x": 278,
+      "y": 7,
+      "width": 158,
+      "footprint": [
+        140,
+        55
+      ],
+      "children": []
+    },
+    {
+      "asset": "plant",
+      "x": -174,
+      "y": -130,
+      "width": 43,
+      "footprint": [
+        27,
+        20
+      ],
+      "children": []
+    },
+    {
+      "asset": "plant",
+      "x": 165,
+      "y": -130,
+      "width": 43,
+      "footprint": [
+        27,
+        20
+      ],
+      "children": []
+    },
+    {
+      "asset": "plant",
+      "x": -326,
+      "y": 172,
+      "width": 58,
+      "footprint": [
+        32,
+        25
+      ],
+      "children": []
+    },
+    {
+      "asset": "plant",
+      "x": 332,
+      "y": 144,
+      "width": 56,
+      "footprint": [
+        32,
+        25
+      ],
+      "children": []
+    },
+    {
+      "asset": "bench",
+      "x": -253,
+      "y": 119,
+      "width": 84,
+      "footprint": [
+        73,
+        22
+      ],
+      "children": []
+    },
+    {
+      "asset": "chest",
+      "x": 292,
+      "y": 178,
+      "width": 68,
+      "footprint": [
+        61,
+        31
+      ],
+      "children": []
+    },
+    {
+      "asset": "banner",
+      "x": -151,
+      "y": -216,
+      "width": 62,
+      "footprint": [
+        0,
+        0
+      ],
+      "children": []
+    },
+    {
+      "asset": "banner",
+      "x": 153,
+      "y": -216,
+      "width": 62,
+      "footprint": [
+        0,
+        0
+      ],
+      "children": []
+    },
+    {
+      "asset": "dining_ew_food",
+      "x": -40,
+      "y": 66,
+      "width": 190,
+      "footprint": [
+        176,
+        76
+      ],
+      "children": []
+    },
+    {
+      "asset": "dining_angled_bread",
+      "x": -246,
+      "y": 3,
+      "width": 94,
+      "footprint": [
+        78,
+        61
+      ],
+      "children": []
+    },
+    {
+      "asset": "dining_angled_bowl",
+      "x": 206,
+      "y": 136,
+      "width": 94,
+      "footprint": [
+        78,
+        61
+      ],
+      "children": []
+    }
+  ],
+  "exit": [
+    0,
+    199
+  ]
+}

@@ -1,0 +1,4336 @@
+{
+  "schema": 1,
+  "size": [
+    3000,
+    2550
+  ],
+  "offset": [
+    1500,
+    1275
+  ],
+  "spawn": [
+    1500,
+    1030
+  ],
+  "objects": [
+    {
+      "asset": "civic",
+      "x": 650,
+      "projected_foot_y": 470,
+      "width": 510,
+      "contact_radius": [
+        183.6,
+        18
+      ],
+      "role": "manor",
+      "building": true,
+      "solid_rect": [
+        461.3,
+        350,
+        838.7,
+        466
+      ]
+    },
+    {
+      "asset": "temple",
+      "x": 2350,
+      "projected_foot_y": 470,
+      "width": 510,
+      "contact_radius": [
+        183.6,
+        18
+      ],
+      "role": "church",
+      "building": true,
+      "solid_rect": [
+        2161.3,
+        370.1663716814159,
+        2538.7,
+        466
+      ]
+    },
+    {
+      "asset": "residence",
+      "x": 310,
+      "projected_foot_y": 1530,
+      "width": 290,
+      "contact_radius": [
+        104.39999999999999,
+        18
+      ],
+      "role": "house",
+      "building": true,
+      "solid_rect": [
+        202.7,
+        1465.1094017094017,
+        417.3,
+        1526
+      ]
+    },
+    {
+      "asset": "residence",
+      "x": 980,
+      "projected_foot_y": 1530,
+      "width": 290,
+      "contact_radius": [
+        104.39999999999999,
+        18
+      ],
+      "role": "house",
+      "building": true,
+      "solid_rect": [
+        872.7,
+        1465.1094017094017,
+        1087.3,
+        1526
+      ]
+    },
+    {
+      "asset": "wayfarer_inn",
+      "x": 390,
+      "projected_foot_y": 2130,
+      "width": 420,
+      "contact_radius": [
+        151.2,
+        18
+      ],
+      "role": "inn",
+      "building": true,
+      "solid_rect": [
+        234.6,
+        2030.8234260614934,
+        545.4,
+        2126
+      ]
+    },
+    {
+      "asset": "residence",
+      "x": 990,
+      "projected_foot_y": 2180,
+      "width": 300,
+      "contact_radius": [
+        108.0,
+        18
+      ],
+      "role": "house",
+      "building": true,
+      "solid_rect": [
+        879.0,
+        2112.871794871795,
+        1101.0,
+        2176
+      ]
+    },
+    {
+      "asset": "forge",
+      "x": 1940,
+      "projected_foot_y": 1530,
+      "width": 300,
+      "contact_radius": [
+        108.0,
+        18
+      ],
+      "role": "forge",
+      "building": true,
+      "solid_rect": [
+        1829.0,
+        1454.0,
+        2051.0,
+        1526
+      ]
+    },
+    {
+      "asset": "goods_shop",
+      "x": 2650,
+      "projected_foot_y": 1530,
+      "width": 310,
+      "contact_radius": [
+        111.6,
+        18
+      ],
+      "role": "goods",
+      "building": true,
+      "solid_rect": [
+        2535.3,
+        1458.0016842105263,
+        2764.7,
+        1526
+      ]
+    },
+    {
+      "asset": "alch_shop",
+      "x": 1930,
+      "projected_foot_y": 2150,
+      "width": 300,
+      "contact_radius": [
+        108.0,
+        18
+      ],
+      "role": "alchemy",
+      "building": true,
+      "solid_rect": [
+        1819.0,
+        2070.6666666666665,
+        2041.0,
+        2146
+      ]
+    },
+    {
+      "asset": "civic",
+      "x": 2580,
+      "projected_foot_y": 2180,
+      "width": 430,
+      "contact_radius": [
+        154.79999999999998,
+        18
+      ],
+      "role": "guild",
+      "building": true,
+      "solid_rect": [
+        2420.9,
+        2073.3745762711865,
+        2739.1,
+        2176
+      ]
+    },
+    {
+      "asset": "residence",
+      "x": 310,
+      "projected_foot_y": 1850,
+      "width": 250,
+      "contact_radius": [
+        90.0,
+        18
+      ],
+      "role": "house",
+      "building": true,
+      "solid_rect": [
+        217.5,
+        1794.059829059829,
+        402.5,
+        1846
+      ]
+    },
+    {
+      "asset": "residence",
+      "x": 980,
+      "projected_foot_y": 1850,
+      "width": 260,
+      "contact_radius": [
+        93.6,
+        18
+      ],
+      "role": "house",
+      "building": true,
+      "solid_rect": [
+        883.8,
+        1791.8222222222223,
+        1076.2,
+        1846
+      ]
+    },
+    {
+      "asset": "mage_shop",
+      "x": 2670,
+      "projected_foot_y": 1830,
+      "width": 270,
+      "contact_radius": [
+        97.2,
+        18
+      ],
+      "role": "mage",
+      "building": true,
+      "solid_rect": [
+        2570.1,
+        1764.0336933045355,
+        2769.9,
+        1826
+      ]
+    },
+    {
+      "asset": "City_Fountain_Grand",
+      "x": 650,
+      "projected_foot_y": 640,
+      "width": 220,
+      "contact_radius": [
+        66,
+        28
+      ],
+      "arrangement": "manor_garden",
+      "district": "noble",
+      "solid_rect": [
+        584,
+        584,
+        716,
+        640
+      ]
+    },
+    {
+      "asset": "City_Tree_Cypress",
+      "x": 370,
+      "projected_foot_y": 540,
+      "width": 66,
+      "contact_radius": [
+        20,
+        9
+      ],
+      "arrangement": "manor_garden",
+      "district": "noble",
+      "solid_rect": [
+        350,
+        522,
+        390,
+        540
+      ]
+    },
+    {
+      "asset": "City_Tree_Cypress",
+      "x": 930,
+      "projected_foot_y": 540,
+      "width": 66,
+      "contact_radius": [
+        20,
+        9
+      ],
+      "arrangement": "manor_garden",
+      "district": "noble",
+      "solid_rect": [
+        910,
+        522,
+        950,
+        540
+      ]
+    },
+    {
+      "asset": "City_Planter_Long",
+      "x": 405,
+      "projected_foot_y": 640,
+      "width": 132,
+      "contact_radius": [
+        55,
+        17
+      ],
+      "arrangement": "manor_garden",
+      "district": "noble",
+      "solid_rect": [
+        350,
+        606,
+        460,
+        640
+      ]
+    },
+    {
+      "asset": "City_Planter_Long",
+      "x": 895,
+      "projected_foot_y": 640,
+      "width": 132,
+      "contact_radius": [
+        55,
+        17
+      ],
+      "arrangement": "manor_garden",
+      "district": "noble",
+      "solid_rect": [
+        840,
+        606,
+        950,
+        640
+      ]
+    },
+    {
+      "asset": "City_Bench_Stone",
+      "x": 405,
+      "projected_foot_y": 690,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "arrangement": "manor_garden",
+      "district": "noble",
+      "solid_rect": [
+        363,
+        664,
+        447,
+        690
+      ]
+    },
+    {
+      "asset": "City_Bench_Stone",
+      "x": 895,
+      "projected_foot_y": 690,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "arrangement": "manor_garden",
+      "district": "noble",
+      "solid_rect": [
+        853,
+        664,
+        937,
+        690
+      ]
+    },
+    {
+      "asset": "City_Statue_Angel",
+      "x": 2350,
+      "projected_foot_y": 630,
+      "width": 121,
+      "contact_radius": [
+        37,
+        16
+      ],
+      "arrangement": "church_garden",
+      "district": "religious",
+      "solid_rect": [
+        2313,
+        598,
+        2387,
+        630
+      ]
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 2070,
+      "projected_foot_y": 540,
+      "width": 142,
+      "contact_radius": [
+        43,
+        18
+      ],
+      "arrangement": "church_garden",
+      "district": "religious",
+      "solid_rect": [
+        2027,
+        504,
+        2113,
+        540
+      ]
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 2630,
+      "projected_foot_y": 540,
+      "width": 142,
+      "contact_radius": [
+        43,
+        18
+      ],
+      "arrangement": "church_garden",
+      "district": "religious",
+      "solid_rect": [
+        2587,
+        504,
+        2673,
+        540
+      ]
+    },
+    {
+      "asset": "City_Flower_Bed",
+      "x": 2110,
+      "projected_foot_y": 645,
+      "width": 125,
+      "contact_radius": [
+        52,
+        16
+      ],
+      "arrangement": "church_garden",
+      "district": "religious",
+      "solid_rect": null
+    },
+    {
+      "asset": "City_Flower_Bed",
+      "x": 2590,
+      "projected_foot_y": 645,
+      "width": 125,
+      "contact_radius": [
+        52,
+        16
+      ],
+      "arrangement": "church_garden",
+      "district": "religious",
+      "solid_rect": null
+    },
+    {
+      "asset": "City_Bench_Stone",
+      "x": 2110,
+      "projected_foot_y": 690,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "arrangement": "church_garden",
+      "district": "religious",
+      "solid_rect": [
+        2068,
+        664,
+        2152,
+        690
+      ]
+    },
+    {
+      "asset": "City_Bench_Stone",
+      "x": 2590,
+      "projected_foot_y": 690,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "arrangement": "church_garden",
+      "district": "religious",
+      "solid_rect": [
+        2548,
+        664,
+        2632,
+        690
+      ]
+    },
+    {
+      "asset": "City_Gazebo",
+      "x": 650,
+      "projected_foot_y": 1780,
+      "width": 190,
+      "contact_radius": [
+        57,
+        25
+      ],
+      "arrangement": "residential_common",
+      "district": "residential",
+      "solid_rect": [
+        593,
+        1730,
+        707,
+        1780
+      ]
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 485,
+      "projected_foot_y": 1725,
+      "width": 128,
+      "contact_radius": [
+        39,
+        16
+      ],
+      "arrangement": "residential_common",
+      "district": "residential",
+      "solid_rect": [
+        446,
+        1693,
+        524,
+        1725
+      ]
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 815,
+      "projected_foot_y": 1725,
+      "width": 128,
+      "contact_radius": [
+        39,
+        16
+      ],
+      "arrangement": "residential_common",
+      "district": "residential",
+      "solid_rect": [
+        776,
+        1693,
+        854,
+        1725
+      ]
+    },
+    {
+      "asset": "City_Bench_Wood",
+      "x": 495,
+      "projected_foot_y": 1880,
+      "width": 90,
+      "contact_radius": [
+        38,
+        12
+      ],
+      "arrangement": "residential_common",
+      "district": "residential",
+      "solid_rect": [
+        457,
+        1856,
+        533,
+        1880
+      ]
+    },
+    {
+      "asset": "City_Bench_Wood",
+      "x": 805,
+      "projected_foot_y": 1880,
+      "width": 90,
+      "contact_radius": [
+        38,
+        12
+      ],
+      "arrangement": "residential_common",
+      "district": "residential",
+      "solid_rect": [
+        767,
+        1856,
+        843,
+        1880
+      ]
+    },
+    {
+      "asset": "City_Flower_Bed",
+      "x": 495,
+      "projected_foot_y": 1805,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "arrangement": "residential_common",
+      "district": "residential",
+      "solid_rect": null
+    },
+    {
+      "asset": "City_Flower_Bed",
+      "x": 805,
+      "projected_foot_y": 1805,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "arrangement": "residential_common",
+      "district": "residential",
+      "solid_rect": null
+    },
+    {
+      "asset": "City_Clock",
+      "x": 2280,
+      "projected_foot_y": 1710,
+      "width": 81,
+      "contact_radius": [
+        25,
+        10
+      ],
+      "arrangement": "market_clock_square",
+      "district": "commercial",
+      "solid_rect": [
+        2255,
+        1690,
+        2305,
+        1710
+      ]
+    },
+    {
+      "asset": "City_Noticeboard",
+      "x": 2135,
+      "projected_foot_y": 1815,
+      "width": 94,
+      "contact_radius": [
+        28,
+        12
+      ],
+      "arrangement": "market_clock_square",
+      "district": "commercial",
+      "solid_rect": [
+        2107,
+        1791,
+        2163,
+        1815
+      ]
+    },
+    {
+      "asset": "City_Vendor_Cart",
+      "x": 2425,
+      "projected_foot_y": 1815,
+      "width": 140,
+      "contact_radius": [
+        41,
+        18
+      ],
+      "arrangement": "market_clock_square",
+      "district": "commercial",
+      "solid_rect": [
+        2384,
+        1779,
+        2466,
+        1815
+      ]
+    },
+    {
+      "asset": "City_Bench_Wood",
+      "x": 2135,
+      "projected_foot_y": 1915,
+      "width": 90,
+      "contact_radius": [
+        38,
+        12
+      ],
+      "arrangement": "market_clock_square",
+      "district": "commercial",
+      "solid_rect": [
+        2097,
+        1891,
+        2173,
+        1915
+      ]
+    },
+    {
+      "asset": "City_Bench_Wood",
+      "x": 2425,
+      "projected_foot_y": 1915,
+      "width": 90,
+      "contact_radius": [
+        38,
+        12
+      ],
+      "arrangement": "market_clock_square",
+      "district": "commercial",
+      "solid_rect": [
+        2387,
+        1891,
+        2463,
+        1915
+      ]
+    },
+    {
+      "asset": "City_Brazier",
+      "x": 480,
+      "projected_foot_y": 500,
+      "width": 61,
+      "contact_radius": [
+        19,
+        8
+      ],
+      "arrangement": "manor_entrance",
+      "district": "noble",
+      "solid_rect": [
+        461,
+        484,
+        499,
+        500
+      ]
+    },
+    {
+      "asset": "City_Brazier",
+      "x": 820,
+      "projected_foot_y": 500,
+      "width": 61,
+      "contact_radius": [
+        19,
+        8
+      ],
+      "arrangement": "manor_entrance",
+      "district": "noble",
+      "solid_rect": [
+        801,
+        484,
+        839,
+        500
+      ]
+    },
+    {
+      "asset": "City_Tree_Green",
+      "x": 125,
+      "projected_foot_y": 1660,
+      "width": 114,
+      "contact_radius": [
+        34,
+        14
+      ],
+      "arrangement": "residential_tree_row",
+      "district": "residential",
+      "solid_rect": [
+        91,
+        1632,
+        159,
+        1660
+      ]
+    },
+    {
+      "asset": "City_Tree_Green",
+      "x": 125,
+      "projected_foot_y": 1850,
+      "width": 114,
+      "contact_radius": [
+        34,
+        14
+      ],
+      "arrangement": "residential_tree_row",
+      "district": "residential",
+      "solid_rect": [
+        91,
+        1822,
+        159,
+        1850
+      ]
+    },
+    {
+      "asset": "City_Tree_Green",
+      "x": 125,
+      "projected_foot_y": 2040,
+      "width": 114,
+      "contact_radius": [
+        34,
+        14
+      ],
+      "arrangement": "residential_tree_row",
+      "district": "residential",
+      "solid_rect": [
+        91,
+        2012,
+        159,
+        2040
+      ]
+    },
+    {
+      "asset": "City_Tree_Green",
+      "x": 2875,
+      "projected_foot_y": 1660,
+      "width": 114,
+      "contact_radius": [
+        34,
+        14
+      ],
+      "arrangement": "market_tree_row",
+      "district": "commercial",
+      "solid_rect": [
+        2841,
+        1632,
+        2909,
+        1660
+      ]
+    },
+    {
+      "asset": "City_Tree_Green",
+      "x": 2875,
+      "projected_foot_y": 1850,
+      "width": 114,
+      "contact_radius": [
+        34,
+        14
+      ],
+      "arrangement": "market_tree_row",
+      "district": "commercial",
+      "solid_rect": [
+        2841,
+        1822,
+        2909,
+        1850
+      ]
+    },
+    {
+      "asset": "City_Tree_Green",
+      "x": 2875,
+      "projected_foot_y": 2040,
+      "width": 114,
+      "contact_radius": [
+        34,
+        14
+      ],
+      "arrangement": "market_tree_row",
+      "district": "commercial",
+      "solid_rect": [
+        2841,
+        2012,
+        2909,
+        2040
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 182,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        140,
+        109.0,
+        225,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        140,
+        109.0,
+        225,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 267,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        225,
+        109.0,
+        310,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        225,
+        109.0,
+        310,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 352,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        310,
+        109.0,
+        395,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        310,
+        109.0,
+        395,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 437,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        395,
+        109.0,
+        480,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        395,
+        109.0,
+        480,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 522,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        480,
+        109.0,
+        565,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        480,
+        109.0,
+        565,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 607,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        565,
+        109.0,
+        650,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        565,
+        109.0,
+        650,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 692,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        650,
+        109.0,
+        735,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        650,
+        109.0,
+        735,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 777,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        735,
+        109.0,
+        820,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        735,
+        109.0,
+        820,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 862,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        820,
+        109.0,
+        905,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        820,
+        109.0,
+        905,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 947,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        905,
+        109.0,
+        990,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        905,
+        109.0,
+        990,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 1032,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        990,
+        109.0,
+        1075,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        990,
+        109.0,
+        1075,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_85",
+      "x": 1117,
+      "projected_foot_y": 121,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        6.0
+      ],
+      "collision_rect": [
+        1075,
+        109.0,
+        1160,
+        121.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1075,
+        109.0,
+        1160,
+        121.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 140,
+      "projected_foot_y": 191,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        134.0,
+        115,
+        146.0,
+        191
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        134.0,
+        115,
+        146.0,
+        191
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_77",
+      "x": 140,
+      "projected_foot_y": 268,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.5
+      ],
+      "collision_rect": [
+        134.0,
+        191,
+        146.0,
+        268
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        134.0,
+        191,
+        146.0,
+        268
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 140,
+      "projected_foot_y": 344,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        134.0,
+        268,
+        146.0,
+        344
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        134.0,
+        268,
+        146.0,
+        344
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 140,
+      "projected_foot_y": 420,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        134.0,
+        344,
+        146.0,
+        420
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        134.0,
+        344,
+        146.0,
+        420
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 140,
+      "projected_foot_y": 496,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        134.0,
+        420,
+        146.0,
+        496
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        134.0,
+        420,
+        146.0,
+        496
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 140,
+      "projected_foot_y": 572,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        134.0,
+        496,
+        146.0,
+        572
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        134.0,
+        496,
+        146.0,
+        572
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_77",
+      "x": 140,
+      "projected_foot_y": 649,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.5
+      ],
+      "collision_rect": [
+        134.0,
+        572,
+        146.0,
+        649
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        134.0,
+        572,
+        146.0,
+        649
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 140,
+      "projected_foot_y": 725,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        134.0,
+        649,
+        146.0,
+        725
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        134.0,
+        649,
+        146.0,
+        725
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 1160,
+      "projected_foot_y": 191,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        1154.0,
+        115,
+        1166.0,
+        191
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1154.0,
+        115,
+        1166.0,
+        191
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_77",
+      "x": 1160,
+      "projected_foot_y": 268,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.5
+      ],
+      "collision_rect": [
+        1154.0,
+        191,
+        1166.0,
+        268
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1154.0,
+        191,
+        1166.0,
+        268
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 1160,
+      "projected_foot_y": 344,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        1154.0,
+        268,
+        1166.0,
+        344
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1154.0,
+        268,
+        1166.0,
+        344
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 1160,
+      "projected_foot_y": 420,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        1154.0,
+        344,
+        1166.0,
+        420
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1154.0,
+        344,
+        1166.0,
+        420
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 1160,
+      "projected_foot_y": 496,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        1154.0,
+        420,
+        1166.0,
+        496
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1154.0,
+        420,
+        1166.0,
+        496
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 1160,
+      "projected_foot_y": 572,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        1154.0,
+        496,
+        1166.0,
+        572
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1154.0,
+        496,
+        1166.0,
+        572
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_77",
+      "x": 1160,
+      "projected_foot_y": 649,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.5
+      ],
+      "collision_rect": [
+        1154.0,
+        572,
+        1166.0,
+        649
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1154.0,
+        572,
+        1166.0,
+        649
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_NS_76",
+      "x": 1160,
+      "projected_foot_y": 725,
+      "width": 12,
+      "contact_radius": [
+        6.0,
+        38.0
+      ],
+      "collision_rect": [
+        1154.0,
+        649,
+        1166.0,
+        725
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1154.0,
+        649,
+        1166.0,
+        725
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 176,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        140,
+        719.0,
+        212,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        140,
+        719.0,
+        212,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 248,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        212,
+        719.0,
+        284,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        212,
+        719.0,
+        284,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 320,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        284,
+        719.0,
+        356,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        284,
+        719.0,
+        356,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 392,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        356,
+        719.0,
+        428,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        356,
+        719.0,
+        428,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 464,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        428,
+        719.0,
+        500,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        428,
+        719.0,
+        500,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 836,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        800,
+        719.0,
+        872,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        800,
+        719.0,
+        872,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 908,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        872,
+        719.0,
+        944,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        872,
+        719.0,
+        944,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 980,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        944,
+        719.0,
+        1016,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        944,
+        719.0,
+        1016,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 1052,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        1016,
+        719.0,
+        1088,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1016,
+        719.0,
+        1088,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_EW_72",
+      "x": 1124,
+      "projected_foot_y": 731,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        6.0
+      ],
+      "collision_rect": [
+        1088,
+        719.0,
+        1160,
+        731.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1088,
+        719.0,
+        1160,
+        731.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 140,
+      "projected_foot_y": 127,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        124.0,
+        103.0,
+        156.0,
+        127.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        124.0,
+        103.0,
+        156.0,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 1160,
+      "projected_foot_y": 127,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        1144.0,
+        103.0,
+        1176.0,
+        127.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1144.0,
+        103.0,
+        1176.0,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 140,
+      "projected_foot_y": 737,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        124.0,
+        713.0,
+        156.0,
+        737.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        124.0,
+        713.0,
+        156.0,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 1160,
+      "projected_foot_y": 737,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        1144.0,
+        713.0,
+        1176.0,
+        737.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1144.0,
+        713.0,
+        1176.0,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 500,
+      "projected_foot_y": 737,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        484.0,
+        713.0,
+        516.0,
+        737.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        484.0,
+        713.0,
+        516.0,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 800,
+      "projected_foot_y": 737,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        784.0,
+        713.0,
+        816.0,
+        737.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        784.0,
+        713.0,
+        816.0,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 140,
+      "projected_foot_y": 332,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        124.0,
+        308.0,
+        156.0,
+        332.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        124.0,
+        308.0,
+        156.0,
+        332.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 1160,
+      "projected_foot_y": 332,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        1144.0,
+        308.0,
+        1176.0,
+        332.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1144.0,
+        308.0,
+        1176.0,
+        332.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 140,
+      "projected_foot_y": 532,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        124.0,
+        508.0,
+        156.0,
+        532.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        124.0,
+        508.0,
+        156.0,
+        532.0
+      ]
+    },
+    {
+      "asset": "Enclosure_fence_Pier",
+      "x": 1160,
+      "projected_foot_y": 532,
+      "width": 32,
+      "contact_radius": [
+        16,
+        12
+      ],
+      "collision_rect": [
+        1144.0,
+        508.0,
+        1176.0,
+        532.0
+      ],
+      "district": "noble",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1144.0,
+        508.0,
+        1176.0,
+        532.0
+      ]
+    },
+    {
+      "asset": "City_Tree_Gold",
+      "x": 255,
+      "projected_foot_y": 230,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        218,
+        200,
+        292,
+        230
+      ]
+    },
+    {
+      "asset": "City_Tree_Gold",
+      "x": 255,
+      "projected_foot_y": 400,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        218,
+        370,
+        292,
+        400
+      ]
+    },
+    {
+      "asset": "City_Tree_Gold",
+      "x": 255,
+      "projected_foot_y": 570,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        218,
+        540,
+        292,
+        570
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 255,
+      "projected_foot_y": 315,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        229,
+        293,
+        281,
+        315
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 255,
+      "projected_foot_y": 485,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        229,
+        463,
+        281,
+        485
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 255,
+      "projected_foot_y": 655,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        229,
+        633,
+        281,
+        655
+      ]
+    },
+    {
+      "asset": "City_Flower_Bed",
+      "x": 320,
+      "projected_foot_y": 690,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "district": "noble",
+      "arrangement": "front_planting",
+      "solid_rect": null
+    },
+    {
+      "asset": "City_Tree_Gold",
+      "x": 1045,
+      "projected_foot_y": 230,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1008,
+        200,
+        1082,
+        230
+      ]
+    },
+    {
+      "asset": "City_Tree_Gold",
+      "x": 1045,
+      "projected_foot_y": 400,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1008,
+        370,
+        1082,
+        400
+      ]
+    },
+    {
+      "asset": "City_Tree_Gold",
+      "x": 1045,
+      "projected_foot_y": 570,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1008,
+        540,
+        1082,
+        570
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 1045,
+      "projected_foot_y": 315,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1019,
+        293,
+        1071,
+        315
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 1045,
+      "projected_foot_y": 485,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1019,
+        463,
+        1071,
+        485
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 1045,
+      "projected_foot_y": 655,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "noble",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1019,
+        633,
+        1071,
+        655
+      ]
+    },
+    {
+      "asset": "City_Flower_Bed",
+      "x": 980,
+      "projected_foot_y": 690,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "district": "noble",
+      "arrangement": "front_planting",
+      "solid_rect": null
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 1882,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        1840,
+        103.0,
+        1925,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1840,
+        103.0,
+        1925,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 1967,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        1925,
+        103.0,
+        2010,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1925,
+        103.0,
+        2010,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2052,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2010,
+        103.0,
+        2095,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2010,
+        103.0,
+        2095,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2137,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2095,
+        103.0,
+        2180,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2095,
+        103.0,
+        2180,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2222,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2180,
+        103.0,
+        2265,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2180,
+        103.0,
+        2265,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2307,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2265,
+        103.0,
+        2350,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2265,
+        103.0,
+        2350,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2392,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2350,
+        103.0,
+        2435,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2350,
+        103.0,
+        2435,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2477,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2435,
+        103.0,
+        2520,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2435,
+        103.0,
+        2520,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2562,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2520,
+        103.0,
+        2605,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2520,
+        103.0,
+        2605,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2647,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2605,
+        103.0,
+        2690,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2605,
+        103.0,
+        2690,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2732,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2690,
+        103.0,
+        2775,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2690,
+        103.0,
+        2775,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_85",
+      "x": 2817,
+      "projected_foot_y": 127,
+      "width": 85,
+      "contact_radius": [
+        42.5,
+        12.0
+      ],
+      "collision_rect": [
+        2775,
+        103.0,
+        2860,
+        127.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2775,
+        103.0,
+        2860,
+        127.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 1840,
+      "projected_foot_y": 191,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        1828.0,
+        115,
+        1852.0,
+        191
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1828.0,
+        115,
+        1852.0,
+        191
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_77",
+      "x": 1840,
+      "projected_foot_y": 268,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.5
+      ],
+      "collision_rect": [
+        1828.0,
+        191,
+        1852.0,
+        268
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1828.0,
+        191,
+        1852.0,
+        268
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 1840,
+      "projected_foot_y": 344,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        1828.0,
+        268,
+        1852.0,
+        344
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1828.0,
+        268,
+        1852.0,
+        344
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 1840,
+      "projected_foot_y": 420,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        1828.0,
+        344,
+        1852.0,
+        420
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1828.0,
+        344,
+        1852.0,
+        420
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 1840,
+      "projected_foot_y": 496,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        1828.0,
+        420,
+        1852.0,
+        496
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1828.0,
+        420,
+        1852.0,
+        496
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 1840,
+      "projected_foot_y": 572,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        1828.0,
+        496,
+        1852.0,
+        572
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1828.0,
+        496,
+        1852.0,
+        572
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_77",
+      "x": 1840,
+      "projected_foot_y": 649,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.5
+      ],
+      "collision_rect": [
+        1828.0,
+        572,
+        1852.0,
+        649
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1828.0,
+        572,
+        1852.0,
+        649
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 1840,
+      "projected_foot_y": 725,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        1828.0,
+        649,
+        1852.0,
+        725
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1828.0,
+        649,
+        1852.0,
+        725
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 2860,
+      "projected_foot_y": 191,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        2848.0,
+        115,
+        2872.0,
+        191
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2848.0,
+        115,
+        2872.0,
+        191
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_77",
+      "x": 2860,
+      "projected_foot_y": 268,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.5
+      ],
+      "collision_rect": [
+        2848.0,
+        191,
+        2872.0,
+        268
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2848.0,
+        191,
+        2872.0,
+        268
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 2860,
+      "projected_foot_y": 344,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        2848.0,
+        268,
+        2872.0,
+        344
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2848.0,
+        268,
+        2872.0,
+        344
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 2860,
+      "projected_foot_y": 420,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        2848.0,
+        344,
+        2872.0,
+        420
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2848.0,
+        344,
+        2872.0,
+        420
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 2860,
+      "projected_foot_y": 496,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        2848.0,
+        420,
+        2872.0,
+        496
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2848.0,
+        420,
+        2872.0,
+        496
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 2860,
+      "projected_foot_y": 572,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        2848.0,
+        496,
+        2872.0,
+        572
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2848.0,
+        496,
+        2872.0,
+        572
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_77",
+      "x": 2860,
+      "projected_foot_y": 649,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.5
+      ],
+      "collision_rect": [
+        2848.0,
+        572,
+        2872.0,
+        649
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2848.0,
+        572,
+        2872.0,
+        649
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_NS_76",
+      "x": 2860,
+      "projected_foot_y": 725,
+      "width": 24,
+      "contact_radius": [
+        12.0,
+        38.0
+      ],
+      "collision_rect": [
+        2848.0,
+        649,
+        2872.0,
+        725
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2848.0,
+        649,
+        2872.0,
+        725
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 1876,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        1840,
+        713.0,
+        1912,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1840,
+        713.0,
+        1912,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 1948,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        1912,
+        713.0,
+        1984,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1912,
+        713.0,
+        1984,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 2020,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        1984,
+        713.0,
+        2056,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1984,
+        713.0,
+        2056,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 2092,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        2056,
+        713.0,
+        2128,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2056,
+        713.0,
+        2128,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 2164,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        2128,
+        713.0,
+        2200,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2128,
+        713.0,
+        2200,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 2536,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        2500,
+        713.0,
+        2572,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2500,
+        713.0,
+        2572,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 2608,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        2572,
+        713.0,
+        2644,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2572,
+        713.0,
+        2644,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 2680,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        2644,
+        713.0,
+        2716,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2644,
+        713.0,
+        2716,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 2752,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        2716,
+        713.0,
+        2788,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2716,
+        713.0,
+        2788,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_EW_72",
+      "x": 2824,
+      "projected_foot_y": 737,
+      "width": 72,
+      "contact_radius": [
+        36.0,
+        12.0
+      ],
+      "collision_rect": [
+        2788,
+        713.0,
+        2860,
+        737.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2788,
+        713.0,
+        2860,
+        737.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 1840,
+      "projected_foot_y": 130,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        1820.0,
+        100.0,
+        1860.0,
+        130.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1820.0,
+        100.0,
+        1860.0,
+        130.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 2860,
+      "projected_foot_y": 130,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        2840.0,
+        100.0,
+        2880.0,
+        130.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2840.0,
+        100.0,
+        2880.0,
+        130.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 1840,
+      "projected_foot_y": 740,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        1820.0,
+        710.0,
+        1860.0,
+        740.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1820.0,
+        710.0,
+        1860.0,
+        740.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 2860,
+      "projected_foot_y": 740,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        2840.0,
+        710.0,
+        2880.0,
+        740.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2840.0,
+        710.0,
+        2880.0,
+        740.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 2200,
+      "projected_foot_y": 740,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        2180.0,
+        710.0,
+        2220.0,
+        740.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2180.0,
+        710.0,
+        2220.0,
+        740.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 2500,
+      "projected_foot_y": 740,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        2480.0,
+        710.0,
+        2520.0,
+        740.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2480.0,
+        710.0,
+        2520.0,
+        740.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 1840,
+      "projected_foot_y": 335,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        1820.0,
+        305.0,
+        1860.0,
+        335.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1820.0,
+        305.0,
+        1860.0,
+        335.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 2860,
+      "projected_foot_y": 335,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        2840.0,
+        305.0,
+        2880.0,
+        335.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2840.0,
+        305.0,
+        2880.0,
+        335.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 1840,
+      "projected_foot_y": 535,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        1820.0,
+        505.0,
+        1860.0,
+        535.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        1820.0,
+        505.0,
+        1860.0,
+        535.0
+      ]
+    },
+    {
+      "asset": "Enclosure_wall_Pier",
+      "x": 2860,
+      "projected_foot_y": 535,
+      "width": 40,
+      "contact_radius": [
+        20,
+        15
+      ],
+      "collision_rect": [
+        2840.0,
+        505.0,
+        2880.0,
+        535.0
+      ],
+      "district": "religious",
+      "arrangement": "precinct_boundary",
+      "boundary": true,
+      "solid_rect": [
+        2840.0,
+        505.0,
+        2880.0,
+        535.0
+      ]
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 1955,
+      "projected_foot_y": 230,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1918,
+        200,
+        1992,
+        230
+      ]
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 1955,
+      "projected_foot_y": 400,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1918,
+        370,
+        1992,
+        400
+      ]
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 1955,
+      "projected_foot_y": 570,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1918,
+        540,
+        1992,
+        570
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 1955,
+      "projected_foot_y": 315,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1929,
+        293,
+        1981,
+        315
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 1955,
+      "projected_foot_y": 485,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1929,
+        463,
+        1981,
+        485
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 1955,
+      "projected_foot_y": 655,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        1929,
+        633,
+        1981,
+        655
+      ]
+    },
+    {
+      "asset": "City_Flower_Bed",
+      "x": 2020,
+      "projected_foot_y": 690,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "district": "religious",
+      "arrangement": "front_planting",
+      "solid_rect": null
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 2745,
+      "projected_foot_y": 230,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        2708,
+        200,
+        2782,
+        230
+      ]
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 2745,
+      "projected_foot_y": 400,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        2708,
+        370,
+        2782,
+        400
+      ]
+    },
+    {
+      "asset": "City_Tree_Pink",
+      "x": 2745,
+      "projected_foot_y": 570,
+      "width": 121,
+      "contact_radius": [
+        37,
+        15
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        2708,
+        540,
+        2782,
+        570
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 2745,
+      "projected_foot_y": 315,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        2719,
+        293,
+        2771,
+        315
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 2745,
+      "projected_foot_y": 485,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        2719,
+        463,
+        2771,
+        485
+      ]
+    },
+    {
+      "asset": "City_Planter_Round",
+      "x": 2745,
+      "projected_foot_y": 655,
+      "width": 85,
+      "contact_radius": [
+        26,
+        11
+      ],
+      "district": "religious",
+      "arrangement": "boundary_planting",
+      "solid_rect": [
+        2719,
+        633,
+        2771,
+        655
+      ]
+    },
+    {
+      "asset": "City_Flower_Bed",
+      "x": 2680,
+      "projected_foot_y": 690,
+      "width": 100,
+      "contact_radius": [
+        42,
+        13
+      ],
+      "district": "religious",
+      "arrangement": "front_planting",
+      "solid_rect": null
+    },
+    {
+      "asset": "Noble_Lantern",
+      "x": 1245,
+      "projected_foot_y": 680,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1233,
+        668,
+        1257,
+        680
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1245,
+      "projected_foot_y": 722,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1225,
+        706,
+        1265,
+        722
+      ]
+    },
+    {
+      "asset": "Noble_Lantern_Mirror",
+      "x": 1755,
+      "projected_foot_y": 680,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1743,
+        668,
+        1767,
+        680
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1755,
+      "projected_foot_y": 722,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1735,
+        706,
+        1775,
+        722
+      ]
+    },
+    {
+      "asset": "Noble_Lantern",
+      "x": 1245,
+      "projected_foot_y": 350,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1233,
+        338,
+        1257,
+        350
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1245,
+      "projected_foot_y": 392,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1225,
+        376,
+        1265,
+        392
+      ]
+    },
+    {
+      "asset": "Noble_Lantern_Mirror",
+      "x": 1755,
+      "projected_foot_y": 350,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1743,
+        338,
+        1767,
+        350
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1755,
+      "projected_foot_y": 392,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1735,
+        376,
+        1775,
+        392
+      ]
+    },
+    {
+      "asset": "Noble_Lantern",
+      "x": 1245,
+      "projected_foot_y": 1547,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1233,
+        1535,
+        1257,
+        1547
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1245,
+      "projected_foot_y": 1589,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1225,
+        1573,
+        1265,
+        1589
+      ]
+    },
+    {
+      "asset": "Noble_Lantern_Mirror",
+      "x": 1755,
+      "projected_foot_y": 1547,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1743,
+        1535,
+        1767,
+        1547
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1755,
+      "projected_foot_y": 1589,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1735,
+        1573,
+        1775,
+        1589
+      ]
+    },
+    {
+      "asset": "Noble_Lantern",
+      "x": 1245,
+      "projected_foot_y": 2033,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1233,
+        2021,
+        1257,
+        2033
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1245,
+      "projected_foot_y": 2075,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1225,
+        2059,
+        1265,
+        2075
+      ]
+    },
+    {
+      "asset": "Noble_Lantern_Mirror",
+      "x": 1755,
+      "projected_foot_y": 2033,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1743,
+        2021,
+        1767,
+        2033
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1755,
+      "projected_foot_y": 2075,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1735,
+        2059,
+        1775,
+        2075
+      ]
+    },
+    {
+      "asset": "Noble_Lantern",
+      "x": 990,
+      "projected_foot_y": 812,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        978,
+        800,
+        1002,
+        812
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1032,
+      "projected_foot_y": 812,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1012,
+        796,
+        1052,
+        812
+      ]
+    },
+    {
+      "asset": "Noble_Lantern_Mirror",
+      "x": 990,
+      "projected_foot_y": 1248,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        978,
+        1236,
+        1002,
+        1248
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 1032,
+      "projected_foot_y": 1248,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        1012,
+        1232,
+        1052,
+        1248
+      ]
+    },
+    {
+      "asset": "Noble_Lantern",
+      "x": 510,
+      "projected_foot_y": 812,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        498,
+        800,
+        522,
+        812
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 552,
+      "projected_foot_y": 812,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        532,
+        796,
+        572,
+        812
+      ]
+    },
+    {
+      "asset": "Noble_Lantern_Mirror",
+      "x": 510,
+      "projected_foot_y": 1248,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        498,
+        1236,
+        522,
+        1248
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 552,
+      "projected_foot_y": 1248,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        532,
+        1232,
+        572,
+        1248
+      ]
+    },
+    {
+      "asset": "Noble_Lantern",
+      "x": 2010,
+      "projected_foot_y": 812,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1998,
+        800,
+        2022,
+        812
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 2052,
+      "projected_foot_y": 812,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        2032,
+        796,
+        2072,
+        812
+      ]
+    },
+    {
+      "asset": "Noble_Lantern_Mirror",
+      "x": 2010,
+      "projected_foot_y": 1248,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        1998,
+        1236,
+        2022,
+        1248
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 2052,
+      "projected_foot_y": 1248,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        2032,
+        1232,
+        2072,
+        1248
+      ]
+    },
+    {
+      "asset": "Noble_Lantern",
+      "x": 2490,
+      "projected_foot_y": 812,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        2478,
+        800,
+        2502,
+        812
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 2532,
+      "projected_foot_y": 812,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        2512,
+        796,
+        2552,
+        812
+      ]
+    },
+    {
+      "asset": "Noble_Lantern_Mirror",
+      "x": 2490,
+      "projected_foot_y": 1248,
+      "width": 58,
+      "contact_radius": [
+        12,
+        6
+      ],
+      "solid_rect": [
+        2478,
+        1236,
+        2502,
+        1248
+      ]
+    },
+    {
+      "asset": "Noble_Planter_0",
+      "x": 2532,
+      "projected_foot_y": 1248,
+      "width": 52,
+      "contact_radius": [
+        20,
+        8
+      ],
+      "solid_rect": [
+        2512,
+        1232,
+        2552,
+        1248
+      ]
+    }
+  ],
+  "points": {
+    "main_gate": [
+      1500,
+      2440
+    ],
+    "east_pinewood": [
+      2910,
+      1030
+    ],
+    "graveyard": [
+      90,
+      1030
+    ],
+    "cellar_gate": [
+      1800,
+      1390
+    ],
+    "quiet_finn": [
+      220,
+      2370
+    ],
+    "city_lord": [
+      650,
+      535
+    ],
+    "church_mentor": [
+      2350,
+      535
+    ],
+    "adventurers_guild": [
+      2580,
+      2245
+    ]
+  },
+  "npcs": {
+    "blacksmith": [
+      1940,
+      1595
+    ],
+    "shopkeeper": [
+      2650,
+      1595
+    ],
+    "alchemist": [
+      1930,
+      2215
+    ],
+    "merchant_mage": [
+      2670,
+      1895
+    ],
+    "guard_sword": [
+      1100,
+      820
+    ],
+    "guard_spear": [
+      2800,
+      1030
+    ],
+    "monk": [
+      2520,
+      555
+    ],
+    "sweeper": [
+      1120,
+      1640
+    ],
+    "dockhand": [
+      1800,
+      1330
+    ],
+    "herb_grower": [
+      2770,
+      810
+    ],
+    "carter": [
+      2850,
+      1140
+    ],
+    "scribe": [
+      810,
+      550
+    ],
+    "retired_mason": [
+      1650,
+      820
+    ],
+    "resident_woman": [
+      510,
+      1600
+    ],
+    "resident_man": [
+      850,
+      2260
+    ]
+  },
+  "source": "EF_CivicCity_v04/Layout.json"
+}

@@ -1,0 +1,465 @@
+[
+  {
+    "asset": "fade_west_0.png",
+    "position": [
+      1516,
+      1261
+    ]
+  },
+  {
+    "asset": "fade_lab_west_0.png",
+    "position": [
+      210,
+      1261
+    ]
+  },
+  {
+    "asset": "fade_lab_west_1.png",
+    "position": [
+      210,
+      1509
+    ]
+  },
+  {
+    "asset": "fade_lab_east_0.png",
+    "position": [
+      1150,
+      1261
+    ]
+  },
+  {
+    "asset": "waterworks_junction_square_fade_lab_passage_south.png",
+    "position": [
+      1191,
+      1672
+    ],
+    "water_side": "fade_lab_passage_south"
+  },
+  {
+    "asset": "waterworks_junction_square_fade_training_passage_south.png",
+    "position": [
+      2649,
+      1672
+    ],
+    "water_side": "fade_training_passage_south"
+  },
+  {
+    "asset": "junction_fade_lab_east_1.png",
+    "position": [
+      1151,
+      1672
+    ]
+  },
+  {
+    "asset": "junction_fade_west_1.png",
+    "position": [
+      1516,
+      1672
+    ]
+  },
+  {
+    "asset": "junction_fade_training_main_east_lower.png",
+    "position": [
+      2608,
+      1672
+    ]
+  },
+  {
+    "asset": "junction_fade_training_west_lower.png",
+    "position": [
+      2993,
+      1672
+    ]
+  },
+  {
+    "asset": "waterworks_square_fade_lab_south_left.png",
+    "position": [
+      244,
+      1756
+    ],
+    "water_side": "fade_lab_south_left"
+  },
+  {
+    "asset": "waterworks_square_fade_lab_south_right.png",
+    "position": [
+      719,
+      1756
+    ],
+    "water_side": "fade_lab_south_right"
+  },
+  {
+    "asset": "square_fade_joint_02.png",
+    "position": [
+      1517,
+      1756
+    ]
+  },
+  {
+    "asset": "waterworks_scenic_fade_south_west.png",
+    "position": [
+      1550,
+      1756
+    ],
+    "water_side": "main_left"
+  },
+  {
+    "asset": "fade_ceremonial_west_0.png",
+    "position": [
+      1907,
+      1758
+    ]
+  },
+  {
+    "asset": "fade_ceremonial_west_1.png",
+    "position": [
+      1907,
+      1831
+    ]
+  },
+  {
+    "asset": "fade_ceremonial_west_2.png",
+    "position": [
+      1907,
+      1933
+    ]
+  },
+  {
+    "asset": "fade_guard_shoulder_west.png",
+    "position": [
+      1855,
+      2064
+    ]
+  },
+  {
+    "asset": "fade_guard_west.png",
+    "position": [
+      1822,
+      2090
+    ]
+  },
+  {
+    "asset": "square_fade_entry_west.png",
+    "position": [
+      1858,
+      2321
+    ]
+  },
+  {
+    "asset": "square_fade_joint_03.png",
+    "position": [
+      2628,
+      1756
+    ]
+  },
+  {
+    "asset": "waterworks_scenic_fade_south_east.png",
+    "position": [
+      2218,
+      1756
+    ],
+    "water_side": "main_right"
+  },
+  {
+    "asset": "fade_ceremonial_east_0.png",
+    "position": [
+      2214,
+      1758
+    ]
+  },
+  {
+    "asset": "fade_ceremonial_east_1.png",
+    "position": [
+      2189,
+      1831
+    ]
+  },
+  {
+    "asset": "fade_ceremonial_east_2.png",
+    "position": [
+      2189,
+      1933
+    ]
+  },
+  {
+    "asset": "fade_guard_shoulder_east.png",
+    "position": [
+      2218,
+      2064
+    ]
+  },
+  {
+    "asset": "fade_guard_east.png",
+    "position": [
+      2284,
+      2090
+    ]
+  },
+  {
+    "asset": "square_fade_entry_east.png",
+    "position": [
+      2183,
+      2321
+    ]
+  },
+  {
+    "asset": "fade_archive_west_0.png",
+    "position": [
+      97,
+      254
+    ]
+  },
+  {
+    "asset": "fade_archive_east_0.png",
+    "position": [
+      1463,
+      254
+    ]
+  },
+  {
+    "asset": "fade_archive_west_1.png",
+    "position": [
+      97,
+      509
+    ]
+  },
+  {
+    "asset": "fade_archive_east_1.png",
+    "position": [
+      1481,
+      509
+    ]
+  },
+  {
+    "asset": "fade_archive_west_2.png",
+    "position": [
+      97,
+      765
+    ]
+  },
+  {
+    "asset": "square_fade_archive_east_2.png",
+    "position": [
+      1462,
+      765
+    ]
+  },
+  {
+    "asset": "square_fade_archive_south_left.png",
+    "position": [
+      134,
+      1018
+    ]
+  },
+  {
+    "asset": "square_fade_archive_south_right.png",
+    "position": [
+      568,
+      1018
+    ]
+  },
+  {
+    "asset": "fade_archive_corridor_west.png",
+    "position": [
+      312,
+      1020
+    ]
+  },
+  {
+    "asset": "fade_archive_corridor_east.png",
+    "position": [
+      565,
+      1020
+    ]
+  },
+  {
+    "asset": "fade_joint_04.png",
+    "position": [
+      1822,
+      2064
+    ]
+  },
+  {
+    "asset": "fade_joint_05.png",
+    "position": [
+      2343,
+      2064
+    ]
+  },
+  {
+    "asset": "square_fade_joint_06.png",
+    "position": [
+      1822,
+      2321
+    ]
+  },
+  {
+    "asset": "square_fade_joint_07.png",
+    "position": [
+      2343,
+      2321
+    ]
+  },
+  {
+    "asset": "square_fade_joint_10.png",
+    "position": [
+      211,
+      1756
+    ]
+  },
+  {
+    "asset": "square_fade_joint_11.png",
+    "position": [
+      1191,
+      1756
+    ]
+  },
+  {
+    "asset": "fade_joint_12.png",
+    "position": [
+      97,
+      228
+    ]
+  },
+  {
+    "asset": "fade_joint_13.png",
+    "position": [
+      1529,
+      228
+    ]
+  },
+  {
+    "asset": "square_fade_joint_14.png",
+    "position": [
+      97,
+      1018
+    ]
+  },
+  {
+    "asset": "square_fade_joint_15.png",
+    "position": [
+      1528,
+      1018
+    ]
+  },
+  {
+    "asset": "fade_training_main_east_upper.png",
+    "position": [
+      2600,
+      1261
+    ]
+  },
+  {
+    "asset": "fade_training_west_upper.png",
+    "position": [
+      2993,
+      1261
+    ]
+  },
+  {
+    "asset": "fade_training_east_upper.png",
+    "position": [
+      4169,
+      1261
+    ]
+  },
+  {
+    "asset": "fade_training_east_lower.png",
+    "position": [
+      4168,
+      1509
+    ]
+  },
+  {
+    "asset": "waterworks_square_fade_training_south_left.png",
+    "position": [
+      3010,
+      1858
+    ],
+    "water_side": "fade_training_south_left"
+  },
+  {
+    "asset": "waterworks_square_fade_training_south_right.png",
+    "position": [
+      3623,
+      1858
+    ],
+    "water_side": "fade_training_south_right"
+  },
+  {
+    "asset": "square_fade_training_joint_2.png",
+    "position": [
+      2993,
+      1858
+    ]
+  },
+  {
+    "asset": "square_fade_training_joint_3.png",
+    "position": [
+      4236,
+      1858
+    ]
+  },
+  {
+    "asset": "fade_quarters_west.png",
+    "position": [
+      1610,
+      254
+    ]
+  },
+  {
+    "asset": "fade_quarters_east.png",
+    "position": [
+      2574,
+      254
+    ]
+  },
+  {
+    "asset": "square_fade_quarters_south_l.png",
+    "position": [
+      1648,
+      909
+    ]
+  },
+  {
+    "asset": "square_fade_quarters_south_r.png",
+    "position": [
+      2482,
+      909
+    ]
+  },
+  {
+    "asset": "fade_quarters_passage_w.png",
+    "position": [
+      2256,
+      911
+    ]
+  },
+  {
+    "asset": "fade_quarters_passage_e.png",
+    "position": [
+      2409,
+      911
+    ]
+  },
+  {
+    "asset": "square_fade_quarters_joint_2.png",
+    "position": [
+      1610,
+      909
+    ]
+  },
+  {
+    "asset": "square_fade_quarters_joint_3.png",
+    "position": [
+      2646,
+      909
+    ]
+  },
+  {
+    "asset": "skull_threshold.png",
+    "position": [
+      1930,
+      1663
+    ]
+  }
+]

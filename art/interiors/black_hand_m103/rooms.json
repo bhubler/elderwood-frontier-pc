@@ -1,0 +1,228 @@
+{
+  "cellar_gate": [
+    {
+      "asset": "chains",
+      "x": -175,
+      "y": -140,
+      "width": 65,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "chains",
+      "x": 175,
+      "y": -140,
+      "width": 65,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "wax_candles",
+      "x": -165,
+      "y": -190,
+      "width": 22,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "wax_candles",
+      "x": 165,
+      "y": -190,
+      "width": 22,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "supply_chest",
+      "x": -170,
+      "y": 150,
+      "width": 80,
+      "footprint": [
+        55,
+        30
+      ]
+    },
+    {
+      "asset": "bone_pile",
+      "x": 175,
+      "y": 145,
+      "width": 65,
+      "footprint": [
+        0,
+        0
+      ]
+    }
+  ],
+  "hideout": [
+    {
+      "asset": "oath_altar_high",
+      "x": -340,
+      "y": -170,
+      "width": 185,
+      "footprint": [
+        160,
+        35
+      ]
+    },
+    {
+      "asset": "banquet_high",
+      "x": 0,
+      "y": 145,
+      "width": 355,
+      "footprint": [
+        310,
+        93
+      ]
+    },
+    {
+      "asset": "archive_shelf_sw",
+      "x": 370,
+      "y": -151,
+      "width": 135,
+      "footprint": [
+        100,
+        32
+      ]
+    },
+    {
+      "asset": "chains_se",
+      "x": 0,
+      "y": -205,
+      "width": 100,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "supply_chest_sw",
+      "x": 380,
+      "y": 165,
+      "width": 65,
+      "footprint": [
+        43,
+        24
+      ]
+    },
+    {
+      "asset": "wax_candles",
+      "x": -400,
+      "y": 175,
+      "width": 22,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "bone_pile_skulls",
+      "x": -420,
+      "y": 190,
+      "width": 40,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "wax_candles",
+      "x": -140,
+      "y": 620,
+      "width": 22,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "wax_candles",
+      "x": 140,
+      "y": 620,
+      "width": 22,
+      "footprint": [
+        0,
+        0
+      ]
+    }
+  ],
+  "oath_vault": [
+    {
+      "asset": "altar_empty_ritual",
+      "x": 0,
+      "y": -165,
+      "width": 150,
+      "footprint": [
+        95,
+        35
+      ]
+    },
+    {
+      "asset": "sarcophagus_cracked",
+      "x": -320,
+      "y": -60,
+      "width": 180,
+      "footprint": [
+        115,
+        50
+      ]
+    },
+    {
+      "asset": "sarcophagus_cracked",
+      "x": 320,
+      "y": -60,
+      "width": 180,
+      "footprint": [
+        115,
+        50
+      ]
+    },
+    {
+      "asset": "wax_candles",
+      "x": -200,
+      "y": -135,
+      "width": 22,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "wax_candles",
+      "x": 200,
+      "y": -135,
+      "width": 22,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "bone_pile_skulls",
+      "x": -350,
+      "y": 140,
+      "width": 110,
+      "footprint": [
+        0,
+        0
+      ]
+    },
+    {
+      "asset": "web_right",
+      "x": 430,
+      "y": -150,
+      "width": 90,
+      "footprint": [
+        0,
+        0
+      ]
+    }
+  ]
+}

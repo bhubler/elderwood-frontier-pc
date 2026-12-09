@@ -35,6 +35,9 @@ const Overworld := preload("res://scripts/frontier/overworld_layout.gd")
 const CivicCity := preload("res://scripts/frontier/stonehaven_civic_city.gd")
 const StonehavenExterior := preload("res://scripts/frontier/stonehaven_exterior.gd")
 const PreparedBlackHand := preload("res://scripts/frontier/prepared_black_hand.gd")
+const SanctuaryM118 := preload("res://scripts/frontier/sanctuary_m118.gd")
+var sanctuary_m118: SanctuaryM118
+var sanctuary_m118_active := false
 var black_hand_art_active := false
 var previous_black_hand_vault_arrival := false
 const PreparedManor := preload("res://scripts/frontier/prepared_manor.gd")
@@ -92,7 +95,12 @@ var crypt_defeated_this_visit: Array[String] = []
 var sentinel_defeated_this_visit := false
 var emissary: Point
 var emissary_actor: Node2D
-var emissary_seen_this_session := false
+var rival_recruit_actor: Node2D
+var crypt_reaper: Node2D
+var crypt_passage_art: Sprite2D
+const RIVAL_POSITION := Vector2(90, 32)
+const RECRUITER_POSITION := Vector2(-64, 28)
+const RIVAL_DEFINITION := [State.RECRUIT_TRIAL, "Black Hand Aspirant", 58, 13, 45, "#ba7b72", "black_hand_guard"]
 var ritual_altar: Sprite2D
 var grimoire_art: Sprite2D
 var grimoire_replay := false
@@ -190,6 +198,10 @@ func _ready() -> void:
 
 func _load_region(destination: String) -> void:
     var previous := region
+    var saved_hideout_position := resume_position if destination == "hideout" else Vector2.INF
+    var saved_m118_layout := playthrough_progress != null and int(playthrough_progress.get_value("world", "hideout_layout", 0)) == 118
+    sanctuary_m118 = null
+    sanctuary_m118_active = false
     previous_black_hand_vault_arrival = previous == "oath_vault"
     if black_hand_art_active:
         y_sort_enabled = false
@@ -238,6 +250,9 @@ func _load_region(destination: String) -> void:
     fireball = null
     emissary = null
     emissary_actor = null
+    rival_recruit_actor = null
+    crypt_reaper = null
+    crypt_passage_art = null
     grimoire_art = null
     grimoire_replay = false
     veiled_agent = null
@@ -267,7 +282,8 @@ func _load_region(destination: String) -> void:
         y_sort_enabled = true
         props.y_sort_enabled = true
         player.set_interior_visual_scale(1.3)
-    black_hand_art_active = PreparedBlackHand.available(region)
+    sanctuary_m118_active = region == "hideout" and SanctuaryM118.available()
+    black_hand_art_active = sanctuary_m118_active or PreparedBlackHand.available(region)
     if black_hand_art_active:
         y_sort_enabled = true
         props.y_sort_enabled = true
@@ -299,6 +315,10 @@ func _load_region(destination: String) -> void:
             player.position = CivicCity.safe_resume(civic_city_data, player.position)
         resume_position = Vector2.INF
     _dress_region()
+    if region == "crypt_ritual" and previous == "hideout":
+        player.position = Layouts.CRYPT_REAPER + Vector2(0, 88)
+    if sanctuary_m118_active and saved_m118_layout and saved_hideout_position != Vector2.INF:
+        player.position = sanctuary_m118.safe_position(saved_hideout_position)
     if prepared_graveyard_active:
         player.position = PreparedGraveyard.safe_position(prepared_graveyard_data, player.position)
     if region == "stonehaven":
@@ -338,15 +358,18 @@ func _load_region(destination: String) -> void:
         var definition: Array = layout["enemy"]
         var encounter_id: String = definition[0]
         var cleared := encounter_id in state.defeated
-        if encounter_id in ["ossuary_skeleton", "bonecaller"]:
+        if encounter_id == "ossuary_skeleton":
             cleared = encounter_id in crypt_defeated_this_visit
+        # The Bonecaller is a permanent story victory: the sanctuary route stays open.
         elif encounter_id == "ruin_warden":
             # Old saves may already have awarded XP for the original one-room fight.
             cleared = sentinel_defeated_this_visit
         if not cleared and not (region == "cellar_gate" and state.entry_method == "grimoire"):
             _add_enemy(definition, layout.get("enemy_position", Vector2.ZERO))
-    if state.emissary_pending:
-        _bring_emissary()
+    if region == "crypt_ritual":
+        _refresh_crypt_passage()
+        if state.emissary_pending:
+            _bring_emissary()
     summon.position = player.position + Vector2(34, 24)
     player.get_node("Camera2D").reset_smoothing()
 
@@ -602,13 +625,82 @@ func _update_quest_markers() -> void:
         or (state.mentorship_faction == "church" and mentor_ready),
         state.mentorship_faction == "church" and mentor_turn_in)
     InteractionArt.update_quest_marker(watch_captain, false, state.guild_provisions and not state.guild_watch_supplied)
-    InteractionArt.update_quest_marker(emissary_actor, state.emissary_pending)
+    InteractionArt.update_quest_marker(emissary_actor, state.emissary_pending and not state.recruit_trial_accepted)
     var ledger_ready := state.initiation == "active" and State.LEDGER in state.quest_items
     InteractionArt.update_quest_marker(veiled_agent, state.initiation == "available" or state.lord_stage == "share"
         or (state.mentorship_faction == "black_hand" and mentor_ready),
         ledger_ready or (state.mentorship_faction == "black_hand" and mentor_turn_in))
 
+# Entrance sentries use one shared, full-resolution idle atlas. Combat roster assets are unchanged.
+func _sanctuary_sentry_frames() -> SpriteFrames:
+    var atlas := load(SanctuaryM118.ROOT + "sentry_hd_idle.png") as Texture2D
+    var frames := SpriteFrames.new()
+    frames.add_animation(&"idle")
+    frames.set_animation_speed(&"idle", 2.0)
+    for index in [0, 1, 2, 1]:
+        var pose := AtlasTexture.new()
+        pose.atlas = atlas
+        pose.region = Rect2(index * 163, 0, 163, 305)
+        pose.filter_clip = true
+        frames.add_frame(&"idle", pose)
+    return frames
+
+func _add_sanctuary_sentry(where: Vector2, frames: SpriteFrames) -> Node2D:
+    var sentry := NpcLibrary.NPC_SCENE.instantiate() as Node2D
+    sentry.position = where
+    sentry.z_index = player.z_index
+    sentry.frames = frames
+    sentry.autonomous_patrol = false
+    props.add_child(sentry)
+    var sprite := sentry.get_node("Sprite") as AnimatedSprite2D
+    sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+    # Scale the full polearm silhouette to 125px; the body remains comparable to the player.
+    var factor := 125.0 / 305.0
+    sprite.scale = Vector2.ONE * factor
+    sprite.position = Vector2(0, 16.0 - (299.0 - 152.5) * factor)
+    sprite.flip_h = where.x > 0.0
+    return sentry
+
+func _dress_sanctuary_m118() -> void:
+    sanctuary_m118 = SanctuaryM118.new()
+    sanctuary_m118.configure(player)
+    props.add_child(sanctuary_m118)
+    player.position = SanctuaryM118.at(SanctuaryM118.VAULT_RETURN if previous_black_hand_vault_arrival else SanctuaryM118.SPAWN)
+    # Real campaign actors replace the standalone lab's static stand-ins.
+    var sentry_frames := _sanctuary_sentry_frames()
+    for entry: Dictionary in sanctuary_m118.actors:
+        var where := SanctuaryM118.at(SanctuaryM118.point(entry.anchor))
+        var role := str(entry.role)
+        var npc: Node2D
+        if role == "quest_agent":
+            veiled_agent = _add_npc("veiled_agent", where)
+            npc = veiled_agent
+            for marker in points:
+                if marker.action_id == "veiled_agent":
+                    marker.position = where
+        elif role == "quest_leader":
+            _add_local_npc("sanctuary_leader", where, 0, "Black Hand Leader", "Magic is our hope of freedom. Learn its price before you wield its power.")
+            npc = local_npcs.get("sanctuary_leader_0")
+        elif role == "black_hand_guard":
+            npc = _add_sanctuary_sentry(where, sentry_frames)
+        else:
+            npc = _add_npc(role, where)
+        if is_instance_valid(npc):
+            npc.autonomous_patrol = false
+    for marker in points:
+        if marker.action_id == "crypt_ritual":
+            marker.position = SanctuaryM118.at(SanctuaryM118.EXIT)
+        elif marker.action_id == "oath_vault":
+            # The existing northern shrine is the threshold to the old quest vault.
+            # The private leader's door upstairs remains locked.
+            marker.position = SanctuaryM118.at(SanctuaryM118.VAULT)
+    _add_point("black_hand_oath", "Swear the Black Hand oath", SanctuaryM118.at(SanctuaryM118.OATH))
+    _add_point("sanctuary_locked_leader", "Leader's private chamber (locked)", SanctuaryM118.at(SanctuaryM118.LOCKED_DOOR))
+
 func _dress_region() -> void:
+    if sanctuary_m118_active:
+        _dress_sanctuary_m118()
+        return
     if black_hand_art_active:
         PreparedBlackHand.install(props, region, player)
         if region == "hideout":
@@ -617,7 +709,7 @@ func _dress_region() -> void:
                 veiled_agent.autonomous_patrol = false
                 veiled_agent.z_index = player.z_index
             for point in points:
-                if point.action_id == "cellar_gate" and PreparedBlackHand.connected():
+                if point.action_id == "crypt_ritual" and PreparedBlackHand.connected():
                     point.position = Vector2(0, 750) if PreparedBlackHand.deep_architecture() else Vector2(0, 610)
                 elif point.action_id == "veiled_agent":
                     point.position = Vector2(-300, 70)
@@ -715,10 +807,12 @@ func _dress_region() -> void:
             Prop.loop(candles, "candle", Vector2(-8, -49), 6.0)
             var rune := Prop.loop(props, "rune", Vector2(288, 115), 4.0)
             rune.z_index = -5
-            Prop.place(props, "crypts/cage_rusted", Vector2(-293, -95), Vector2(61, 46), player)
+            # Keep the reaper reveal clear; move the cage to the western storage strip.
+            Prop.place(props, "crypts/cage_rusted", Vector2(-405, 115), Vector2(61, 46), player)
             Prop.place(props, "crypts/blood_pool_fresh", Vector2(263, -49), Vector2.ZERO, null, -5)
             Prop.place(props, "crypts/blood_trail_fresh", Vector2(-234, 112), Vector2.ZERO, null, -5)
-            Prop.place(props, "crypts/chains", Vector2(-364, -139))
+            Prop.place(props, "crypts/chains", Vector2(-422, -65))
+            _install_crypt_reaper()
             if state.grimoire_choice.is_empty():
                 _place_grimoire()
         "ancient_ruin", "ruin_lower", "ruin_sanctum":
@@ -1092,16 +1186,61 @@ func _add_enemy(definition: Array, where := Vector2.ZERO) -> void:
     enemy.attack_landed.connect(_take_damage)
     props.add_child(enemy)
 
-func _bring_emissary() -> void:
-    if is_instance_valid(emissary):
+func _crypt_access_granted() -> bool:
+    return not state.entry_method.is_empty() and "bonecaller" in state.defeated and not is_instance_valid(enemy)
+
+func _install_crypt_reaper() -> void:
+    # The reveal is a scene transition at a hidden threshold, not a new physics passage.
+    crypt_passage_art = Sprite2D.new()
+    crypt_passage_art.texture = load(SanctuaryM118.ROOT + "placed_13_archive_open_arch.png") as Texture2D
+    crypt_passage_art.position = Layouts.CRYPT_REAPER
+    crypt_passage_art.offset.y = -crypt_passage_art.texture.get_height() * 0.5
+    crypt_passage_art.scale = Vector2.ONE * 0.64
+    crypt_passage_art.z_index = 2
+    crypt_passage_art.hide()
+    props.add_child(crypt_passage_art)
+    crypt_reaper = Node2D.new()
+    crypt_reaper.position = Layouts.CRYPT_REAPER
+    crypt_reaper.z_index = 11
+    props.add_child(crypt_reaper)
+    var statue := Sprite2D.new()
+    statue.texture = load("res://art/interiors/crypts/black_hand_reaper.png") as Texture2D
+    statue.scale = Vector2.ONE * (184.0 / statue.texture.get_height())
+    statue.offset.y = -statue.texture.get_height() * 0.5
+    statue.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+    crypt_reaper.add_child(statue)
+    WorldCollision.box(crypt_reaper, "ReaperPlinth", Rect2(-34, -24, 68, 24))
+
+func _refresh_crypt_passage() -> void:
+    if region != "crypt_ritual" or not is_instance_valid(crypt_reaper):
         return
-    var where: Vector2 = player.position.move_toward(Vector2.ZERO, 36) + Vector2(50, 0)
-    emissary = _add_point("emissary", "Black Hand Emissary", _bounded(where))
-    emissary.radius = 96
+    var unlocked := _crypt_access_granted()
+    crypt_reaper.position = Layouts.CRYPT_REAPER + (Vector2(-130, 0) if unlocked else Vector2.ZERO)
+    crypt_passage_art.visible = unlocked
+    for marker in points:
+        if marker.action_id == "hideout":
+            return
+    if unlocked:
+        var marker := _add_point("hideout", "Hidden passage — Black Hand Sanctuary", Layouts.CRYPT_REAPER)
+        marker.radius = 105.0
+
+func _bring_emissary() -> void:
+    if region != "crypt_ritual" or not state.emissary_pending or not state.entry_method.is_empty() or "bonecaller" not in state.defeated:
+        return
+    if is_instance_valid(emissary) or is_instance_valid(enemy):
+        return
+    emissary = _add_point("emissary", "Black Hand Recruiter", RECRUITER_POSITION)
+    emissary.radius = 105.0
     emissary_actor = _add_npc("black_hand_duelist", emissary.position)
     if is_instance_valid(emissary_actor):
         emissary_actor.autonomous_patrol = false
-        InteractionArt.update_quest_marker(emissary_actor, true)
+    if state.recruit_trial_accepted:
+        _spawn_rival_recruit()
+    else:
+        rival_recruit_actor = _add_npc("black_hand_guard", RIVAL_POSITION)
+        if is_instance_valid(rival_recruit_actor):
+            rival_recruit_actor.autonomous_patrol = false
+    _update_quest_markers()
 
 func _remove_emissary() -> void:
     if is_instance_valid(emissary):
@@ -1111,9 +1250,49 @@ func _remove_emissary() -> void:
     if is_instance_valid(emissary_actor):
         emissary_actor.queue_free()
         emissary_actor = null
+    if is_instance_valid(rival_recruit_actor):
+        rival_recruit_actor.queue_free()
+        rival_recruit_actor = null
+
+func _spawn_rival_recruit() -> void:
+    if region != "crypt_ritual" or is_instance_valid(enemy) or State.RECRUIT_TRIAL in state.defeated:
+        return
+    if is_instance_valid(rival_recruit_actor):
+        rival_recruit_actor.hide()
+        rival_recruit_actor.queue_free()
+        rival_recruit_actor = null
+    _add_enemy(RIVAL_DEFINITION, RIVAL_POSITION)
+
+func _accept_recruit_trial() -> void:
+    if region != "crypt_ritual" or not state.emissary_pending or not state.entry_method.is_empty() or is_instance_valid(enemy):
+        return
+    state.recruit_trial_accepted = true
+    _spawn_rival_recruit()
+    notice = "Defeat the rival recruit to earn your place."
+    _save()
+
+func _guide_to_reaper() -> void:
+    if not is_instance_valid(emissary_actor) or not is_instance_valid(emissary):
+        return
+    var destination := Layouts.CRYPT_REAPER + Vector2(35, 82)
+    emissary_actor.locomotion(emissary_actor.position.direction_to(destination))
+    var guide := emissary_actor.create_tween().set_parallel(true)
+    guide.tween_property(emissary_actor, "position", destination, 1.4)
+    guide.tween_property(emissary, "position", destination, 1.4)
+    guide.chain().tween_callback(emissary_actor.locomotion.bind(Vector2.ZERO))
+
+func _present_recruitment() -> void:
+    if region != "crypt_ritual" or not is_instance_valid(emissary):
+        return
+    if not state.entry_method.is_empty():
+        inventory.show_person_dialogue("Black Hand Recruiter", "We have a place for you. The passage behind the reaper leads to our sanctuary.", emissary_actor)
+    elif state.recruit_trial_accepted:
+        inventory.show_person_dialogue("Black Hand Recruiter", "Only one of you will earn a place. Finish the trial.", emissary_actor)
+    else:
+        inventory.show_quest_handoff("Black Hand — A Place Among Us", "Few have the bravery to study a text like that. I see potential in you. But how far are you willing to go for power?\n\nThe one beside me is another hopeful recruit. We have room for one. Fight them. Kill them, and their place is yours. Show me what you are willing to sacrifice.", emissary_actor, _accept_recruit_trial)
 
 func _process(_delta: float) -> void:
-    if black_hand_art_active:
+    if black_hand_art_active and not sanctuary_m118_active:
         PreparedBlackHand.update_depth(props, player)
     if region == "east_pinewood":
         _stream_east_pinewood()
@@ -1182,7 +1361,9 @@ func _on_summon_contact() -> void:
 
 func _bounded(where: Vector2) -> Vector2:
     var bounds := CivicCity.BOUNDS if civic_city_active else (Ruins.bounds(region) if Ruins.ROOMS.has(region) else Overworld.bounds(region, Floor.BOUNDS))
-    if black_hand_art_active:
+    if sanctuary_m118_active:
+        bounds = SanctuaryM118.BOUNDS
+    elif black_hand_art_active:
         bounds = Rect2(-490, -245, 980, 1045) if region == "hideout" and PreparedBlackHand.deep_architecture() else (Rect2(-490, -245, 980, 883) if region == "hideout" and PreparedBlackHand.connected() else Rect2(-490, -245, 980, 515))
     if manor_active:
         bounds = PreparedManor.BOUNDS.grow(20)
@@ -1259,6 +1440,9 @@ func _nearest_point() -> Point:
     return nearest
 
 func _interact(action: String) -> void:
+    if action == "sanctuary_locked_leader":
+        notice = "The leader's private chamber is locked."
+        return
     if action == "black_hand_oath":
         if state.initiation == "complete":
             notice = "Your oath has already been sworn."
@@ -1401,22 +1585,7 @@ func _interact(action: String) -> void:
             notice = "Quiet Finn whispers about a scratched black hand on a low hatch tucked behind the forge."
             _show_speaker("Quiet Finn", quiet_finn)
         "emissary":
-            if not is_instance_valid(emissary):
-                return
-            emissary_seen_this_session = true
-            if state.enter_black_hand("grimoire"):
-                if region == "stonehaven" and not _cellar_marker_visible():
-                    _add_point("cellar_gate", "Hidden Drainage Door", Layouts.STONEHAVEN_DRAIN)
-                if region == "cellar_gate" and is_instance_valid(enemy):
-                    enemy.queue_free()
-                    enemy = null
-                notice = "Emissary — You dared to study the Bonecaller’s rites. Look for the hatch behind Stonehaven’s forge. You may pass."
-            else:
-                notice = "Emissary — The Black Hand remembers you. The way beneath Stonehaven is still open."
-            state.emissary_pending = false
-            _show_speaker("Emissary", emissary_actor)
-            _remove_emissary()
-            _save()
+            _present_recruitment()
         "veiled_agent":
             _speak_to_agent()
         "grimoire", "replay_grimoire":
@@ -1438,7 +1607,7 @@ func _interact(action: String) -> void:
             _try_travel(action)
 
 func _cellar_known() -> bool:
-    return state.finn_contact or not state.entry_method.is_empty()
+    return state.finn_contact or state.entry_method == "guard"
 
 func _cellar_marker_visible() -> bool:
     for point in points:
@@ -1453,10 +1622,10 @@ func _try_travel(destination: String) -> void:
         notice = "The ruin is sealed. The Lord of Stonehaven may know more."
     elif destination == "ruin_sanctum" and "ruin_seal_guard" not in state.defeated and "ruin_warden" not in state.defeated:
         notice = "The Sealkeeper bars the sanctum. Defeat it to break the seal."
-    elif destination == "crypt_ritual" and (is_instance_valid(enemy) or "ossuary_skeleton" not in state.defeated):
+    elif destination == "crypt_ritual" and region == "crypt_ossuary" and (is_instance_valid(enemy) or "ossuary_skeleton" not in state.defeated):
         notice = "Defeat the Restless Skeleton to reach the ritual chamber."
-    elif destination == "hideout" and region == "cellar_gate" and state.entry_method.is_empty():
-        notice = "The Black Hand Guard bars the way. Defeat him to enter."
+    elif destination == "hideout" and (region != "crypt_ritual" or not _crypt_access_granted()):
+        notice = "The Black Hand sanctuary is sealed. Earn the recruiter’s permission in the crypt."
     elif destination == "oath_vault" and state.initiation not in ["active", "complete"]:
         notice = "Speak to the Veiled Agent before entering the oath vault."
     elif destination == "cellar_gate" and not _cellar_known():
@@ -1494,7 +1663,7 @@ func _speak_to_agent() -> void:
         veiled_agent.interact()
     match state.initiation:
         "available":
-            var words := "The guard was your trial. A guard who cannot survive has no place here." if state.entry_method == "guard" else "No banners. No sermons. We work in the spaces between kingdoms."
+            var words := "The guard was your trial. A guard who cannot survive has no place here." if state.entry_method == "guard" else "The recruiter told me how you earned your place. No banners. No sermons. We work in the spaces between kingdoms."
             inventory.show_quest_handoff("Black Hand Initiation",
                 words + "\n\nRecover the sealed ledger from the oath vault and bring it back unopened to earn membership.",
                 veiled_agent, _accept_black_hand_initiation)
@@ -1816,6 +1985,7 @@ func _choose_grimoire(choice: String) -> void:
             return
     if choice != "study":
         state.emissary_pending = false
+        state.recruit_trial_accepted = false
         _remove_emissary()
     if is_instance_valid(grimoire_art):
         grimoire_art.hide()
@@ -1833,9 +2003,12 @@ func _choose_grimoire(choice: String) -> void:
 func _learn_spell() -> void:
     var newly_learned := state.learn_summon()
     notice = "Learned Summon Skeleton. Press Q to cast for 45 mana." if newly_learned else "You study the Bonecaller’s rites again."
-    emissary_seen_this_session = false
-    _bring_emissary()
-    notice += " A Black Hand emissary approaches. Speak to them with E."
+    if state.emissary_pending:
+        _bring_emissary()
+        if is_instance_valid(emissary):
+            notice += " A Black Hand recruiter approaches with another aspirant."
+            # Close the grimoire dialog before showing the campaign portrait offer.
+            call_deferred("_present_recruitment")
 
 func _cast_summon() -> void:
     if not state.spell_learned:
@@ -1858,10 +2031,8 @@ func _cast_summon() -> void:
         _summon_effect(&"windup", player.position + Vector2(0, -18))
         state.record_summon()
         notice = "A skeleton rises for 35 seconds."
-        if region == "crypt_ritual" and state.grimoire_choice == "study" and not emissary_seen_this_session:
-            state.emissary_pending = true
+        if region == "crypt_ritual" and state.emissary_pending:
             _bring_emissary()
-            notice += " Speak to the Black Hand emissary with E."
         _save()
 
 func _summon_effect(clip: StringName, where: Vector2) -> void:
@@ -1963,10 +2134,19 @@ func _on_victory(encounter_id: String, reward_xp: int) -> void:
             _show_grimoire_dialog(true)
         else:
             notice += " Use Replay grimoire choice at the altar to try a different outcome."
+    if encounter_id == "bonecaller":
+        _refresh_crypt_passage()
+    if encounter_id == State.RECRUIT_TRIAL:
+        if state.enter_black_hand("grimoire"):
+            _refresh_crypt_passage()
+            notice = "Black Hand Recruiter — You have proven your resolve. We were surprised when a necromancer set up shop right outside our lair. We were about to deal with him ourselves before you arrived. Come. The reaper guards a passage into our sanctuary. His former place is yours."
+            _show_speaker("Black Hand Recruiter", emissary_actor)
+            _guide_to_reaper()
     if encounter_id == "cellar_guard":
-        state.enter_black_hand("guard")
-        _remove_emissary()
-        notice += " The guard's defeat grants access to the cellar."
+        if state.enter_black_hand("guard"):
+            notice += " You have earned an audience. Seek the reaper statue in the Bonecaller’s crypt; our sanctuary lies behind it."
+        elif state.entry_method.is_empty():
+            notice += " Finish the recruiter’s trial in the Bonecaller’s crypt to earn your place."
     _save()
 
 func _effective_max_health() -> int:
