@@ -45,13 +45,23 @@
 
 - Present quest-chain handoffs in the speaking NPC’s dialogue with an explicit Accept action. Keep pending offers available after dismissal. Show illustrated reward tiles with hover details when turning in quests.
 
-## Permanent interior generation standard (Black Hand M11.8)
+## Permanent interior generation standard — two separate architectural workflows
 
-- Use the approved M11.8 Black Hand Sanctuary as the reference for first-pass interior architecture. Build straight square exterior faces and corners, with recessed/sloped inward-facing wall planes for elevated three-quarter depth. Align caps, returns and corridor junctions; keep physics independent of wall opacity.
+Choose the workflow independently for each playable floor before designing or generating its layout. Room count and connectivity, not the building's size, importance, theme or number of stories, determine the default.
+
+- **Single-room floor (Wayfarer Inn / Lord's Manor):** Use the approved simple interior style with a textured playable floor, straightforward wall treatment, furniture, wall-mounted decorations, lighting and appropriate collision. Do not add a surrounding non-playable background, compound-style exterior wall depth, or elaborate 3D wall geometry merely for consistency with larger interiors. A large open hall is still a single room. A building with multiple stories may use this workflow on each independently loaded single-room floor.
+- **Multi-room floor (Black Hand Sanctuary / Crypt of the Bonecaller):** Use the approved connected-compound architecture with inward-facing three-quarter wall depth, straight exterior faces, consistent junctions, wall transparency, and continuous detailed non-playable surroundings. Apply the standards below; adapt layouts, room shapes, corridors, materials and scenery to each location rather than copying the sanctuary's floor plan.
+- Maintain these as separate architectural workflows. Reuse common assets and gameplay systems where appropriate (character scale, collision, lighting, interactions, animation and transitions), but do not force the simple single-room renderer to adopt the compound renderer or vice versa. Preserve approved existing interiors; no retroactive redesign is implied. Review each new floor at normal gameplay zoom using its chosen workflow.
+
+### Multi-room architecture and scenery
+
+- Use the approved M11.8 Black Hand Sanctuary as the reference for multi-room interior architecture. Build straight square exterior faces and corners, with recessed/sloped inward-facing wall planes for elevated three-quarter depth. Align caps, returns and corridor junctions; keep physics independent of wall opacity.
 - Separate playable floor, structural walls, non-playable ground, scenic facades and decoration. Non-playable ground should use richer painted detail than walkable floor, never a duplicate painted room or full concept illustration masquerading as game output.
 - Classify walls by exposed compound perimeter versus internal subdivision, not simply by facing south. Exposed perimeter facades may carry detailed waterworks, sewers, carved rock, magical architecture or other setting-appropriate scenery. Internal south walls remain ordinary unless a specific feature is justified. Use prepared sprites or bounded shaders; inherit wall opacity where needed. Scenic objects do not create new gameplay mechanics or collision.
 - Place complete high-quality non-playable props close to room walls, reachable player sightlines and pockets between rooms. Use coherent storage groups, correct foot anchors, full transparent silhouettes and consistent player scale. Exclude walkable surfaces, doors, water and overlapping props. Keep distant unseen corners sparse. Validate at normal camera zoom, not only in overview.
 - Entrances require clear thresholds, enclosed stairs or equivalent visual boundaries and matching physical restrictions. Do not imply access to decorative ground.
+### Shared requirements for both workflows
+
 - Keep runtime lean: load only resources used by the active region, deduplicate identical assets, prepare art offline, and separate source atlases, generators, obsolete revisions and debug previews from shipped runtime. Do not generate terrain or art on entry. Check actual Godot load times separately from archive size.
 - Preserve existing campaign actors, inventory, combat, dialogue, progression, entrance/exit routes and saved games when installing prepared interiors. Validate resource references, collision, room reachability, wall fading, animations, and actual player-camera visibility. Keep third-party purchased assets local. Test normal entry and return before marking integrated content final.
 
